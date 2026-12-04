@@ -1,0 +1,215 @@
+# === OpenSeesPy piece: supports, loads and solution (written by the shell-bc-load skill) ===
+# 1 fixed nodes, 2 rigid end(s), 1 nodal loads; linear analysis; results .npz
+# provides: the solved model and the results file (argument 1, default results/<NAME>.npz)
+# needs:    FACETS, FRAMES, MESH (mesh piece), LAMINATE (laminate piece)
+NAME = 'it002_L006_Y035_M017'
+ANALYSIS = 'linear'
+GEOMETRY = {'L': 1000.0, 'section': {'type': 'boom', 'id': 'M017'}, 'size': 3.5, 'boom': 'M017'}
+CASE = {'name': 'it002_L006_Y035_M017', 'laminate': {'json': 'C:\\Users\\fbenazzo\\Desktop\\ME295\\BenazzoVenkatadri_ThinShellSims\\Code for Project\\11-07-26 (Orchestrator)\\boom_1m_buck500N_opp1cm_hub50\\iterations\\it002\\lam.json'}, 'geometry': {'L': 1000.0, 'section': {'type': 'boom', 'id': 'M017'}, 'size': 3.5, 'boom': 'M017'}, 'element': {'type': 'ASDShellQ4', 'corotational': False}, 'supports': [{'rigid_end': 'x0', 'dofs': [1, 1, 1, 1, 1, 1]}, {'rigid_end': 'xL'}], 'loads': [{'node': {'rigid': 'xL'}, 'force': [0.0, 0.0, -50.0]}], 'analysis': {'type': 'linear'}, 'report_node': {'rigid': 'xL'}}
+RIGID = {'x0': 16647, 'xL': 16648}
+REPORT_NODE = 16648
+if MESH['geometry'] != GEOMETRY or MESH['n_nodes'] != 16646:
+    raise ValueError('the mesh piece was written for another geometry than this supports/loads piece')
+
+# --- rigid end master node at the edge centroid ---
+ops.node(16647, 0.0, 7.459310946700269e-16, -1.8735013540549512e-16)
+
+# --- rigid end fixture: master node tied to every edge node ---
+for r in [
+    (1,),
+    (288,),
+    (575,),
+    (862,),
+    (1149,),
+    (1436,),
+    (1723,),
+    (2010,),
+    (2297,),
+    (2584,),
+    (2871,),
+    (3158,),
+    (3445,),
+    (3732,),
+    (4019,),
+    (4306,),
+    (4593,),
+    (4880,),
+    (5167,),
+    (5454,),
+    (5741,),
+    (6028,),
+    (6315,),
+    (6602,),
+    (6889,),
+    (7176,),
+    (7463,),
+    (7750,),
+    (8037,),
+    (8324,),
+    (8611,),
+    (8898,),
+    (9185,),
+    (9472,),
+    (9759,),
+    (10046,),
+    (10333,),
+    (10620,),
+    (10907,),
+    (11194,),
+    (11481,),
+    (11768,),
+    (12055,),
+    (12342,),
+    (12629,),
+    (12916,),
+    (13203,),
+    (13490,),
+    (13777,),
+    (14064,),
+    (14351,),
+    (14638,),
+    (14925,),
+    (15212,),
+    (15499,),
+    (15786,),
+    (16073,),
+    (16360,),
+]:
+    ops.rigidLink('beam', 16647, *r)
+
+# --- supports: ux uy uz rx ry rz, 1 = fixed ---
+ops.fix(16647, 1, 1, 1, 1, 1, 1)
+
+# --- rigid end master node at the edge centroid ---
+ops.node(16648, 999.9999999999998, 7.459310946700269e-16, -1.8735013540549512e-16)
+
+# --- rigid end fixture: master node tied to every edge node ---
+for r in [
+    (287,),
+    (574,),
+    (861,),
+    (1148,),
+    (1435,),
+    (1722,),
+    (2009,),
+    (2296,),
+    (2583,),
+    (2870,),
+    (3157,),
+    (3444,),
+    (3731,),
+    (4018,),
+    (4305,),
+    (4592,),
+    (4879,),
+    (5166,),
+    (5453,),
+    (5740,),
+    (6027,),
+    (6314,),
+    (6601,),
+    (6888,),
+    (7175,),
+    (7462,),
+    (7749,),
+    (8036,),
+    (8323,),
+    (8610,),
+    (8897,),
+    (9184,),
+    (9471,),
+    (9758,),
+    (10045,),
+    (10332,),
+    (10619,),
+    (10906,),
+    (11193,),
+    (11480,),
+    (11767,),
+    (12054,),
+    (12341,),
+    (12628,),
+    (12915,),
+    (13202,),
+    (13489,),
+    (13776,),
+    (14063,),
+    (14350,),
+    (14637,),
+    (14924,),
+    (15211,),
+    (15498,),
+    (15785,),
+    (16072,),
+    (16359,),
+    (16646,),
+]:
+    ops.rigidLink('beam', 16648, *r)
+
+# --- load pattern ---
+ops.timeSeries('Linear', 1)
+ops.pattern('Plain', 1, 1)
+
+# --- nodal loads (consistent shares), reference level = load factor 1 ---
+ops.load(16648, 0.0, 0.0, -50.0, 0.0, 0.0, 0.0)
+
+# --- analysis: linear static at load factor 1 (linear_solve) ---
+t0 = time.perf_counter()
+ops.system('UmfPack')
+ops.numberer('RCM')
+ops.constraints('Transformation')     # handles the rigid links
+ops.integrator('LoadControl', 1.0)
+ops.algorithm('Linear')
+ops.analysis('Static')
+if ops.analyze(1) != 0:
+    raise RuntimeError('linear analysis failed')
+ops.reactions()                       # re-forms element forces (strains read zero otherwise)
+history = np.array([[0.0], [1.0]])
+
+print(f"{MESH['summary']}\n{len(ops.getEleTags())} elements, {6 * len(ops.getNodeTags())} DOFs; "
+      f"{ANALYSIS} solved in {time.perf_counter() - t0:.1f} s")
+
+
+# --- results file (collect_results; read by shell-visualize and failure-check) ---
+def strain_rotation(theta_deg):
+    # [eps_1, eps_2, gam_12] = T [eps_x, eps_y, gam_xy] (laminate-properties)
+    c, s = math.cos(math.radians(theta_deg)), math.sin(math.radians(theta_deg))
+    return np.array([[c * c, s * s, c * s], [s * s, c * c, -c * s], [-2 * c * s, 2 * c * s, c * c - s * s]])
+
+
+def facet_strains():
+    # (facets, Gauss points, 8) [eps_xx eps_yy gam_xy k_xx k_yy k_xy gam_xz gam_yz] in the
+    # facet frame, CLT curvature sign (OpenSees reports -k); first element of each facet
+    out = []
+    for first, _, th, *_ in FACETS:
+        s = np.reshape(ops.eleResponse(first, 'strains'), (-1, 8)).copy()
+        s[:, 3:6] *= -1.0
+        if th != 0.0:
+            T = strain_rotation(-th)           # element (ply) axes -> facet axes
+            s[:, 0:3] = s[:, 0:3] @ T.T
+            s[:, 3:6] = s[:, 3:6] @ T.T
+            c, sn = math.cos(math.radians(th)), math.sin(math.radians(th))
+            g1, g2 = s[:, 6].copy(), s[:, 7].copy()
+            s[:, 6], s[:, 7] = c * g1 - sn * g2, sn * g1 + c * g2
+        out.append(s)
+    return np.array(out)
+
+
+STRIP_KEYS = ('nstrips', 'strip_label', 'strip_s', 'web_stack', 'section_kind', 'boom')   # branched sections
+tags = ops.getNodeTags()
+index = {t: k for k, t in enumerate(tags)}
+fixed = np.zeros(len(tags), dtype=np.int8)
+fixed[[index[n] for n in ops.getFixedNodes()]] = 1
+meta = dict(title=NAME, summary=MESH['summary'], nx=MESH['nx'], ny=MESH['ny'], L=MESH['L'], b=MESH['b'],
+            element=MESH['element'], rigid=RIGID, case=CASE,
+            **{k: MESH[k] for k in STRIP_KEYS if k in MESH})
+results = dict(points=np.array([ops.nodeCoord(t) for t in tags]), node_tags=np.array(tags),
+               disp=np.array([(ops.nodeDisp(t) + [0.0] * 6)[:6] for t in tags]), fixed=fixed,
+               faces=np.array([[index[n] for n in f[3:]] for f in FACETS]), frames=FRAMES,
+               strains=facet_strains(), history=history, laminate=LAMINATE, meta=json.dumps(meta))
+out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent / 'results' / f'{NAME}.npz'
+out.parent.mkdir(parents=True, exist_ok=True)
+np.savez_compressed(out, **results)
+print(f'saved {out}')
+print(f'report node {REPORT_NODE}: u = {np.round(ops.nodeDisp(REPORT_NODE), 6).tolist()}')
+print(f"max |u| = {np.linalg.norm(results['disp'][:, :3], axis=1).max():.6g} mm")

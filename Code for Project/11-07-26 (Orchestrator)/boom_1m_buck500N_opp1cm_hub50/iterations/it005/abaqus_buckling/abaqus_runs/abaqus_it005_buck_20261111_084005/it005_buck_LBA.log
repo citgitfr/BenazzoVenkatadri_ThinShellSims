@@ -1,0 +1,25 @@
+Analysis initiated from SIMULIA established products
+Abaqus JOB it005_buck_LBA
+Abaqus 2026
+Successfully checked out QFT/30 from DSLS server r1132102715640-usw1-licensing-1.3dexperience.3ds.com
+Successfully checked out QXT/30 from DSLS server r1132102715640-usw1-licensing-2.3dexperience.3ds.com
+Abaqus License Manager checked out the following licenses:
+Abaqus/Foundation checked out 30 tokens from DSLS server r1132102715640-usw1-licensing-2.3dexperience.3ds.com.
+<368 out of 1200 licenses remain available>.
+Begin Analysis Input File Processor
+11/11/2026 8:40:20 AM
+Run pre.exe
+11/11/2026 8:40:31 AM
+End Analysis Input File Processor
+Begin Abaqus/Standard Analysis
+11/11/2026 8:40:31 AM
+Run standard.exe
+11/11/2026 8:45:36 AM
+Abaqus Error: Abaqus/Standard Analysis exited with an error - Please see the 
+message file for possible error messages if the file exists.
+Begin SIM Wrap-up
+11/11/2026 8:45:37 AM
+Run SMASimUtility.exe
+11/11/2026 8:45:37 AM
+End SIM Wrap-up
+Abaqus/Analysis exited with errors

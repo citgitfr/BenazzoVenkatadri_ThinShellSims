@@ -1,0 +1,13 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe shell-assemble-run/assemble_run.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it001\convergence\case_fine.json" --laminate "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it001\lam.json"
+
+Using ASDShellQ4 - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+1000 x 237.832 mm shell, R014 branched section: 3 branches, 1 web(s) with the doubled (mirror) laminate; 333 x 80 = 26640 quads of 3 x 2.83-2.98 mm, 27054 nodes
+55278 elements, 162336 DOFs; linear solved in 25.1 s
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it001\convergence\results\it001_L038_Y005_R014_fine.npz
+report node 27056: u = [0.041813, -0.0, -9.347983, 0.0, 0.012983, -0.0]
+max |u| = 9.37648 mm
+laminate piece: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it001\convergence\it001_L038_Y005_R014_fine_code\laminate_code.py
+    mesh piece: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it001\convergence\it001_L038_Y005_R014_fine_code\mesh_code.py
+      bc piece: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it001\convergence\it001_L038_Y005_R014_fine_code\bc_code.py
+joined script: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it001\convergence\it001_L038_Y005_R014_fine_opensees.py (54068 lines)
+it001_L038_Y005_R014_fine_opensees.py ran in 37.2 s

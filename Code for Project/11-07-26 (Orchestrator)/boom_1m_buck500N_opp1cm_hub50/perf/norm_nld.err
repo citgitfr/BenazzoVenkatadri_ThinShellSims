@@ -1,0 +1,5 @@
+CTestNormDispIncr::test() - iteration: 7 current Norm: 8.00298e-09 (max: 1e-08, Norm deltaR: 0.00711407)
+ProfileSPDLinDirectSolver::solve() -  aii < 0 (i, aii): (0,0)
+WARNING NewtonRaphson::solveCurrentStep() -the LinearSysOfEqn failed in solve()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor -150961
+OpenSees > analyze failed, returned: -3 error flag

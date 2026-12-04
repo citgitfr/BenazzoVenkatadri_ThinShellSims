@@ -1,0 +1,8 @@
+CTestNormDispIncr::test() - iteration: 1 current Norm: 0.0477551 (max: 1e-08, Norm R: 0.00466794)
+CTestNormDispIncr::test() - iteration: 2 current Norm: 0.000225944 (max: 1e-08, Norm R: 0.00474702)
+CTestNormDispIncr::test() - iteration: 3 current Norm: 1.32773e-06 (max: 1e-08, Norm R: 0.00510091)
+CTestNormDispIncr::test() - iteration: 4 current Norm: 4.25648e-08 (max: 1e-08, Norm R: 0.0044958)
+CTestNormDispIncr::test() - iteration: 5 current Norm: 3.8613e-08 (max: 1e-08, Norm R: 0.0047195)
+CTestNormDispIncr::test() - iteration: 6 current Norm: 1.15711e-08 (max: 1e-08, Norm R: 0.00471788)
+CTestNormDispIncr::test() - iteration: 7 current Norm: 8.00298e-09 (max: 1e-08, Norm R: 0.00711407)
+

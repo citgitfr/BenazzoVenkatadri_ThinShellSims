@@ -1,0 +1,93 @@
+{
+ "case": {
+  "name": "it003_L038_Y035_M008_buck",
+  "laminate": {
+   "json": "lam.json"
+  },
+  "geometry": {
+   "L": 1000.0,
+   "section": {
+    "type": "boom",
+    "id": "M008"
+   },
+   "size": 2.2
+  },
+  "load": {
+   "type": "compression",
+   "ends": "pinned"
+  },
+  "A": {
+   "step": 0.005517169401183228,
+   "max": 0.33103016407099367,
+   "n_coarse": 8,
+   "tol": 1e-06,
+   "max_iter": 10,
+   "workers": 16,
+   "n_rounds": 2,
+   "max_step": 0.04413735520946582,
+   "enough": 750.0
+  },
+  "B": {
+   "step": 0.005517169401183228,
+   "max": 0.33103016407099367,
+   "amplitude": 0.0175,
+   "control": "disp",
+   "tol": 1e-06,
+   "max_iter": 40,
+   "max_step": 0.04413735520946582
+  },
+  "B_cutoff": 750.0,
+  "mode_file": "C:\\Users\\fbenazzo\\Desktop\\ME295\\BenazzoVenkatadri_ThinShellSims\\Code for Project\\11-07-26 (Orchestrator)\\boom_1m_buck500N_opp1cm_hub50\\iterations\\it003\\buckling\\it003_L038_Y035_M008_buck_modeA.npz",
+  "A_known": {
+   "critical_load": 1359.0324843846163,
+   "critical_param": 0.28965139356211944,
+   "time": 23952.0,
+   "source": "logs/A_reused_from_buckling_0.log"
+  }
+ },
+ "B": {
+  "peak_load": 802.3600013226702,
+  "param_at_peak": 0.17103225143668005,
+  "amplitude": 0.0175,
+  "imperfection": "mode A",
+  "history": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    -0.005517169401183228,
+    25.882624631030748,
+    3.0
+   ],
+   [
+    -0.016551508203549684,
+    77.6478689310559,
+    3.0
+   ],
+   [
+    -0.038620185808282595,
+    181.17833555576547,
+    4.0
+   ],
+   [
+    -0.08275754101774842,
+    388.2391582626505,
+    5.0
+   ],
+   [
+    -0.12689489622721423,
+    595.2997655937422,
+    6.0
+   ],
+   [
+    -0.17103225143668005,
+    802.3600013226702,
+    8.0
+   ]
+  ],
+  "time": 2653.628025700338,
+  "peak_is_last_point": true
+ }
+}

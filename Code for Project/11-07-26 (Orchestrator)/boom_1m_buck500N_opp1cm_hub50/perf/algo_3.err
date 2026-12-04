@@ -1,0 +1,4 @@
+ProfileSPDLinDirectSolver::solve() -  aii < 0 (i, aii): (17003, 0)
+WARNING NewtonRaphson::solveCurrentStep() -the LinearSysOfEqn failed in solve()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 4.24045e+23
+OpenSees > analyze failed, returned: -3 error flag

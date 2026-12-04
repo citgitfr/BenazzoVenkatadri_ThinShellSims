@@ -1,0 +1,90 @@
+{
+ "case": {
+  "name": "ts_pass20_forced",
+  "laminate": {
+   "isotropic": {
+    "E": 131000,
+    "nu": 0.3,
+    "t": 0.1
+   }
+  },
+  "geometry": {
+   "L": 300,
+   "section": {
+    "type": "arc",
+    "R": 13.3,
+    "b": 24.605
+   },
+   "size": 2
+  },
+  "load": {
+   "type": "compression",
+   "ends": "clamped"
+  },
+  "A": {
+   "step": 0.002,
+   "max": 0.06,
+   "n_coarse": 6,
+   "workers": 8,
+   "tol": 1e-06,
+   "max_iter": 30,
+   "max_step": 0.016
+  },
+  "B": {
+   "step": 0.002,
+   "max": 0.08,
+   "amplitude": 0.01,
+   "control": "disp",
+   "tol": 1e-06,
+   "max_iter": 40,
+   "max_step": 0.016
+  },
+  "mode_file": "C:\\Users\\fbenazzo\\Desktop\\ME295\\BenazzoVenkatadri_ThinShellSims\\Code for Project\\11-07-26 (Orchestrator)\\boom_1m_buck500N_opp1cm_hub50\\perf\\ex/out/tape_spring_compression_adapt_modeA.npz",
+  "A_known": {
+   "critical_param": 0.04247819965212722
+  },
+  "B_cutoff": 30.0,
+  "B_pass": 20.0
+ },
+ "B": {
+  "peak_load": 32.21507817070564,
+  "param_at_peak": 0.03,
+  "amplitude": 0.01,
+  "imperfection": "mode A",
+  "history": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    -0.002,
+    2.1479693881739466,
+    3.0
+   ],
+   [
+    -0.006,
+    6.4438842106461385,
+    3.0
+   ],
+   [
+    -0.014,
+    15.03555815765329,
+    7.0
+   ],
+   [
+    -0.022,
+    23.626703092291873,
+    8.0
+   ],
+   [
+    -0.03,
+    32.21507817070564,
+    12.0
+   ]
+  ],
+  "time": 12.165554899722338,
+  "peak_is_last_point": true,
+  "stop": "cutoff"
+ }
+}

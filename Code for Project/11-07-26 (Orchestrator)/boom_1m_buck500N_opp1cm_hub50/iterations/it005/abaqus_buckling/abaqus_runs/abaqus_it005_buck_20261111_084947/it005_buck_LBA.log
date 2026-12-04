@@ -1,0 +1,60 @@
+Analysis initiated from SIMULIA established products
+Abaqus JOB it005_buck_LBA
+Abaqus 2026
+Successfully checked out QFT/30 from DSLS server r1132102715640-usw1-licensing-2.3dexperience.3ds.com
+Successfully checked out QXT/30 from DSLS server r1132102715640-usw1-licensing.3dexperience.3ds.com
+Abaqus License Manager checked out the following licenses:
+Abaqus/Foundation checked out 30 tokens from DSLS server r1132102715640-usw1-licensing.3dexperience.3ds.com.
+<368 out of 1200 licenses remain available>.
+Begin Analysis Input File Processor
+11/11/2026 8:50:04 AM
+Run pre.exe
+11/11/2026 8:50:14 AM
+End Analysis Input File Processor
+Begin Abaqus/Standard Analysis
+11/11/2026 8:50:14 AM
+Run standard.exe
+!!! THE API HAS DETECTED AN INTERNAL LOGIC ERROR.
+!!! extents[i] > 0
+!!! TRACEBACK:
+!!!   SMASimDataset::CreateDataset
+!!!   SMASimDrawerRepr::Create
+!!!   SMASimDistributionRepr::InitializeNewDrawerImpl
+!!!   SMASimDistributionRepr::InitializeNewDrawer
+!!!   SMASimDistribution::InitializeNewDrawer
+!!!   SMASimTransfer::InitializePersistentDrawer
+!!!   SMAMtxUtilities::CreateDistribution
+!!!   SMADynModalSystem::SetEigenvalues
+!!!   SMAStaModalUtilities::CreateModalSystem
+!!!   SMAStaModalUtilities::SetupModalSystemDMP
+!!!   std_SetupModalSystemAndCopyToSim
+!!!   std_lnzsol
+!!!   execev
+!!!   execproc
+!!!   procdriver
+!!!   substep
+!!!   exec
+!!!   std_main
+!!!   <stack frame not available>
+!!!   <stack frame not available>
+!!!   <stack frame not available>
+!!!   BaseThreadInitThunk
+!!!   RtlUserThreadStart
+
+*** Error: ABAQUS/Standard rank  0 exited with error 300
+
+
+*** Error: standard.exe / rank 0 / thread 0  encountered an unhandled exception
+
+
+*** ERROR CATEGORY:  LANCZOS SOLVER
+
+11/11/2026 8:51:06 AM
+Abaqus Error: Abaqus/Standard Analysis exited with an error - Please see the 
+message file for possible error messages if the file exists.
+Begin SIM Wrap-up
+11/11/2026 8:51:07 AM
+Run SMASimUtility.exe
+11/11/2026 8:51:07 AM
+End SIM Wrap-up
+Abaqus/Analysis exited with errors

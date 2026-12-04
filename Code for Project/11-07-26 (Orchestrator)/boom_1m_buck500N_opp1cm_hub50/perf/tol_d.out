@@ -1,0 +1,6 @@
+ASDShellQ4 Newton step 1 d=0.011507288835181984: ok=0 iters=11 73.0s u=-0.011507 lf=26.314
+ASDShellQ4 Newton step 2 d=0.011507288835181984: ok=0 iters=48 300.8s u=-0.023015 lf=52.626
+ASDShellQ4 Newton step 3 d=0.011507288835181984: ok=-3 iters=101 637.5s u=-0.023015 lf=52.626
+ASDShellQ4 Newton step 4 d=0.011507288835181984: ok=-3 iters=101 634.7s u=-0.023015 lf=52.626
+ASDShellQ4 Newton step 5 d=0.011507288835181984: ok=-3 iters=101 633.7s u=-0.023015 lf=52.626
+ASDShellQ4 Newton step 6 d=0.011507288835181984: ok=-3 iters=101 619.6s u=-0.023015 lf=52.626

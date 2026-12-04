@@ -1,0 +1,6 @@
+ASDShellQ4 KrylovNewton step 1 d=0.011507288835181984: ok=0 iters=9 47.5s u=-0.011507 lf=26.314
+ASDShellQ4 KrylovNewton step 2 d=0.011507288835181984: ok=0 iters=20 94.5s u=-0.023015 lf=52.626
+ASDShellQ4 KrylovNewton step 3 d=0.011507288835181984: ok=-3 iters=101 462.5s u=-0.023015 lf=52.626
+ASDShellQ4 KrylovNewton step 4 d=0.011507288835181984: ok=-3 iters=101 467.6s u=-0.023015 lf=52.626
+ASDShellQ4 KrylovNewton step 5 d=0.011507288835181984: ok=-3 iters=101 463.4s u=-0.023015 lf=52.626
+ASDShellQ4 KrylovNewton step 6 d=0.011507288835181984: ok=-3 iters=101 465.4s u=-0.023015 lf=52.626

@@ -1,0 +1,25 @@
+$ C:\SIMULIA\Commands2026\abaqus.BAT cae noGUI=abaqus_it001_L038_Y005_R014.py
+(cwd C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it001\abaqus_runs\abaqus_it001_L038_Y005_R014_20261108_211544)
+Successfully checked out QAE/1 from DSLS server r1132102715640-usw1-licensing.3dexperience.3ds.com
+Successfully checked out QAX/1 from DSLS server r1132102715640-usw1-licensing-1.3dexperience.3ds.com
+Abaqus License Manager checked out the following license:
+"QAE" from DSLS server r1132102715640-usw1-licensing-1.3dexperience.3ds.com
+<10 out of 11 licenses remain available>.
+shell normal flipped on the face through [5.20474889637625e-16, -8.5]
+shell normal flipped on the face through [18.6919562613704, 50.7349261397052]
+shell normal flipped on the face through [-18.6919562613704, 50.7349261397053]
+ODB extraction: done by run_abaqus.py after this script (abaqus python odb_extract.py)
+=== it001_L038_Y005_R014_S4R_5mm: S4R, 5 mm mesh, 9400 elements, 9648 nodes
+Report node displacement (final frame)
+[PASS] ux                                 Abaqus = +0.049914   OpenSees = +0.049827   diff = +0.18%
+[PASS] uz                                 Abaqus = -9.3668   OpenSees = -9.351   diff = -0.17%
+[PASS] ry                                 Abaqus = +0.013012   OpenSees = +0.012989   diff = +0.18%
+[PASS] max |u_i| over the model [mm]      Abaqus = +9.3668   OpenSees = +9.351   diff = +0.17%
+Top-ply top-surface stress, ply axes [MPa] (section point 18), largest magnitude
+[PASS] s1 (S11)                           Abaqus = -189.54   OpenSees = -188.33   diff = -0.64%
+[PASS] s2 (S22)                           Abaqus = -2.7809   OpenSees = -2.8194   diff = +1.37%
+[CHECK] t12 (S12)                          Abaqus = -1.9724   OpenSees = -3.6321   diff = +45.70%
+
+SOME COMPARISONS DIFFER BY MORE THAN 3% (see CHECK lines)
+$ C:\SIMULIA\Commands2026\abaqus.BAT python C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\.claude\verification\odb_extract.py it001_L038_Y005_R014_S4R_5mm.odb it001_L038_Y005_R014_S4R_5mm_odb.npz
+(cwd C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it001\abaqus_runs\abaqus_it001_L038_Y005_R014_20261108_211544)

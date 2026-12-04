@@ -1,0 +1,7 @@
+Using ASDShellQ4 - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+CTestNormDispIncr::test() - iteration: 17 current Norm: 5.30784e-09 (max: 1e-08, Norm deltaR: 0.00465164)
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 100 iterations  current Norm: 0.000112128 (max: 1e-08, Norm deltaR: 0.00365181)
+NewtonRaphson::solveCurrentStep() -the ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 52.626
+OpenSees > analyze failed, returned: -3 error flag

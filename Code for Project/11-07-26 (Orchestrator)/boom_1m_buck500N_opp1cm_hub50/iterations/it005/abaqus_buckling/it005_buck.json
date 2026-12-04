@@ -1,0 +1,74 @@
+{
+ "name": "it005_buck",
+ "laminate": {
+  "json": "C:\\Users\\fbenazzo\\Desktop\\ME295\\BenazzoVenkatadri_ThinShellSims\\Code for Project\\11-07-26 (Orchestrator)\\boom_1m_buck500N_opp1cm_hub50\\iterations\\it005\\lam.json"
+ },
+ "geometry": {
+  "L": 1000.0,
+  "section": {
+   "type": "boom",
+   "id": "M008"
+  },
+  "size": 2.2
+ },
+ "supports": [
+  {
+   "rigid_end": "x0",
+   "dofs": [
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "rigid_end": "xL",
+   "dofs": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "loads": [
+  {
+   "node": {
+    "rigid": "xL"
+   },
+   "force": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "buckling": {
+  "scale": 500.0,
+  "n_modes": 2,
+  "preload_fractions": [],
+  "riks": {
+   "amplitude": 0.0105,
+   "max_lpf": 2.0,
+   "max_inc": 100,
+   "initial_inc": 0.1,
+   "max_arc_inc": 0.1
+  },
+  "monitor": {
+   "rigid": "xL",
+   "dof": 1
+  },
+  "vectors": 30,
+  "max_iterations": 1000,
+  "eigensolver": "subspace"
+ },
+ "reference": {
+  "OpenSees B ASDShellQ4 (lower bound, path stopped rising)": 528.7155266575146,
+  "requirement": 500.0,
+  "Abaqus LBA, subspace (2 of 4 modes converged, 2026-11-11 run)": 546.5725
+ }
+}

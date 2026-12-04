@@ -1,0 +1,10 @@
+Using ASDShellQ4 - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+  step   1: param -0.002, load factor  2.14797, iters 3
+  step   2: param -0.006, load factor  6.44388, iters 3
+  step   3: param -0.014, load factor  15.0356, iters 7
+  step   4: param -0.022, load factor  23.6267, iters 8
+  step   5: param -0.03, load factor  32.2151, iters 12
+  cutoff: load factor 32.2151 >= 30, path stopped
+B (ASDShellQ4 imperfect path, amplitude 0.01 mm): peak 32.215 at 0.03 (last point: path stopped or still rising); 12 s
+saved out\ts_pass20_forced.json
+stop = cutoff peak = 32.21507817070564 last = True

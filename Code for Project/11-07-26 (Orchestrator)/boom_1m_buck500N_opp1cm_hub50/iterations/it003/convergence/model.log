@@ -1,0 +1,18 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe shell-assemble-run/assemble_run.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it003\convergence\case_fine.json" --laminate "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it003\lam.json"
+
+Using ASDShellQ4 - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+WARNING: numeric analysis returns -1 -- Umfpackgenlinsolver::solve
+WARNING Linear::solveCurrentStep() -the LinearSOE failed in solve()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 1
+OpenSees > analyze failed, returned: -3 error flag
+UmfPack failed; retrying the linear step with SuperLU
+1000 x 250.903 mm shell, M008 branched section: 4 branches, 2 web(s) with the doubled (mirror) laminate; 758 x 188 = 142504 quads of 1.32 x 1.32-1.5 mm, 142692 nodes
+289556 elements, 856164 DOFs; linear solved in 485.7 s
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it003\convergence\results\it003_L038_Y035_M008_fine.npz
+report node 142694: u = [0.0, -0.0, -6.582599, 0.0, 0.009091, -0.0]
+max |u| = 6.59189 mm
+laminate piece: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it003\convergence\it003_L038_Y035_M008_fine_code\laminate_code.py
+    mesh piece: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it003\convergence\it003_L038_Y035_M008_fine_code\mesh_code.py
+      bc piece: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it003\convergence\it003_L038_Y035_M008_fine_code\bc_code.py
+joined script: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it003\convergence\it003_L038_Y035_M008_fine_opensees.py (285789 lines)
+it003_L038_Y035_M008_fine_opensees.py ran in 546.1 s

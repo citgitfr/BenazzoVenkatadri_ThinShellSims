@@ -1,0 +1,191 @@
+1
+
+   Abaqus 2026                                  Date 11-Nov-2026   Time 08:45:51
+   For use by CAL TECH under license from Dassault Systemes or its subsidiary.
+
+
+
+                         The Abaqus Software is a product of:
+
+                           Dassault Systemes Americas Corp.
+                           1301 Atwood Avenue, Suite 101W
+                              Johnston, RI 02919, USA
+ 
+
+
+                   The Abaqus Software is available only under license
+                   from Dassault Systemes or its subsidiary and may be
+                   used or reproduced only in accordance with the terms
+                   of such license.
+ 
+                          On machine SpaceStructure1 
+                          you are authorized to run
+                          Abaqus/Standard until 30-Nov-2027
+
+                          Your site id is: R1132102715640 
+
+
+ 
+                    For assistance or any other information you may
+                    obtain contact information for your local office
+                    from the world wide web at:
+
+                      https://www.3ds.com/products-services/simulia/services-support/locations/
+
+ 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+                *                                                         * 
+                *                   *****************                     * 
+                *                   *  N O T I C E  *                     * 
+                *                   *****************                     * 
+                *                                                         * 
+                *                                                         * 
+                *                       Abaqus 2026                       * 
+                *                                                         * 
+                *       BUILD ID: 2025_09_23-07.43.03 RELr428 206049      * 
+                *                                                         * 
+                *                                                         * 
+                *  Please make sure you are using                         * 
+                *  release Abaqus 2026 manuals                            * 
+                *  plus the notes accompanying this release.              * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                *                                                         * 
+                * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+
+
+ 
+
+
+
+     PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   *******************************************************
+
+
+     END PROCESSING PART, INSTANCE, AND ASSEMBLY INFORMATION
+   ***********************************************************
+
+
+
+
+     OPTIONS BEING PROCESSED
+   ***************************
+
+
+  *distribution, name=ASSEMBLY_SHELL-1_ORI-1-DISCORIENT, location=ELEMENT, table=ORI-1-DISCORIENT_TABLE
+  *heading
+  *material, name=MAT0
+  *elastic, type=LAMINA
+  *orientation, name=ASSEMBLY_SHELL-1_ORI-1, system=RECTANGULAR
+
+ ***NOTE: TO ADJUST FOR A RECTANGULAR COORDINATE SYSTEM THE COORDINATES FOR 
+          POINT B ARE CHANGED TO: -1.10934E-31 0.0000 1.0000
+  *shellsection, elset=ASSEMBLY_SHELL-1__PICKEDSET4, composite, orientation=ASSEMBLY_SHELL-1_ORI-1
+  *shellsection, elset=ASSEMBLY_SHELL-1__PICKEDSET5, composite, orientation=ASSEMBLY_SHELL-1_ORI-1
+  *shellsection, elset=ASSEMBLY_SHELL-1__PICKEDSET4, composite, orientation=ASSEMBLY_SHELL-1_ORI-1
+  *shellsection, elset=ASSEMBLY_SHELL-1__PICKEDSET5, composite, orientation=ASSEMBLY_SHELL-1_ORI-1
+  *imperfection, file=it005_buck_LBA, step=1
+
+   READING RESULTS FILE it005_buck_LBA.odb
+
+ ***ERROR: NO VALID FRAMES WERE FOUND ON THE PREVIOUS RESULTS FILE
+ ***NOTE: DUE TO AN INPUT ERROR THE ANALYSIS PRE-PROCESSOR HAS BEEN UNABLE TO 
+          INTERPRET SOME DATA.  SUBSEQUENT ERRORS MAY BE CAUSED BY THIS OMISSION
+   IMPERFECTION DEFINED BY LINEAR MODAL SUPERPOSITION 
+          MODE NUMBER      SCALE FACTOR
+              1             1.050000E-02
+  *surface, type=ELEMENT, name=ASSEMBLY_SHELL-1__PICKEDSURF7
+  *surface, type=NODE, name=ASSEMBLY_RIGID-X0_CNS_
+  *surface, type=NODE, name=ASSEMBLY_RIGID-XL_CNS_
+  *surface, type=ELEMENT, name=ASSEMBLY_SHELL-1__PICKEDSURF7
+  *surface, type=NODE, name=ASSEMBLY_RIGID-X0_CNS_
+  *surface, type=NODE, name=ASSEMBLY_RIGID-XL_CNS_
+  *coupling, constraintname=ASSEMBLY_RIGID-X0, refnode=ASSEMBLY_RP-X0, surface=ASSEMBLY_RIGID-X0_CNS_
+  *coupling, constraintname=ASSEMBLY_RIGID-XL, refnode=ASSEMBLY_RP-XL, surface=ASSEMBLY_RIGID-XL_CNS_
+  *coupling, constraintname=ASSEMBLY_RIGID-X0, refnode=ASSEMBLY_RP-X0, surface=ASSEMBLY_RIGID-X0_CNS_
+  *coupling, constraintname=ASSEMBLY_RIGID-XL, refnode=ASSEMBLY_RP-XL, surface=ASSEMBLY_RIGID-XL_CNS_
+  *coupling, constraintname=ASSEMBLY_RIGID-X0, refnode=ASSEMBLY_RP-X0, surface=ASSEMBLY_RIGID-X0_CNS_
+  *kinematic
+
+ ***NOTE: WHENEVER A TRANSLATION (ROTATION) DOF AT A NODE IS CONSTRAINED BY A 
+          KINEMATIC COUPLING DEFINITION THE TRANSLATION (ROTATION) DOFS FOR 
+          THAT NODE CANNOT BE INCLUDED IN ANY OTHER CONSTRAINT INCLUDING MPCS, 
+          RIGID BODIES, ETC.
+  *coupling, constraintname=ASSEMBLY_RIGID-XL, refnode=ASSEMBLY_RP-XL, surface=ASSEMBLY_RIGID-XL_CNS_
+  *kinematic
+  *coupling, constraintname=ASSEMBLY_RIGID-X0, refnode=ASSEMBLY_RP-X0, surface=ASSEMBLY_RIGID-X0_CNS_
+  *coupling, constraintname=ASSEMBLY_RIGID-XL, refnode=ASSEMBLY_RP-XL, surface=ASSEMBLY_RIGID-XL_CNS_
+  *coupling, constraintname=ASSEMBLY_RIGID-X0, refnode=ASSEMBLY_RP-X0, surface=ASSEMBLY_RIGID-X0_CNS_
+  *coupling, constraintname=ASSEMBLY_RIGID-XL, refnode=ASSEMBLY_RP-XL, surface=ASSEMBLY_RIGID-XL_CNS_
+  *boundary
+  *boundary
+  *boundary
+  *boundary
+  *surface, type=ELEMENT, name=ASSEMBLY_SHELL-1__PICKEDSURF7
+  *surface, type=NODE, name=ASSEMBLY_RIGID-X0_CNS_
+  *surface, type=NODE, name=ASSEMBLY_RIGID-XL_CNS_
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+
+ ***NOTE: MPCS (EXTERNAL or INTERNAL, including those generated from rigid body 
+          definitions), KINEMATIC COUPLINGS, AND/OR EQUATIONS WILL ACTIVATE 
+          ADDITIONAL DEGREES OF FREEDOM
+  *step, name=Riks, nlgeom=YES
+  *step, name=Riks, nlgeom=YES
+  *output, field, variable=PRESELECT
+  *output, history
+  *output, history, variable=PRESELECT
+  *step, name=Riks, nlgeom=YES
+  *step, name=Riks, nlgeom=YES
+  *static, riks
+  *output, field, variable=PRESELECT
+  *output, history
+  *nodeoutput, nset=ASSEMBLY_RP-XL
+  *output, history, variable=PRESELECT
+  *endstep
+  *boundary
+  *boundary
+  *step, name=Riks, nlgeom=YES
+  *static, riks
+  *cload
+  *endstep
+
+
+
+                            P R O B L E M   S I Z E
+
+
+          NUMBER OF ELEMENTS IS                                 52780
+          NUMBER OF NODES IS                                    52898
+          NUMBER OF NODES DEFINED BY THE USER                   52898
+          TOTAL NUMBER OF VARIABLES IN THE MODEL               317388
+          (DEGREES OF FREEDOM PLUS MAX NO. OF ANY LAGRANGE MULTIPLIER
+           VARIABLES. INCLUDE *PRINT,SOLVE=YES TO GET THE ACTUAL NUMBER.)
+
+
+
+
+
+          THE PROGRAM HAS DISCOVERED     1 FATAL ERRORS
+
+               ** EXECUTION IS TERMINATED **
+
+
+
+                              END OF USER INPUT PROCESSING
+
+
+
+     JOB TIME SUMMARY
+       USER TIME (SEC)      =       3.E+00
+       SYSTEM TIME (SEC)    =       4.E-01
+       TOTAL CPU TIME (SEC) =       3.E+00
+       WALLCLOCK TIME (SEC) =            4

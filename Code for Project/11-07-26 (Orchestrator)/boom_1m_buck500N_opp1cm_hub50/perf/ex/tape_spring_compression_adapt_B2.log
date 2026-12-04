@@ -1,0 +1,17 @@
+﻿python.exe : Using ASDShellQ4 - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+At line:1 char:619
++ ... { "=== $n"; & $py .claude/skills/shell-buckling/boom_buckling.py "$e\ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Using ASDShellQ...ware Technology:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  step   1: param -0.002, load factor  2.148, iters 1
+  step   2: param -0.006, load factor  6.444, iters 2
+  step   3: param -0.014, load factor  15.036, iters 2
+  step   4: param -0.03, load factor  32.2198, iters 3
+  step   5: param -0.046, load factor  49.4036, iters 4
+  step   6: param -0.062, load factor  66.5872, iters 4
+  step   7: param -0.078, load factor  83.7707, iters 8
+  step   8: param -0.08, load factor  85.9187, iters 4
+B (ASDShellQ4 imperfect path, amplitude 0 mm): peak 85.919 at 0.08 (last point: path stopped or still rising); 12 s
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\perf\ex\out\tape_spring_compression_adapt.json

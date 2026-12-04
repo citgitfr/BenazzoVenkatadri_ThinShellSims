@@ -1,0 +1,4 @@
+ProfileSPDLinDirectSolver::solve() -  aii < 0 (i, aii): (22181, 0)
+WARNING AcceleratedNewton::solveCurrentStep() -the LinearSysOfEqn failed in solve()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 1.14043e+22
+OpenSees > analyze failed, returned: -3 error flag

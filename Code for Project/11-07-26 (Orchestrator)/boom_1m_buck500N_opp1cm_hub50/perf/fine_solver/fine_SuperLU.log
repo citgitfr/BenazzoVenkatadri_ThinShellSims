@@ -1,0 +1,7 @@
+Using ASDShellQ4 - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+1000 x 250.903 mm shell, M008 branched section: 4 branches, 2 web(s) with the doubled (mirror) laminate; 758 x 188 = 142504 quads of 1.32 x 1.32-1.5 mm, 142692 nodes
+289556 elements, 856164 DOFs; linear solved in 398.9 s
+saved perf\fine_solver\fine_SuperLU.npz
+report node 142694: u = [0.0, -0.0, -6.582599, 0.0, 0.009091, -0.0]
+max |u| = 6.59189 mm
+exit 0 458 s

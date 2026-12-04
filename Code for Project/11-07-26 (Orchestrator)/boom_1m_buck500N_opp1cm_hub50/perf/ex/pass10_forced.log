@@ -1,0 +1,9 @@
+Using ASDShellQ4 - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+  step   1: param -0.002, load factor  2.14797, iters 3
+  step   2: param -0.006, load factor  6.44388, iters 3
+  step   3: param -0.014, load factor  15.0356, iters 7
+  step   4: param -0.022, load factor  23.6267, iters 8
+  stall after passing 10: 2 hard steps in a row (cut or >= 0.01 x 40 iterations) at load factor 23.6267; path stopped (lower bound)
+B (ASDShellQ4 imperfect path, amplitude 0.01 mm): peak 23.627 at 0.022 (last point: path stopped or still rising); 7 s
+saved out\ts_pass10_forced.json
+stop = stall_passed peak = 23.626703092291873 last = True

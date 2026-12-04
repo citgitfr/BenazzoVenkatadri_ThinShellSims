@@ -1,0 +1,70 @@
+<Description>
+   ABAQUS/Standard rank  0 exited with error 300
+</Description>
+
+<Details>
+   Assertion Failure: extents[i] > 0
+</Details>
+
+<Context>
+   LANCZOS SOLVER
+</Context>
+
+<Phase>
+   ProcDriver | Execev | Lancsol | GetLanEigenSolDMP | SetupModalSystemDMP | CreateModalSystem
+</Phase>
+
+
+<Memory>
+   <Current>            2 GB </Current>
+   <Resident>           2 GB </Resident>
+   <Physical>        1023 GB </Physical>
+   <Limit>            921 GB </Limit>
+   <Accessible>      1023 GB </Accessible>
+   <Free>             814 GB </Free>
+   <Allocator>            DL </Allocator>
+</Memory>
+
+<Swap>
+       <Size>        2023 GB </Size>
+       <Used>         293 GB </Used>
+       <Free>        1729 GB </Free>
+</Swap>
+
+<Directories>
+  <current> C:\Users\fbenazzo\Desktop\ME295\abaqus_scratch\20261111_084947_61804\fbenazzo_it005_buck_LBA_1600 </current> <free>    307 GB </free>   <used>    585 GB </used> 
+    <indir> C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it005\abaqus_buckling\abaqus_runs\abaqus_it005_buck_2 </indir> <Description>
+   standard.exe / rank 0 / thread 0  encountered an unhandled exception
+</Description>
+
+<Context>
+   LANCZOS SOLVER
+</Context>
+
+<Callstack>
+  1)  KERNELBASE.dll                  RaiseException                          
+  2)  VCRUNTIME140.dll                CxxThrowException                       
+  3)  ABQSMABasShared.dll             std::filesystem::_Throw_fs_error        
+  4)  ABQSMABasShared.dll             SIMULIA::SMABasUtlDiskInfo::FreeSpace   
+  5)  standard.exe                  unknown                                 
+</Callstack>
+
+<Memory>
+   <Current>            2 GB </Current>
+   <Resident>           2 GB </Resident>
+   <Physical>        1023 GB </Physical>
+   <Limit>            921 GB </Limit>
+   <Accessible>      1023 GB </Accessible>
+   <Free>             814 GB </Free>
+   <Allocator>            DL </Allocator>
+</Memory>
+
+<Swap>
+       <Size>        2023 GB </Size>
+       <Used>         293 GB </Used>
+       <Free>        1729 GB </Free>
+</Swap>
+
+<Directories>
+  <current> C:\Users\fbenazzo\Desktop\ME295\abaqus_scratch\20261111_084947_61804\fbenazzo_it005_buck_LBA_1600 </current> <free>    307 GB </free>   <used>    585 GB </used> 
+    <indir> C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it005\abaqus_buckling\abaqus_runs\abaqus_it005_buck_2 </indir> 

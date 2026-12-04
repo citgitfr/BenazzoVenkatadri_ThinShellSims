@@ -1,0 +1,44 @@
+shell normal flipped on the face through [-40.75, 0.0]
+shell normal flipped on the face through [40.75, 0.0]
+Models defined: LBA, RIKS (imperfection = LBA mode 1, amplitude 0.0105 mm); scale S = 500
+   shape written: it005_buck_shape_LBA_mode1.csv
+
+=== 1. LBA (*BUCKLE, linear perturbation): critical loads = eigenvalue x S
+   mode 1: eigenvalue 1.0931 -> 546.55
+   mode 2: eigenvalue 1.0932 -> 546.6
+
+=== 2. NLB (nonlinear preload f x LBA, then *BUCKLE about the deformed state)
+
+=== 3. RIKS with the LBA mode-1 imperfection (0.0105 mm)
+   shape written: it005_buck_shape_RIKS_peak.csv
+   shape written: it005_buck_shape_RIKS_last.csv
+   19 increments; peak LPF 0.00019315 -> buckling strength 0.0965765 (increment 18)
+   path (load, monitor U1):
+                0             0
+         0.012207  -3.58959e-06
+        0.0244141  -7.17917e-06
+        0.0427246  -1.25636e-05
+        0.0701904  -2.06401e-05
+          0.08564  -2.51832e-05
+        0.0943303  -2.77387e-05
+        0.0947886  -2.78734e-05
+         0.095476  -2.80756e-05
+        0.0965071  -2.83788e-05
+        0.0965615  -2.83948e-05
+        0.0965644  -2.83956e-05
+        0.0965687  -2.83969e-05
+        0.0965751  -2.83988e-05
+        0.0965755  -2.83989e-05
+         0.096576   -2.8399e-05
+        0.0965763  -2.83991e-05
+        0.0965764  -2.83992e-05
+        0.0965765  -2.83992e-05
+        0.0965765  -2.83992e-05
+   Southwell estimate (stable post-buckling paths): -1.66391e+06
+
+=== Comparison with OpenSees / theory (case load units)
+   reference OpenSees B ASDShellQ4 (lower bound, path stopped rising) 528.716
+   reference requirement                              500
+   reference Abaqus LBA, subspace (2 of 4 modes converged, 2026-11-11 run) 546.572
+   Abaqus LBA mode 1                                  546.55   +3.4% vs OpenSees B ASDShellQ4   +9.3% vs requirement   -0.0% vs Abaqus LBA, subspace
+   Abaqus RIKS peak                                   0.0965765   -100.0% vs OpenSees B ASDShellQ4   -100.0% vs requirement   -100.0% vs Abaqus LBA, subspace

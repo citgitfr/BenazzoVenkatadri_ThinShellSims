@@ -1,0 +1,2 @@
+ASDShellQ4 KrylovNewton:-iterate:noTangent:-increment:current step 1 d=0.011507288835181984: ok=0 iters=7 47.5s u=-0.011507 lf=26.314
+ASDShellQ4 KrylovNewton:-iterate:noTangent:-increment:current step 2 d=0.011507288835181984: ok=0 iters=21 96.8s u=-0.023015 lf=52.626

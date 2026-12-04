@@ -1,0 +1,20 @@
+Analysis initiated from SIMULIA established products
+Abaqus JOB it005_buck_RIKS
+Abaqus 2026
+Successfully checked out QSD/50 from DSLS server r1132102715640-usw1-licensing-1.3dexperience.3ds.com
+Successfully checked out QXT/50 from DSLS server r1132102715640-usw1-licensing-2.3dexperience.3ds.com
+Abaqus License Manager checked out the following licenses:
+Abaqus/Standard checked out 50 tokens from DSLS server r1132102715640-usw1-licensing-2.3dexperience.3ds.com.
+<348 out of 1200 licenses remain available>.
+Begin Analysis Input File Processor
+11/11/2026 8:51:14 AM
+Run pre.exe
+11/11/2026 8:51:27 AM
+Abaqus Error: Analysis Input File Processor exited with an error - Please see the 
+it005_buck_RIKS.dat file for possible error messages if the file exists.
+Begin SIM Wrap-up
+11/11/2026 8:51:27 AM
+Run SMASimUtility.exe
+11/11/2026 8:51:28 AM
+End SIM Wrap-up
+Abaqus/Analysis exited with errors

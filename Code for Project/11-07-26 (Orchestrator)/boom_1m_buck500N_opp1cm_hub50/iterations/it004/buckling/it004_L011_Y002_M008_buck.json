@@ -1,0 +1,95 @@
+{
+ "case": {
+  "name": "it004_L011_Y002_M008_buck",
+  "laminate": {
+   "json": "lam.json"
+  },
+  "geometry": {
+   "L": 1000.0,
+   "section": {
+    "type": "boom",
+    "id": "M008"
+   },
+   "size": 2.2
+  },
+  "load": {
+   "type": "compression",
+   "ends": "pinned"
+  },
+  "A": {
+   "step": 0.04076821414445202,
+   "max": 2.446092848667121,
+   "n_coarse": 8,
+   "tol": 1e-06,
+   "max_iter": 10,
+   "workers": 16,
+   "n_rounds": 2,
+   "max_step": 0.32614571315561613,
+   "enough": 750.0
+  },
+  "B": {
+   "step": 0.02245982797140942,
+   "max": 0.44919655942818837,
+   "amplitude": 0.0105,
+   "control": "disp",
+   "tol": 1e-06,
+   "max_iter": 40,
+   "max_step": 0.32614571315561613
+  },
+  "B_cutoff": 750.0,
+  "mode_file": "C:\\Users\\fbenazzo\\Desktop\\ME295\\BenazzoVenkatadri_ThinShellSims\\Code for Project\\11-07-26 (Orchestrator)\\boom_1m_buck500N_opp1cm_hub50\\iterations\\it004\\buckling\\it004_L011_Y002_M008_buck_modeA.npz",
+  "A_known": {
+   "critical_load": null,
+   "critical_param": null,
+   "from_section": true,
+   "source": "it003 (L038/Y035/M008): A mode of section M008, size 2.2 mm, reused as imperfection shape"
+  },
+  "B_pass": 500.0
+ },
+ "B": {
+  "peak_load": 637.5137585994652,
+  "param_at_peak": 0.16985244903378374,
+  "amplitude": 0.0105,
+  "imperfection": "mode A",
+  "history": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    -0.02245982797140942,
+    84.30512320020408,
+    4.0
+   ],
+   [
+    -0.06737948391422827,
+    252.91223049051828,
+    7.0
+   ],
+   [
+    -0.1122991398570471,
+    421.51457144011465,
+    12.0
+   ],
+   [
+    -0.15721879579986595,
+    590.1083379605495,
+    25.0
+   ],
+   [
+    -0.16844870978557067,
+    632.2482503474254,
+    33.0
+   ],
+   [
+    -0.16985244903378374,
+    637.5137585994652,
+    37.0
+   ]
+  ],
+  "time": 28985.269074300304,
+  "peak_is_last_point": true,
+  "stop": "stall_passed"
+ }
+}

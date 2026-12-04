@@ -1,0 +1,23 @@
+$ C:\SIMULIA\Commands2026\abaqus.BAT cae noGUI=abaqus_it002_L006_Y035_M017.py
+(cwd C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it002\abaqus_runs\abaqus_it002_L006_Y035_M017_20261111_083811)
+Successfully checked out QAE/1 from DSLS server r1132102715640-usw1-licensing-1.3dexperience.3ds.com
+Successfully checked out QAX/1 from DSLS server r1132102715640-usw1-licensing-2.3dexperience.3ds.com
+Abaqus License Manager checked out the following license:
+"QAE" from DSLS server r1132102715640-usw1-licensing-2.3dexperience.3ds.com
+<7 out of 11 licenses remain available>.
+shell normal flipped on the face through [-33.5, 0.0]
+shell normal flipped on the face through [33.5, 0.0]
+ODB extraction: done by run_abaqus.py after this script (abaqus python odb_extract.py)
+=== it002_L006_Y035_M017_S4R_3p5mm: S4R, 3.5 mm mesh, 16588 elements, 16646 nodes
+Report node displacement (final frame)
+[PASS] uz                                 Abaqus = -12.72   OpenSees = -12.7   diff = -0.16%
+[PASS] ry                                 Abaqus = +0.017607   OpenSees = +0.01758   diff = +0.16%
+[PASS] max |u_i| over the model [mm]      Abaqus = +12.72   OpenSees = +12.7   diff = +0.16%
+Top-ply top-surface stress, ply axes [MPa] (section point 30), largest magnitude
+[CHECK] s1 (S11)                           Abaqus = +15.112   OpenSees = +177.17   diff = -91.47%
+[CHECK] s2 (S22)                           Abaqus = +0.3121   OpenSees = -2.9399   diff = +110.62%
+[CHECK] t12 (S12)                          Abaqus = -0.37919   OpenSees = -3.2232   diff = +88.24%
+
+SOME COMPARISONS DIFFER BY MORE THAN 3% (see CHECK lines)
+$ C:\SIMULIA\Commands2026\abaqus.BAT python C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\.claude\verification\odb_extract.py it002_L006_Y035_M017_S4R_3p5mm.odb it002_L006_Y035_M017_S4R_3p5mm_odb.npz
+(cwd C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-07-26 (Orchestrator)\boom_1m_buck500N_opp1cm_hub50\iterations\it002\abaqus_runs\abaqus_it002_L006_Y035_M017_20261111_083811)

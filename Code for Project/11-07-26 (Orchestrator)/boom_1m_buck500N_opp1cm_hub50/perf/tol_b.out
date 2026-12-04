@@ -1,0 +1,7 @@
+ShellNLDKGQ KrylovNewton step 1 d=0.011507288835181984: ok=0 iters=6 34.3s u=-0.011507 lf=26.3143
+ShellNLDKGQ KrylovNewton step 2 d=0.011507288835181984: ok=0 iters=11 54.8s u=-0.023015 lf=52.6267
+ShellNLDKGQ KrylovNewton step 3 d=0.011507288835181984: ok=-3 iters=101 1064.7s u=-0.023015 lf=52.6267
+ShellNLDKGQ KrylovNewton step 4 d=0.011507288835181984: ok=-3 iters=101 1062.8s u=-0.023015 lf=52.6267
+ShellNLDKGQ KrylovNewton step 5 d=0.011507288835181984: ok=-3 iters=101 1038.7s u=-0.023015 lf=52.6267
+ShellNLDKGQ KrylovNewton step 6 d=0.011507288835181984: ok=-3 iters=101 1038.3s u=-0.023015 lf=52.6267
+mu [4.85695931e-05 5.00061068e-05 7.51496244e-05]

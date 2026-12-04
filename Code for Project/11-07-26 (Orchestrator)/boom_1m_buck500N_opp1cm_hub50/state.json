@@ -1,0 +1,191 @@
+{
+ "study": "Code for Project/11-07-26 (Orchestrator)/boom_1m_buck500N_opp1cm_hub50",
+ "created": "2026-11-07T22:21:38",
+ "req_hash": "79c48b5e35d5",
+ "phase": "finalized",
+ "iteration": 5,
+ "max_iterations": 100,
+ "steps": [
+  "laminate",
+  "model",
+  "visualize",
+  "failure",
+  "buckling",
+  "objcon"
+ ],
+ "iter_steps_done": [
+  "laminate",
+  "model",
+  "visualize",
+  "failure",
+  "buckling",
+  "objcon"
+ ],
+ "designs": {
+  "L038/Y005/R014": {
+   "iter": 1,
+   "feasible": false,
+   "objective": 0.04039765557522207,
+   "sanity": false
+  },
+  "L006/Y035/M017": {
+   "iter": 2,
+   "feasible": false,
+   "objective": 0.0578524133083179,
+   "sanity": false
+  },
+  "L038/Y035/M008": {
+   "iter": 3,
+   "feasible": true,
+   "objective": 0.06864146320366585,
+   "sanity": false
+  },
+  "L011/Y002/M008": {
+   "iter": 4,
+   "feasible": true,
+   "objective": 0.04282136313765114,
+   "sanity": false
+  },
+  "L006/Y002/M008": {
+   "iter": 5,
+   "feasible": true,
+   "objective": 0.041730372994016725,
+   "sanity": false
+  }
+ },
+ "best": {
+  "iter": 5,
+  "design": "L006/Y002/M008",
+  "objective": 0.041730372994016725,
+  "improvement": 0.02547770700636926
+ },
+ "best_history": [
+  null,
+  null,
+  0.06864146320366585,
+  0.04282136313765114,
+  0.041730372994016725
+ ],
+ "calib": {
+  "k": [
+   0.9256315174769946,
+   0.9182248132039281,
+   0.9207512837887502,
+   0.9542186664430404,
+   0.9505786559421755
+  ],
+  "b": []
+ },
+ "verification": {
+  "min": 5,
+  "max": 10,
+  "records": [
+   {
+    "iter": 1,
+    "design": "L038/Y005/R014",
+    "type": "TRAC",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-08T21:15:36",
+    "k_ratio": 0.9256315174769946,
+    "objective": 0.04039765557522207,
+    "instructions": "Code for Project/11-07-26 (Orchestrator)/boom_1m_buck500N_opp1cm_hub50/iterations/it001/abaqus_it001_L038_Y005_R014_instructions.txt",
+    "comparison": "Code for Project/11-07-26 (Orchestrator)/boom_1m_buck500N_opp1cm_hub50/iterations/it001/it001_L038_Y005_R014_verification_report.md",
+    "note": "first TRAC Abaqus export run: tip u within 0.2%, ply stresses within 1.4%; CHECK lines traced to extractor curvature column order, single-laminate N rebuild and 3 section points only (90 ply not checkable); root web shear 9% (support effect)"
+   },
+   {
+    "iter": 5,
+    "design": "L006/Y002/M008",
+    "type": "OM",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-11T08:25:49",
+    "k_ratio": 0.9505786559421755,
+    "objective": 0.041730372994016725,
+    "instructions": "Code for Project/11-07-26 (Orchestrator)/boom_1m_buck500N_opp1cm_hub50/iterations/it005/abaqus_it005_L006_Y002_M008_instructions.txt",
+    "comparison": "Code for Project/11-07-26 (Orchestrator)/boom_1m_buck500N_opp1cm_hub50/iterations/it005/verification_S4R_2p2mm/it005_L006_Y002_M008_comparison.md",
+    "note": "best design: tip uz 9.5873 vs 9.5915 mm (-0.04%), flange ply peaks within 0.6%; 23 CHECK = small values at clamp/rigid ends (kxy -5.6% at root, web s2/t12 <0.5 MPa); results.txt self-check mispairs section point 18 (web) with the flange peak"
+   },
+   {
+    "iter": 4,
+    "design": "L011/Y002/M008",
+    "type": "OM",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-11T08:26:28",
+    "k_ratio": 0.9542186664430404,
+    "objective": 0.04282136313765114,
+    "instructions": "Code for Project/11-07-26 (Orchestrator)/boom_1m_buck500N_opp1cm_hub50/iterations/it004/abaqus_it004_L011_Y002_M008_instructions.txt",
+    "comparison": "Code for Project/11-07-26 (Orchestrator)/boom_1m_buck500N_opp1cm_hub50/iterations/it004/verification_S4R_2p2mm/it004_L011_Y002_M008_comparison.md",
+    "note": "tip uz -0.04%, flange ply peaks within 0.6%; 25 CHECK = end-region web stresses, kxy -5.5% at root, rz scatter"
+   },
+   {
+    "iter": 3,
+    "design": "L038/Y035/M008",
+    "type": "OM",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-11T08:27:01",
+    "k_ratio": 0.9207512837887502,
+    "objective": 0.06864146320366585,
+    "instructions": "Code for Project/11-07-26 (Orchestrator)/boom_1m_buck500N_opp1cm_hub50/iterations/it003/abaqus_it003_L038_Y035_M008_instructions.txt",
+    "comparison": "Code for Project/11-07-26 (Orchestrator)/boom_1m_buck500N_opp1cm_hub50/iterations/it003/verification_S4R_2p2mm/it003_L038_Y035_M008_comparison.md",
+    "note": "tip uz -0.04%, ply stresses within 1.2%; 5 CHECK = drilling rz and 90-deg web ply s1 near the tip rigid end"
+   },
+   {
+    "iter": 2,
+    "design": "L006/Y035/M017",
+    "type": "OM",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-11T08:27:12",
+    "k_ratio": 0.9182248132039281,
+    "objective": 0.0578524133083179,
+    "instructions": "Code for Project/11-07-26 (Orchestrator)/boom_1m_buck500N_opp1cm_hub50/iterations/it002/abaqus_it002_L006_Y035_M017_instructions.txt",
+    "comparison": "Code for Project/11-07-26 (Orchestrator)/boom_1m_buck500N_opp1cm_hub50/iterations/it002/verification_S4R_3p5mm/it002_L006_Y035_M017_comparison.md",
+    "note": "tip uz -0.16%, ply stresses within 0.4%; 17 CHECK = small values near supports"
+   }
+  ]
+ },
+ "verification_due": null,
+ "convergence_due": null,
+ "converged": {
+  "1": {
+   "ok": true,
+   "size": 5.0,
+   "fine": 3.0,
+   "dk": 0.00032255226049571206,
+   "dF": 0.07166398967604337
+  },
+  "3": {
+   "ok": true,
+   "size": 2.2,
+   "fine": 1.32,
+   "dk": 0.0005003458265877558,
+   "dF": 0.006521580684428319
+  },
+  "4": {
+   "ok": true,
+   "size": 2.2,
+   "fine": 1.32,
+   "dk": 0.00048091445939979494,
+   "dF": 0.022033069694129326
+  },
+  "5": {
+   "ok": true,
+   "size": 2.2,
+   "fine": 1.32,
+   "dk": 0.0004753988830747957,
+   "dF": 0.023875964891888923
+  }
+ },
+ "stop": {
+  "recommended": false
+ },
+ "regression_record": "  FAILED T12 5 mm: max |h/L - saved| over all steps: got 0.00409636, ref 0, err 4.10e-03, tol 1e-06",
+ "finalized": {
+  "time": "2026-11-11T09:08:11",
+  "forced": "",
+  "open_problems": []
+ }
+}
