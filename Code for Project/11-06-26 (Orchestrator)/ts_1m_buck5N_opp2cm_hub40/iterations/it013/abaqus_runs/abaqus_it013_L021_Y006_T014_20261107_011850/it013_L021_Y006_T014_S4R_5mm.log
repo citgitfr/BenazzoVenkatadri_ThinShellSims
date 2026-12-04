@@ -1,0 +1,24 @@
+Analysis initiated from SIMULIA established products
+Abaqus JOB it013_L021_Y006_T014_S4R_5mm
+Abaqus 2026
+Successfully checked out QSD/50 from DSLS server r1132102715640-usw1-licensing-1.3dexperience.3ds.com
+Successfully checked out QXT/50 from DSLS server r1132102715640-usw1-licensing-2.3dexperience.3ds.com
+Abaqus License Manager checked out the following licenses:
+Abaqus/Standard checked out 50 tokens from DSLS server r1132102715640-usw1-licensing-2.3dexperience.3ds.com.
+<276 out of 1200 licenses remain available>.
+Begin Analysis Input File Processor
+11/7/2026 1:19:02 AM
+Run pre.exe
+11/7/2026 1:19:11 AM
+End Analysis Input File Processor
+Begin Abaqus/Standard Analysis
+11/7/2026 1:19:11 AM
+Run standard.exe
+11/7/2026 1:19:19 AM
+End Abaqus/Standard Analysis
+Begin SIM Wrap-up
+11/7/2026 1:19:20 AM
+Run SMASimUtility.exe
+11/7/2026 1:19:20 AM
+End SIM Wrap-up
+Abaqus JOB it013_L021_Y006_T014_S4R_5mm COMPLETED

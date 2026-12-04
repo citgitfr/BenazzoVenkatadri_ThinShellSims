@@ -1,0 +1,113 @@
+{
+ "name": "it005_L021_Y001_S005_torsion",
+ "laminate": {
+  "json": "lam.json"
+ },
+ "geometry": {
+  "L": 1000.0,
+  "section": {
+   "type": "branched",
+   "web_stack": "mirror",
+   "branches": [
+    {
+     "section": {
+      "type": "segments",
+      "segments": [
+       [
+        "line",
+        22.29
+       ]
+      ],
+      "start": [
+       0.0,
+       -22.29
+      ],
+      "heading": 90.0
+     },
+     "laminate": "web"
+    },
+    {
+     "section": {
+      "type": "segments",
+      "segments": [
+       [
+        "arc",
+        -69.64,
+        91.82704284176269
+       ]
+      ],
+      "start": [
+       0.0,
+       0.0
+      ],
+      "heading": 90.0
+     },
+     "laminate": "flange",
+     "flip": true
+    },
+    {
+     "section": {
+      "type": "segments",
+      "segments": [
+       [
+        "arc",
+        69.64,
+        91.70549811265381
+       ]
+      ],
+      "start": [
+       0.0,
+       0.0
+      ],
+      "heading": 90.0
+     },
+     "laminate": "flange"
+    }
+   ]
+  },
+  "size": 5.0
+ },
+ "element": {
+  "type": "ASDShellQ4",
+  "corotational": false
+ },
+ "supports": [
+  {
+   "rigid_end": "x0",
+   "dofs": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "rigid_end": "xL"
+  }
+ ],
+ "loads": [
+  {
+   "node": {
+    "rigid": "xL"
+   },
+   "force": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "moment": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "analysis": {
+  "type": "linear"
+ },
+ "report_node": {
+  "rigid": "xL"
+ }
+}

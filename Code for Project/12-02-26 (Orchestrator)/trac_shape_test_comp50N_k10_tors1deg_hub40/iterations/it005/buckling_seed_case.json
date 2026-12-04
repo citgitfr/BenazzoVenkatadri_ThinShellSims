@@ -1,0 +1,95 @@
+{
+ "name": "it005_L021_Y001_S005_buck",
+ "laminate": {
+  "json": "lam.json"
+ },
+ "geometry": {
+  "L": 1000.0,
+  "section": {
+   "type": "branched",
+   "web_stack": "mirror",
+   "branches": [
+    {
+     "section": {
+      "type": "segments",
+      "segments": [
+       [
+        "line",
+        22.29
+       ]
+      ],
+      "start": [
+       0.0,
+       -22.29
+      ],
+      "heading": 90.0
+     },
+     "laminate": "web"
+    },
+    {
+     "section": {
+      "type": "segments",
+      "segments": [
+       [
+        "arc",
+        -69.64,
+        91.82704284176269
+       ]
+      ],
+      "start": [
+       0.0,
+       0.0
+      ],
+      "heading": 90.0
+     },
+     "laminate": "flange",
+     "flip": true
+    },
+    {
+     "section": {
+      "type": "segments",
+      "segments": [
+       [
+        "arc",
+        69.64,
+        91.70549811265381
+       ]
+      ],
+      "start": [
+       0.0,
+       0.0
+      ],
+      "heading": 90.0
+     },
+     "laminate": "flange"
+    }
+   ]
+  },
+  "size": 5.0
+ },
+ "load": {
+  "type": "compression",
+  "ends": "pinned"
+ },
+ "A": {
+  "step": 0.0005270155764671092,
+  "max": 0.031620934588026554,
+  "n_coarse": 8,
+  "tol": 1e-06,
+  "max_iter": 10,
+  "workers": 16,
+  "n_rounds": 2,
+  "max_step": 0.004216124611736874
+ },
+ "B": {
+  "step": 0.0005270155764671092,
+  "max": 0.02084321896965793,
+  "amplitude": 0.0105,
+  "control": "disp",
+  "tol": 1e-06,
+  "max_iter": 40,
+  "max_step": 0.004216124611736874
+ },
+ "B_cutoff": 50.0,
+ "B_pass": 50.0
+}

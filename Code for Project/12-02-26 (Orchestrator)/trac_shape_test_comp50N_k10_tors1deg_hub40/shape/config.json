@@ -1,0 +1,90 @@
+{
+ "created": "2026-12-02T22:38:27",
+ "base_iter": 1,
+ "material": "L021",
+ "layup": "Y001",
+ "layup_str": "[0/0/0]",
+ "g0": {
+  "id": "R014",
+  "A": [
+   [
+    78.2,
+    80.9
+   ]
+  ],
+  "w": 17,
+  "origin": "literature",
+  "source": "https://ntrs.nasa.gov/citations/20240009041 ; https://ntrs.nasa.gov/citations/20220017221",
+  "note": "NASA Solar Cruiser 30 m TRAC boom (Kosztowny et al. 2024 Table 1), h = 127 mm, t 0.252 mm.",
+  "type": "TRAC",
+  "B": [
+   [
+    78.2,
+    80.9
+   ]
+  ]
+ },
+ "equal_flange_length": false,
+ "bounds": {
+  "w": [
+   8.5,
+   34.0
+  ],
+  "R_A": [
+   39.1,
+   156.4
+  ],
+  "theta_A": [
+   30.0,
+   200.0
+  ],
+  "R_B": [
+   39.1,
+   156.4
+  ],
+  "theta_B": [
+   30.0,
+   200.0
+  ]
+ },
+ "budget": 4,
+ "safety": 1.05,
+ "R_min_coil_mm": 18.365073289784828,
+ "f_scale": 0.04173965627866561,
+ "min_flange_ratio": 0.5,
+ "stage1_step": 0.25,
+ "corrections": {
+  "k": 0.9726868738412568,
+  "buckling": 0.38418383529350125,
+  "twist": 1.4260872274443017
+ },
+ "trust_region": {
+  "w": [
+   11.899999999999999,
+   28.475
+  ],
+  "R_A": [
+   45.50040640145549,
+   101.66000000000001
+  ],
+  "theta_A": [
+   44.00033965612286,
+   114.9
+  ],
+  "R_B": [
+   45.50040640391745,
+   101.66000000000001
+  ],
+  "theta_B": [
+   44.00033957586089,
+   114.9
+  ]
+ },
+ "stage1_x": [
+  23.38,
+  68.96,
+  78.0,
+  68.96,
+  78.0
+ ]
+}

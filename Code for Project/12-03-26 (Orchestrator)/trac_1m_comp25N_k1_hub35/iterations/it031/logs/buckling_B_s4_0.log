@@ -1,0 +1,87 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\.claude\skills\shell-buckling\boom_buckling.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it031\buckling_s4.json" --out "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it031\buckling" --only B
+
+Using ASDShellQ4 - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+  step   1: param -0.00052143, load factor  1.35514, iters 3
+  step   2: param -0.0015643, load factor  4.06515, iters 4
+  step   3: param -0.00365, load factor  9.48358, iters 6
+  step   4: param -0.0057357, load factor  14.8981, iters 8
+  step   5: param -0.0078214, load factor  20.3015, iters 13
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.0195559 (max: 1e-06, Norm deltaR: 0.051025)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 25.6478
+OpenSees > analyze failed, returned: -3 error flag
+  step   6: param -0.0088643, load factor  22.9901, iters 21
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.0023394 (max: 1e-06, Norm deltaR: 0.0323923)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 28.1054
+OpenSees > analyze failed, returned: -3 error flag
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.0465762 (max: 1e-06, Norm deltaR: 0.144793)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 25.6452
+OpenSees > analyze failed, returned: -3 error flag
+  step   7: param -0.0093857, load factor  24.3254, iters 21
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.00222607 (max: 1e-06, Norm deltaR: 0.017084)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 26.9398
+OpenSees > analyze failed, returned: -3 error flag
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.00095013 (max: 1e-06, Norm deltaR: 0.0105138)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 25.6437
+OpenSees > analyze failed, returned: -3 error flag
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 5.03161e-06 (max: 1e-06, Norm deltaR: 0.0197798)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 24.9883
+OpenSees > analyze failed, returned: -3 error flag
+  step   8: param -0.009516, load factor  24.6574, iters 29
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.00045829 (max: 1e-06, Norm deltaR: 0.0182983)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 25.3165
+OpenSees > analyze failed, returned: -3 error flag
+  step   9: param -0.0096464, load factor  24.9883, iters 26
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.00987043 (max: 1e-06, Norm deltaR: 0.0288225)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 25.6481
+OpenSees > analyze failed, returned: -3 error flag
+  step  10: param -0.0097768, load factor  25.3166, iters 34
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.00405847 (max: 1e-06, Norm deltaR: 0.0092245)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 25.9792
+OpenSees > analyze failed, returned: -3 error flag
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.00210393 (max: 1e-06, Norm deltaR: 0.00811385)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 25.6471
+OpenSees > analyze failed, returned: -3 error flag
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.00107531 (max: 1e-06, Norm deltaR: 0.00754423)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 25.4813
+OpenSees > analyze failed, returned: -3 error flag
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.0005037 (max: 1e-06, Norm deltaR: 0.0665066)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 25.3969
+OpenSees > analyze failed, returned: -3 error flag
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.000340533 (max: 1e-06, Norm deltaR: 0.059432)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 25.357
+OpenSees > analyze failed, returned: -3 error flag
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.00196018 (max: 1e-06, Norm deltaR: 0.053546)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 25.3367
+OpenSees > analyze failed, returned: -3 error flag
+  step  11: param -0.0097808, load factor  25.3266, iters 35
+  stall after passing 25: 2 hard steps in a row (cut or >= 0.75 x 40 iterations) at load factor 25.3266; path stopped (lower bound)
+B (ASDShellQ4 imperfect path, amplitude 0.0105 mm): peak 25.327 at 0.0097808 (last point: path stopped or still rising); 1421 s
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it031\buckling\it031_L028_Y001_S031_buck_s4.json

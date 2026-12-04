@@ -1,0 +1,13 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe shell-assemble-run/assemble_run.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\convergence\case_fine.json" --laminate "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\lam.json"
+
+Using ASDShellQ4 - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+500 x 17.4673 mm shell, arc R = 5.56 mm (180.0 deg); 379 x 13 = 4927 quads of 1.32 x 1.34 mm, 5320 nodes
+4927 elements, 31932 DOFs; linear solved in 2.9 s
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\convergence\results\it001_L030_Y001_T008_fine.npz
+report node 5322: u = [0.0, 0.0, -4.55523, -0.0, 0.013615, 0.0]
+max |u| = 4.55548 mm
+laminate piece: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\convergence\it001_L030_Y001_T008_fine_code\laminate_code.py
+    mesh piece: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\convergence\it001_L030_Y001_T008_fine_code\mesh_code.py
+      bc piece: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\convergence\it001_L030_Y001_T008_fine_code\bc_code.py
+joined script: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\convergence\it001_L030_Y001_T008_fine_opensees.py (10473 lines)
+it001_L030_Y001_T008_fine_opensees.py ran in 5.5 s

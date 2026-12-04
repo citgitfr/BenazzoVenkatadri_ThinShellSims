@@ -1,0 +1,2 @@
+run folder: C:\Users\fbenazzo\Desktop\ME295\abaqus_runs\it005_20261203_031327
+script: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-02-26 (Orchestrator)\trac_shape_test_comp50N_k10_tors1deg_hub40\iterations\it005\abaqus_it005_L021_Y001_S005_torsion.py

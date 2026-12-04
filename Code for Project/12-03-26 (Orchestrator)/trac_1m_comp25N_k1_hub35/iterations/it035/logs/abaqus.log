@@ -1,0 +1,53 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe opensees-to-abaqus/opensees_to_abaqus.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it035\it035_L028_Y001_S035_opensees.py"
+
+Using ASDShellQ4 - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+OpenSees reference from C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it035\results\it035_L028_Y001_S035.npz (newer than the script; --rerun to run it again)
+wrote C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it035\abaqus_it035_L028_Y001_S035.py
+  3 cross-section piece(s), 323 elements along x, 3 ply/plies ([0/0/0] h = 0.105 mm), 1 support(s), 1 load(s), linear, S4R
+  OpenSees reference (it035_L028_Y001_S035.npz): report node u = [0.010992, 0.0, -4.999853], max |u_i| = 4.9999 mm, top-ply stress (s1, s2, t12) = [-88.6276, -0.3546, 0.8991] MPa
+model check: it035_L028_Y001_S035_opensees.py (recorded OpenSees calls) vs abaqus_it035_L028_Y001_S035.py (stand-in Abaqus API)
+  [PASS] shell nodes = 323 x 25 grid of the case geometry (8424 nodes)  (max distance 0.0e+00 mm)
+  [PASS] shell normal of each of the 3 section piece(s) = OpenSees facet normal  (min cos 1.0000)
+  [PASS] Abaqus script runs on the stand-in API up to the job
+  [PASS] Abaqus seeds: 323 along x, 25 across the section  ([323] along, 25 across)
+  [PASS] flange: ply angle of each section the same on every facet (from the -local axes)  (max spread 0.0e+00 deg)
+  [PASS] flange: total thickness: Abaqus layup = OpenSees LayeredShell  (0.105 / 0.105 mm)
+  [PASS] flange: ply angles through the thickness (15 OpenSees layers in 3 Abaqus plies, bottom = SNEG)  (0 layer(s) differ)
+  [PASS] flange: ply E1, E2, nu12, G12, transverse G13 = OpenSees  (0 layer(s) differ)
+  [PASS] web: ply angle of each section the same on every facet (from the -local axes)  (max spread 0.0e+00 deg)
+  [PASS] web: total thickness: Abaqus layup = OpenSees LayeredShell  (0.21 / 0.21 mm)
+  [PASS] web: ply angles through the thickness (18 OpenSees layers in 6 Abaqus plies, bottom = SNEG)  (0 layer(s) differ)
+  [PASS] web: ply E1, E2, nu12, G12, transverse G13 = OpenSees  (0 layer(s) differ)
+  [PASS] fixed DOFs = OpenSees (1 nodes)  (0 node(s) differ)
+  [PASS] rigid ends: reference point and coupled nodes = OpenSees rigid end (rigidLink or spokes, 2)
+  [PASS] nodal forces and moments = OpenSees (1 loaded nodes)  (max |diff| / max |load| 0.0e+00)
+  [PASS] linear static (OpenSees LoadControl 1.0, Linear) -> Abaqus StaticStep nlgeom OFF
+  [PASS] report node 8426 = the Abaqus report point
+17/17 checks pass
+Abaqus run: python .claude/orchestrator/tools/run_abaqus.py <this abaqus_*.py> [--cpus N<=8]
+
+=== Abaqus verification of "it035_L028_Y001_S035" ===
+
+ON THE MACHINE WITH ABAQUS
+  1. Copy this ONE file into an empty folder there:
+       abaqus_it035_L028_Y001_S035.py
+  2. In that folder run:
+       abaqus cae noGUI=abaqus_it035_L028_Y001_S035.py
+     (3.1 mm mesh, S4R, job "it035_L028_Y001_S035_S4R_3p1mm". For another mesh / element, e.g.
+      abaqus cae noGUI=abaqus_it035_L028_Y001_S035.py -- 1.55 S4
+      the job and every file name below become "it035_L028_Y001_S035_S4_1p55mm".)
+  3. When it finishes, open it035_L028_Y001_S035_S4R_3p1mm_results.txt and check that it does NOT say
+     "ODB extraction failed". If it does, copy .claude/verification/odb_extract.py
+     from the project into the same folder and run:
+       abaqus python odb_extract.py it035_L028_Y001_S035_S4R_3p1mm.odb
+     Optional: open the model in Abaqus/CAE to check the set-up:
+       abaqus cae database=it035_L028_Y001_S035_S4R_3p1mm.cae
+
+COPY BACK TO THIS MACHINE, into C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it035
+  it035_L028_Y001_S035_S4R_3p1mm_odb.npz        REQUIRED: the Abaqus results as plain arrays
+  it035_L028_Y001_S035_S4R_3p1mm_results.txt    recommended: run log and Abaqus vs embedded OpenSees values
+  not needed: it035_L028_Y001_S035_S4R_3p1mm.odb / .cae / .dat / .msg / .sta (keep them there for inspection)
+
+THEN TELL CLAUDE (paste):
+  Run the OpenSeesAbaqusResultsComparator agent on C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it035\results\it035_L028_Y001_S035.npz and C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it035\it035_L028_Y001_S035_S4R_3p1mm_odb.npz
+(also in C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it035\abaqus_it035_L028_Y001_S035_instructions.txt)

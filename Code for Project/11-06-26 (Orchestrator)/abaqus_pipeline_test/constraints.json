@@ -1,0 +1,29 @@
+{
+ "constraints": [
+  {
+   "name": "boom length",
+   "text": "boom length 500 mm (requirements.json)",
+   "expr": "L",
+   "op": "==",
+   "limit": 500,
+   "tol": 0.01,
+   "units": "mm"
+  },
+  {
+   "name": "bending stiffness",
+   "text": "tip stiffness at least 0.02 N/mm when bent downwards",
+   "expr": "abs(force_z) / abs(tip_uz)",
+   "op": ">=",
+   "limit": 0.02,
+   "units": "N/mm"
+  },
+  {
+   "name": "coiling on hub",
+   "text": "coils on a 40 mm hub",
+   "expr": "F_hub",
+   "op": "<",
+   "limit": 1,
+   "units": "-"
+  }
+ ]
+}

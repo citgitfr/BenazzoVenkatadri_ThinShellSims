@@ -1,0 +1,45 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\.claude\skills\shell-buckling\boom_buckling.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-02-26 (Orchestrator)\trac_shape_test_comp50N_k10_tors1deg_hub40\iterations\it005\buckling.json" --out "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-02-26 (Orchestrator)\trac_shape_test_comp50N_k10_tors1deg_hub40\iterations\it005\buckling" --only B
+
+Using ASDShellQ4 - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+  step   1: param -0.00052702, load factor  2.71576, iters 3
+  step   2: param -0.001581, load factor  8.14706, iters 5
+  step   3: param -0.0036891, load factor  19.0081, iters 8
+  step   4: param -0.0057972, load factor  29.861, iters 15
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.000299821 (max: 1e-06, Norm deltaR: 1.36182)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 40.5779
+OpenSees > analyze failed, returned: -3 error flag
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 7.51205e-05 (max: 1e-06, Norm deltaR: 0.0300294)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 35.2678
+OpenSees > analyze failed, returned: -3 error flag
+  step   5: param -0.0063242, load factor  32.5669, iters 29
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.0417501 (max: 1e-06, Norm deltaR: 0.181085)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 37.9487
+OpenSees > analyze failed, returned: -3 error flag
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.00122204 (max: 1e-06, Norm deltaR: 0.146445)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 35.2676
+OpenSees > analyze failed, returned: -3 error flag
+  step   6: param -0.0065877, load factor  33.8821, iters 33
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 6.0862e-05 (max: 1e-06, Norm deltaR: 0.448248)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 36.6126
+OpenSees > analyze failed, returned: -3 error flag
+  step   7: param -0.0068512, load factor  35.1295, iters 25
+  step   8: param -0.0073782, load factor  37.6043, iters 25
+  step   9: param -0.0079052, load factor  40.0703, iters 25
+  step  10: param -0.0084322, load factor  42.5291, iters 21
+  step  11: param -0.0089593, load factor  44.9818, iters 21
+  step  12: param -0.0094863, load factor  47.4289, iters 23
+  step  13: param -0.010013, load factor  49.871, iters 25
+  step  14: param -0.01054, load factor  52.3088, iters 29
+  cutoff: load factor 52.3088 >= 50, path stopped
+B (ASDShellQ4 imperfect path, amplitude 0.0105 mm): peak 52.309 at 0.01054 (last point: path stopped or still rising); 2412 s
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-02-26 (Orchestrator)\trac_shape_test_comp50N_k10_tors1deg_hub40\iterations\it005\buckling\it005_L021_Y001_S005_buck.json

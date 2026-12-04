@@ -1,0 +1,73 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe laminate-properties/laminate_properties.py --catalog L021 --layup [0/-60/0] --check --save-json "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\ts_1m_buck5N_opp2cm_hub40\iterations\it015\lam.json"
+
+Using ASDShellQ4 - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+Ply material: L021 M40JB / NTPT ThinPreg TP80EP epoxy (thin ply)  (N, mm, MPa)
+E1          222000 MPa     input
+E2            7010 MPa     input
+E3            7010 MPa     = E2
+G12           4660 MPa     input
+G13           4660 MPa     = G12
+G23        2417.24 MPa     = E2 / (2 (1 + nu23))
+nu12         0.314         input
+nu13         0.314         = nu12
+nu23          0.45         input
+nu21    0.00991505         = nu12 E2 / E1
+nu31    0.00991505         = nu13 E3 / E1 (OpenSees vzx)
+nu32          0.45         = nu23 E3 / E2
+rho              0 t/mm^3  input
+Xt            2250 MPa     strength
+Xc            1052 MPa     strength
+Yt              23 MPa     strength
+Yc           117.7 MPa     strength
+S            88.26 MPa     strength
+t_ply        0.035 mm      catalog ply thickness
+NOTE: nu23 is an estimate (* in the catalog)
+NOTE: G23_catalog is an estimate (* in the catalog)
+
+Layup bottom (-z) to top (+z): [0/-60/0] h = 0.105 mm, 5 layers per ply (15 through h)
+ply   theta        t        z0        z1  element
+  1       0    0.035   -0.0525   -0.0175  1
+  2     -60    0.035   -0.0175    0.0175  2
+  3       0    0.035    0.0175    0.0525  1
+2 coincident ASDShellQ4 per facet (one per distinct angle), each "-noeas" and "-local" at its angle
+
+Q11 = 222693, Q22 = 7031.89, Q12 = 2208.01, Q66 = 4660 MPa
+
+ABD from classical lamination theory:
+A [N/mm]  (N = A eps + B k)
+               eps_xx       eps_yy       gam_xy
+Nxx           16365.4      1588.11     -851.182
+Nyy           1588.11      5043.19     -2417.26
+Nxy          -851.182     -2417.26      1845.57
+B [N]
+                 k_xx         k_yy         k_xy
+Nxx                 0  4.44089e-15 -2.63672e-15
+Nyy       4.44089e-15  1.42109e-14 -7.48801e-15
+Nxy      -2.63672e-15 -7.48801e-15  4.44089e-15
+D [N mm]  (M = B eps + D k)
+                 k_xx         k_yy         k_xy
+Mxx           20.7666     0.351457   -0.0868914
+Myy          0.351457      1.11781    -0.246762
+Mxy        -0.0868914    -0.246762     0.587997
+(CLT with Q_bar from rotation vs Tsai-Pagano invariants: max rel. difference 4.2e-17)
+
+ABD measured from OpenSeesPy (one facet, imposed strains, work):
+A [N/mm]  (N = A eps + B k)
+               eps_xx       eps_yy       gam_xy
+Nxx           16365.4      1588.11     -851.182
+Nyy           1588.11      5043.19     -2417.26
+Nxy          -851.182     -2417.26      1845.57
+B [N]
+                 k_xx         k_yy         k_xy
+Nxx       1.21253e-13 -7.62431e-16  1.30269e-15
+Nyy      -2.33036e-16 -6.13997e-16   3.7001e-15
+Nxy       7.21267e-16   2.7631e-15 -3.82157e-16
+D [N mm]  (M = B eps + D k)
+                 k_xx         k_yy         k_xy
+Mxx           20.6998     0.344972   -0.0834158
+Myy          0.344972      1.09722    -0.236892
+Mxy        -0.0834158    -0.236892     0.580461
+
+OpenSeesPy vs CLT, max relative difference: A 1.7e-16, B 2.1e-16, D 3.2e-03   (expect A, B ~1e-15; D ~1/(layers)^2 = 4.4e-03, OpenSees lower)
+
+Laminate definition saved to C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\ts_1m_buck5N_opp2cm_hub40\iterations\it015\lam.json

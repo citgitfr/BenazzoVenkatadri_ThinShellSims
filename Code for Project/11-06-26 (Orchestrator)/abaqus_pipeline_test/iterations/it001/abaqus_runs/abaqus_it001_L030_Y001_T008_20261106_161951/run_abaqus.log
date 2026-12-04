@@ -1,0 +1,22 @@
+$ C:\SIMULIA\Commands2026\abaqus.BAT cae noGUI=abaqus_it001_L030_Y001_T008.py
+(cwd C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\abaqus_runs\abaqus_it001_L030_Y001_T008_20261106_161951)
+Successfully checked out QAE/1 from DSLS server r1132102715640-usw1-licensing-1.3dexperience.3ds.com
+Successfully checked out QAX/1 from DSLS server r1132102715640-usw1-licensing-2.3dexperience.3ds.com
+Abaqus License Manager checked out the following license:
+"QAE" from DSLS server r1132102715640-usw1-licensing-2.3dexperience.3ds.com
+<2 out of 11 licenses remain available>.
+shell normal flipped on the face through [0.0, 0.0]
+ODB extraction: done by run_abaqus.py after this script (abaqus python odb_extract.py)
+=== it001_L030_Y001_T008_S4R_2p2mm: S4R, 2.2 mm mesh, 1816 elements, 2052 nodes
+Report node displacement (final frame)
+[CHECK] uz                                 Abaqus = -4.9837   OpenSees = -4.6423   diff = -7.35%
+[CHECK] ry                                 Abaqus = +0.0149   OpenSees = +0.013878   diff = +7.37%
+[CHECK] max |u_i| over the model [mm]      Abaqus = +4.9837   OpenSees = +4.6423   diff = +7.35%
+Top-ply top-surface stress, ply axes [MPa] (section point 9), largest magnitude
+[CHECK] s1 (S11)                           Abaqus = +25.041   OpenSees = +23.398   diff = +7.02%
+[CHECK] s2 (S22)                           Abaqus = -0.16841   OpenSees = +0.17559   diff = -195.91%
+[CHECK] t12 (S12)                          Abaqus = -0.13934   OpenSees = +0.13955   diff = -199.85%
+
+SOME COMPARISONS DIFFER BY MORE THAN 3% (see CHECK lines)
+$ C:\SIMULIA\Commands2026\abaqus.BAT python C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\.claude\verification\odb_extract.py it001_L030_Y001_T008_S4R_2p2mm.odb it001_L030_Y001_T008_S4R_2p2mm_odb.npz
+(cwd C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\abaqus_runs\abaqus_it001_L030_Y001_T008_20261106_161951)

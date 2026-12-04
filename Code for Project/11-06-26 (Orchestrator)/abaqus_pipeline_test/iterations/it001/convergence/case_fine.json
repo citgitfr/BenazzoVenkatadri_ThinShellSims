@@ -1,0 +1,54 @@
+{
+ "name": "it001_L030_Y001_T008_fine",
+ "laminate": {
+  "json": "C:\\Users\\fbenazzo\\Desktop\\ME295\\BenazzoVenkatadri_ThinShellSims\\Code for Project\\11-06-26 (Orchestrator)\\abaqus_pipeline_test\\iterations\\it001\\lam.json"
+ },
+ "geometry": {
+  "L": 500.0,
+  "section": {
+   "type": "arc",
+   "R": 5.56,
+   "b": 17.467255
+  },
+  "size": 1.32,
+  "boom": "T008"
+ },
+ "element": {
+  "type": "ASDShellQ4",
+  "corotational": false
+ },
+ "supports": [
+  {
+   "rigid_end": "x0",
+   "dofs": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "rigid_end": "xL"
+  }
+ ],
+ "loads": [
+  {
+   "node": {
+    "rigid": "xL"
+   },
+   "force": [
+    0.0,
+    0.0,
+    -0.1
+   ]
+  }
+ ],
+ "analysis": {
+  "type": "linear"
+ },
+ "report_node": {
+  "rigid": "xL"
+ }
+}

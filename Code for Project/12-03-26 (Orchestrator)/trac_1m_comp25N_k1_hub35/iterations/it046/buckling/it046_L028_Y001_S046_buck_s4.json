@@ -1,0 +1,165 @@
+{
+ "case": {
+  "name": "it046_L028_Y001_S046_buck_s4",
+  "laminate": {
+   "json": "lam.json"
+  },
+  "geometry": {
+   "L": 1000.0,
+   "section": {
+    "type": "branched",
+    "web_stack": "mirror",
+    "branches": [
+     {
+      "section": {
+       "type": "segments",
+       "segments": [
+        [
+         "line",
+         11.0
+        ]
+       ],
+       "start": [
+        0.0,
+        -11.0
+       ],
+       "heading": 90.0
+      },
+      "laminate": "web"
+     },
+     {
+      "section": {
+       "type": "segments",
+       "segments": [
+        [
+         "arc",
+         -52.56,
+         29.81371428256714
+        ]
+       ],
+       "start": [
+        0.0,
+        0.0
+       ],
+       "heading": 90.0
+      },
+      "laminate": "flange",
+      "flip": true
+     },
+     {
+      "section": {
+       "type": "segments",
+       "segments": [
+        [
+         "arc",
+         52.56,
+         29.81371428256714
+        ]
+       ],
+       "start": [
+        0.0,
+        0.0
+       ],
+       "heading": 90.0
+      },
+      "laminate": "flange"
+     }
+    ]
+   },
+   "size": 4.0
+  },
+  "load": {
+   "type": "compression",
+   "ends": "pinned"
+  },
+  "A": {
+   "step": 0.0005437329170476709,
+   "max": 0.032623975022860255,
+   "n_coarse": 8,
+   "tol": 1e-06,
+   "max_iter": 10,
+   "workers": 16,
+   "n_rounds": 2,
+   "max_step": 0.004349863336381367
+  },
+  "B": {
+   "step": 0.0005437329170476709,
+   "max": 0.024359234683735662,
+   "amplitude": 0.0105,
+   "control": "disp",
+   "tol": 1e-06,
+   "max_iter": 40,
+   "max_step": 0.004349863336381367
+  },
+  "B_cutoff": 28.000000000000004,
+  "B_pass": 25.0,
+  "mode_file": "C:\\Users\\fbenazzo\\Desktop\\ME295\\BenazzoVenkatadri_ThinShellSims\\Code for Project\\12-03-26 (Orchestrator)\\trac_1m_comp25N_k1_hub35\\buckling_seeds\\seed_eeac387ed6fd.npz",
+  "mode_label": "segment LBA"
+ },
+ "B": {
+  "peak_load": 24.31418896569513,
+  "param_at_peak": 0.009413376126387804,
+  "amplitude": 0.0105,
+  "imperfection": "segment LBA",
+  "history": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    -0.0005437329170476709,
+    1.4067339121229767,
+    3.0
+   ],
+   [
+    -0.0016311987511430127,
+    4.219964363666107,
+    4.0
+   ],
+   [
+    -0.0038061304193336963,
+    9.845169054199648,
+    6.0
+   ],
+   [
+    -0.00598106208752438,
+    15.467417097585466,
+    8.0
+   ],
+   [
+    -0.008155993755715064,
+    21.081468756999886,
+    17.0
+   ],
+   [
+    -0.009243459589810406,
+    23.87859970712785,
+    40.0
+   ],
+   [
+    -0.009277442897125886,
+    23.965764118893812,
+    37.0
+   ],
+   [
+    -0.009311426204441366,
+    24.052906906047752,
+    28.0
+   ],
+   [
+    -0.009345409511756846,
+    24.140026987625692,
+    36.0
+   ],
+   [
+    -0.009413376126387804,
+    24.31418896569513,
+    36.0
+   ]
+  ],
+  "time": 1117.7869696002454,
+  "peak_is_last_point": true,
+  "stop": "no_convergence"
+ }
+}

@@ -1,0 +1,7 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe shell-visualize/shell_visualize.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\results\it001_L030_Y001_T008.npz" --png "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\results\it001_L030_Y001_T008.png" --no-gui --boom T008
+
+web facets: 0 of 1816 (no web (T008 is a TS))
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\results\it001_L030_Y001_T008.vtp: 1816 facets, 2054 nodes
+k_xx [1/mm]: min -2.7932e-05, max 0.00011999
+hashin_max [-]: min 3.0865e-07, max 0.00015692
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\results\it001_L030_Y001_T008.png

@@ -1,0 +1,101 @@
+{
+ "iter": 1,
+ "key": "L028/Y001/R013",
+ "material": "L028",
+ "layup": "Y001",
+ "layup_str": "[0/0/0]",
+ "geometry": "R013",
+ "type": "TRAC",
+ "section": {
+  "type": "boom",
+  "id": "R013"
+ },
+ "R": 37.24,
+ "b": 83.99527361312259,
+ "L": 1000.0,
+ "size": 3.0,
+ "name": "it001_L028_Y001_R013",
+ "reason": "Material L028 (M55JB/PAEK, E1 310 GPa, 1610 kg/m3) has the highest E1/density among the passing rows, and k (est 1.086 vs 1.0 N/mm) is the governing constraint. Geometry R013 (TRAC, R 39 mm, 60 deg flanges, 37.2 mm flange arc) gives k 1.086 with buckling est 135 N >> 25 N and F_hub 0.34 at the 35 mm hub. Layup Y001 [0/0/0] (0.105 mm) is the thinnest catalog layup, lightest (15.21 g, rank 3) with all-0 plies for EI.",
+ "override": "",
+ "screen_rank": 3,
+ "h_mm": 0.10499999999999998,
+ "k_est": 1.085912562588052,
+ "buckling_est": 134.96526544176047,
+ "Ex": 310000.00000000006,
+ "EIz": 377142728.5670628,
+ "EIy": 185805113.74428752,
+ "F_flat": 0.057313194411929565,
+ "F_hub": 0.33749080709674245,
+ "r_min": 37.24,
+ "cross_ply": true,
+ "GJ_est": 186.20528054758003,
+ "twist_est": null,
+ "kGAz": 26993.634196002655,
+ "kGAy": 9197.06935435927,
+ "exploratory": false,
+ "buckling_est_cal": 134.96526544176047,
+ "abd_check": {
+  "A": 3.3e-16,
+  "B": 9.3e-17,
+  "D": 0.0044,
+  "D_expected": 0.0044,
+  "ok": true
+ },
+ "failure_log": "Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it001/logs/failure.log",
+ "F_governing_fc": 0.05731,
+ "buckling_value": 32.77433635582336,
+ "buckling_kind": "B LOWER BOUND: path passed the cutoff 28 (= 1.12 x requirement) on the 4 mm B mesh still rising; stopped there by design",
+ "buckling_A": null,
+ "buckling_B": 32.77433635582336,
+ "buckling_amplitude": 0.0105,
+ "buckling_imperfection": "segment LBA",
+ "buckling_notes": [
+  "seed: segment LBA (segment L 440 mm, 4 x 8 mm, tiled; 47 s)"
+ ],
+ "buckling_pipeline": "fast",
+ "buckling_B_size": 4.0,
+ "buckling_seed": {
+  "method": "segment LBA",
+  "model": "segment L 440 mm, 4 x 8 mm, tiled",
+  "ndof": 7729,
+  "lam": [
+   67.37259044704493,
+   67.37731920485116,
+   67.38934630188483,
+   67.39415573084534
+  ],
+  "lam_small": 0.025,
+  "times": {
+   "K0": 9.86918929964304,
+   "K1": 18.75075520016253,
+   "eig": 18.248035598546267,
+   "total": 46.867980098351836
+  },
+  "time": 46.867980098351836,
+  "target_dofs": 34650,
+  "global_scan": {
+   "skipped": "Euler 1833.8 >= segment 67.373"
+  },
+  "key": {
+   "section": {
+    "type": "boom",
+    "id": "R013"
+   },
+   "L": 1000.0,
+   "size": 4.0,
+   "load": {
+    "type": "compression",
+    "ends": "pinned"
+   }
+  },
+  "cached": false
+ },
+ "buckling_fine_check": null,
+ "buckling_time_s": 110.431113,
+ "k_fe": 1.0778897126813238,
+ "k_beam": 1.085912562588052,
+ "k_ratio": 0.9926118822241017,
+ "sanity": [],
+ "feasible": true,
+ "objective": 0.01521013643120571
+}

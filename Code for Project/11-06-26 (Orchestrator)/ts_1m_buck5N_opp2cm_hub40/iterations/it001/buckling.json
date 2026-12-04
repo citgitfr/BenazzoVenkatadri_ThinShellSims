@@ -1,0 +1,30 @@
+{
+ "name": "it001_L038_Y001_T014_buck",
+ "laminate": {
+  "json": "lam.json"
+ },
+ "geometry": {
+  "L": 1000.0,
+  "section": {
+   "type": "arc",
+   "R": 20,
+   "b": 79.93608
+  },
+  "size": 5.0
+ },
+ "load": {
+  "type": "compression",
+  "ends": "pinned"
+ },
+ "A": {
+  "step": 0.006107238111243091,
+  "max": 0.3664342866745855,
+  "n_coarse": 8
+ },
+ "B": {
+  "step": 0.006107238111243091,
+  "max": 0.3664342866745855,
+  "amplitude": 0.0105,
+  "control": "disp"
+ }
+}

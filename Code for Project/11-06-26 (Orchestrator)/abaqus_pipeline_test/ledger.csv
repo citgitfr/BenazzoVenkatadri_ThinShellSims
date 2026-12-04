@@ -1,0 +1,2 @@
+iter,material,layup,geometry,type,h_mm,size_mm,mass_kg,k_fe,k_beam,k_ratio,buckling_fe,buckling_kind,buckling_est,F_sim,F_flat,F_hub,F_governing,feasible,objective,sanity,override,reason
+1,L030,Y001,T008,TS,0.10499999999999998,2.2,0.0014487282329063535,0.021540853787144792,0.02226811422223691,0.9673407263931726,,,,0.00015691786633819328,0.9011737054142825,0.9831250637493577,0.9011737054142822,True,0.0014487282329063535,,,"Pipeline test: TOP rank 1, lightest predicted-feasible design (mass 0.001458 kg, k_cal 0.02227 >= 0.02 N/mm, F_hub 0.983 < 1)."

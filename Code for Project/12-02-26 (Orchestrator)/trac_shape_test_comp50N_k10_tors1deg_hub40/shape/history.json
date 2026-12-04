@@ -1,0 +1,124 @@
+{
+ "observations": [
+  {
+   "iter": 1,
+   "x": [
+    17.0,
+    78.2,
+    80.9,
+    78.2,
+    80.9
+   ],
+   "fe": {
+    "k": 12.025151587722164,
+    "twist": 0.03781333148644684,
+    "F_sim": 0.019894699457308443,
+    "buckling": 50.3086049525263,
+    "F_torsion": 1.022e-07,
+    "F_axial50N": 4.585e-06
+   },
+   "buckling_kind": "B LOWER BOUND: path passed the cutoff 50 (= 1 x requirement) on the 5 mm B mesh still rising; stopped there by design",
+   "feasible": true,
+   "sane": true,
+   "objective": 0.0417353262896334,
+   "mass": 0.0417353262896334,
+   "geometry": "R014"
+  },
+  {
+   "iter": 2,
+   "x": [
+    23.38,
+    68.96,
+    78.0,
+    68.96,
+    78.0
+   ],
+   "fe": {
+    "k": 10.556963361233302,
+    "twist": 0.08450317105986513,
+    "F_sim": 0.024843345581010406,
+    "buckling": 52.07177645618889,
+    "F_torsion": 2.618e-07,
+    "F_axial50N": 5.686e-06
+   },
+   "buckling_kind": "B LOWER BOUND: path passed the cutoff 50 (= 1 x requirement) on the 5 mm B mesh still rising; stopped there by design",
+   "feasible": true,
+   "sane": true,
+   "objective": 0.038407524548834455,
+   "mass": 0.038407524548834455,
+   "geometry": "S002"
+  },
+  {
+   "iter": 3,
+   "x": [
+    28.48,
+    68.16,
+    69.96,
+    68.16,
+    69.96
+   ],
+   "fe": {
+    "k": 10.375811101337604,
+    "twist": 0.1842907896015266,
+    "F_sim": 0.02538062698732579,
+    "buckling": 22.37293987105807,
+    "F_torsion": 6.255e-07,
+    "F_axial50N": 6.854e-06
+   },
+   "buckling_kind": "B STALL: no convergence beyond this load, far short of the path range (limit point; falling branch not traced; Abaqus Riks to confirm)",
+   "feasible": false,
+   "sane": true,
+   "objective": 0.036588882694126204,
+   "mass": 0.036588882694126204,
+   "geometry": "S003"
+  },
+  {
+   "iter": 4,
+   "x": [
+    22.14,
+    70.32,
+    75.49,
+    70.32,
+    75.49
+   ],
+   "fe": {
+    "k": 10.16793283830319,
+    "twist": 0.09626877352834594,
+    "F_sim": 0.025218892340067522,
+    "buckling": 50.316658731084026,
+    "F_torsion": 3.019e-07,
+    "F_axial50N": 6.296e-06
+   },
+   "buckling_kind": "B LOWER BOUND: path passed the cutoff 50 (= 1 x requirement) on the 5 mm B mesh still rising; stopped there by design",
+   "feasible": true,
+   "sane": true,
+   "objective": 0.037599139120139784,
+   "mass": 0.037599139120139784,
+   "geometry": "S004"
+  },
+  {
+   "iter": 5,
+   "x": [
+    22.29,
+    69.64,
+    75.55,
+    69.64,
+    75.45
+   ],
+   "fe": {
+    "k": 10.012306287964684,
+    "twist": 0.10041382245205395,
+    "F_sim": 0.0257522870793994,
+    "buckling": 52.308834403555814,
+    "F_torsion": 3.159e-07,
+    "F_axial50N": 6.329e-06
+   },
+   "buckling_kind": "B LOWER BOUND: path passed the cutoff 50 (= 1 x requirement) on the 5 mm B mesh still rising; stopped there by design",
+   "feasible": true,
+   "sane": true,
+   "objective": 0.037358121607246435,
+   "mass": 0.037358121607246435,
+   "geometry": "S005"
+  }
+ ]
+}

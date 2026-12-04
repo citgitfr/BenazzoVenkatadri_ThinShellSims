@@ -1,0 +1,50 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\.claude\skills\shell-buckling\boom_buckling.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-02-26 (Orchestrator)\trac_shape_test_comp50N_k10_tors1deg_hub40\iterations\it004\buckling.json" --out "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-02-26 (Orchestrator)\trac_shape_test_comp50N_k10_tors1deg_hub40\iterations\it004\buckling" --only B
+
+Using ASDShellQ4 - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+  step   1: param -0.00052118, load factor  2.69906, iters 3
+  step   2: param -0.0015635, load factor  8.09699, iters 5
+  step   3: param -0.0036483, load factor  18.8914, iters 8
+  step   4: param -0.005733, load factor  29.6788, iters 13
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.00292192 (max: 1e-06, Norm deltaR: 0.184107)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 40.3694
+OpenSees > analyze failed, returned: -3 error flag
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.003255 (max: 1e-06, Norm deltaR: 0.59693)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 35.0471
+OpenSees > analyze failed, returned: -3 error flag
+  step   5: param -0.0062542, load factor  32.3709, iters 17
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.00012355 (max: 1e-06, Norm deltaR: 0.0646191)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 37.732
+OpenSees > analyze failed, returned: -3 error flag
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.00303354 (max: 1e-06, Norm deltaR: 0.398308)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 35.0471
+OpenSees > analyze failed, returned: -3 error flag
+  step   6: param -0.0065148, load factor  33.7103, iters 37
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.00108515 (max: 1e-06, Norm deltaR: 0.102316)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 36.3973
+OpenSees > analyze failed, returned: -3 error flag
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 40 iterations  current Norm: 0.000547522 (max: 1e-06, Norm deltaR: 0.0444316)
+AcceleratedNewton::solveCurrentStep() -The ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 35.0478
+OpenSees > analyze failed, returned: -3 error flag
+  step   7: param -0.0066451, load factor  34.3603, iters 33
+  step   8: param -0.0069056, load factor  35.6077, iters 29
+  step   9: param -0.0074268, load factor  38.0765, iters 25
+  step  10: param -0.007948, load factor  40.5366, iters 25
+  step  11: param -0.0084692, load factor  42.9899, iters 23
+  step  12: param -0.0089904, load factor  45.4373, iters 21
+  step  13: param -0.0095116, load factor  47.8793, iters 23
+  step  14: param -0.010033, load factor  50.3167, iters 19
+  cutoff: load factor 50.3167 >= 50, path stopped
+B (ASDShellQ4 imperfect path, amplitude 0.0105 mm): peak 50.317 at 0.010033 (last point: path stopped or still rising); 2206 s
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-02-26 (Orchestrator)\trac_shape_test_comp50N_k10_tors1deg_hub40\iterations\it004\buckling\it004_L021_Y001_S004_buck.json

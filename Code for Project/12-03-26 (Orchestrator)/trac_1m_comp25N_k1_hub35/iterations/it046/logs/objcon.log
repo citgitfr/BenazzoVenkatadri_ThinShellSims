@@ -1,0 +1,18 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe objective-constraints/objective_constraints.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it046\results\it046_L028_Y001_S046.npz" --constraints "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\constraints.json" --flatten-radius 52.56 --json "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it046\objcon.json" --value F_hub=0.336277268708965 --value buckling_load=24.31418896569513
+
+Objective / constraints: it046_L028_Y001_S046  [[0/0/0] h = 0.105 mm]
+OBJECTIVE  minimize mass: 0.0137978 kg (13.8 g)
+CONSTRAINTS (g <= 0 is satisfied; g_rel = g / |limit|)
+  [satisfied    ] no failure: F_governing < 1.0  value 0.0287715, limit 1, g -0.971228, g_rel -0.971228
+  [satisfied    ] boom length: L == 1000  value 1000, limit 1000, g -0.01, g_rel -1e-05
+  [satisfied    ] bending stiffness: abs(force_z) / abs(tip_uz) >= 1.0  value 1.00091, limit 1, g -0.000907261, g_rel -0.000907261
+  [VIOLATED     ] buckling: buckling_load >= 25.0  value 24.3142, limit 25, g 0.685811, g_rel 0.0274324
+  [satisfied    ] coiling on hub: F_hub < 1  value 0.336277, limit 1, g -0.663723, g_rel -0.663723
+FEASIBLE: NO
+  note: web facets: 1380 of 8280 (the web facets of the FE model, which carry the doubled mirror laminate)
+  note: catalog L028 rho = 1610 kg/m^3
+  note: tip = free end xL: rigid end master node at xL
+  note: S23 = Yc/2 (default)
+  note: coiling: flange flattened from r = 52.56 mm (given with --flatten-radius), F = 0.02877 (matrix tension)
+  note: critical point of the simulation: {'group': 'web', 'facet': 0, 'i': 0, 'j': 0, 'ply': 6, 'theta': 0.0, 'at': 'top', 'mode': 'fibre compression', 's1_s2_t12': [-95.13676219184534, -0.46994028143726785, -0.8511939152677541]}
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it046\objcon.json

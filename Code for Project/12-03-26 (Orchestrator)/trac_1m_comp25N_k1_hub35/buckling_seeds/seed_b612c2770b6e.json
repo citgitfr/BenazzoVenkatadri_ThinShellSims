@@ -1,0 +1,92 @@
+{
+ "method": "segment LBA",
+ "model": "segment L 544 mm, 4 x 8 mm, tiled",
+ "ndof": 7867,
+ "lam": [
+  27.62413155940001,
+  27.815516706271815,
+  31.24077161106281,
+  31.2452885759043
+ ],
+ "lam_small": 0.025,
+ "times": {
+  "K0": 10.590428400784731,
+  "K1": 28.3338657990098,
+  "eig": 22.207766300067306,
+  "total": 61.132060499861836
+ },
+ "time": 61.132060499861836,
+ "target_dofs": 28626,
+ "global_scan": {
+  "skipped": "Euler 259.12 >= segment 27.624"
+ },
+ "key": {
+  "section": {
+   "type": "branched",
+   "web_stack": "mirror",
+   "branches": [
+    {
+     "section": {
+      "type": "segments",
+      "segments": [
+       [
+        "line",
+        10.0
+       ]
+      ],
+      "start": [
+       0.0,
+       -10.0
+      ],
+      "heading": 90.0
+     },
+     "laminate": "web"
+    },
+    {
+     "section": {
+      "type": "segments",
+      "segments": [
+       [
+        "arc",
+        -58.0,
+        30.874874467779687
+       ]
+      ],
+      "start": [
+       0.0,
+       0.0
+      ],
+      "heading": 90.0
+     },
+     "laminate": "flange",
+     "flip": true
+    },
+    {
+     "section": {
+      "type": "segments",
+      "segments": [
+       [
+        "arc",
+        58.0,
+        30.874874467779687
+       ]
+      ],
+      "start": [
+       0.0,
+       0.0
+      ],
+      "heading": 90.0
+     },
+     "laminate": "flange"
+    }
+   ]
+  },
+  "L": 1000.0,
+  "size": 4.0,
+  "load": {
+   "type": "compression",
+   "ends": "pinned"
+  }
+ },
+ "cached": false
+}

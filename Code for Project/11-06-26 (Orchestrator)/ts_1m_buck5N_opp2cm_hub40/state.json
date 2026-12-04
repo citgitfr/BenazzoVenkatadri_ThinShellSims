@@ -1,0 +1,298 @@
+{
+ "study": "Code for Project/11-06-26 (Orchestrator)/ts_1m_buck5N_opp2cm_hub40",
+ "created": "2026-11-06T16:36:16",
+ "req_hash": "28e07567b18f",
+ "phase": "finalized",
+ "iteration": 20,
+ "max_iterations": 100,
+ "steps": [
+  "laminate",
+  "model",
+  "visualize",
+  "failure",
+  "buckling",
+  "objcon"
+ ],
+ "iter_steps_done": [
+  "laminate",
+  "model",
+  "visualize",
+  "failure",
+  "buckling",
+  "objcon"
+ ],
+ "designs": {
+  "L038/Y001/T014": {
+   "iter": 1,
+   "feasible": false,
+   "objective": 0.012640939039851907,
+   "sanity": false
+  },
+  "L006/Y001/T014": {
+   "iter": 2,
+   "feasible": true,
+   "objective": 0.012808368696008885,
+   "sanity": false
+  },
+  "L021/Y001/T015": {
+   "iter": 3,
+   "feasible": true,
+   "objective": 0.013111118832926281,
+   "sanity": false
+  },
+  "L005/Y001/T014": {
+   "iter": 4,
+   "feasible": true,
+   "objective": 0.012892083524087375,
+   "sanity": false
+  },
+  "L010/Y001/T014": {
+   "iter": 5,
+   "feasible": true,
+   "objective": 0.012892083524087375,
+   "sanity": false
+  },
+  "L012/Y001/T014": {
+   "iter": 6,
+   "feasible": true,
+   "objective": 0.012892083524087375,
+   "sanity": false
+  },
+  "L009/Y001/T014": {
+   "iter": 7,
+   "feasible": true,
+   "objective": 0.012975798352165864,
+   "sanity": false
+  },
+  "L021/Y001/T014": {
+   "iter": 8,
+   "feasible": true,
+   "objective": 0.013059513180244352,
+   "sanity": false
+  },
+  "L021/Y002/T014": {
+   "iter": 9,
+   "feasible": true,
+   "objective": 0.013059513180244352,
+   "sanity": false
+  },
+  "L021/Y003/T014": {
+   "iter": 10,
+   "feasible": true,
+   "objective": 0.013059513180244352,
+   "sanity": false
+  },
+  "L021/Y004/T014": {
+   "iter": 11,
+   "feasible": true,
+   "objective": 0.013059513180244352,
+   "sanity": false
+  },
+  "L021/Y005/T014": {
+   "iter": 12,
+   "feasible": true,
+   "objective": 0.013059513180244352,
+   "sanity": false
+  },
+  "L021/Y006/T014": {
+   "iter": 13,
+   "feasible": true,
+   "objective": 0.013059513180244352,
+   "sanity": false
+  },
+  "L021/Y007/T014": {
+   "iter": 14,
+   "feasible": true,
+   "objective": 0.013059513180244352,
+   "sanity": false
+  },
+  "L021/Y008/T014": {
+   "iter": 15,
+   "feasible": true,
+   "objective": 0.013059513180244352,
+   "sanity": false
+  },
+  "L011/Y001/T014": {
+   "iter": 16,
+   "feasible": true,
+   "objective": 0.013143228008322844,
+   "sanity": false
+  },
+  "L001/Y001/T014": {
+   "iter": 17,
+   "feasible": true,
+   "objective": 0.013226942836401332,
+   "sanity": false
+  },
+  "L002/Y001/T014": {
+   "iter": 18,
+   "feasible": true,
+   "objective": 0.013226942836401332,
+   "sanity": false
+  },
+  "L004/Y001/T014": {
+   "iter": 19,
+   "feasible": true,
+   "objective": 0.013226942836401332,
+   "sanity": false
+  },
+  "L017/Y001/T014": {
+   "iter": 20,
+   "feasible": true,
+   "objective": 0.013226942836401332,
+   "sanity": false
+  }
+ },
+ "best": {
+  "iter": 2,
+  "design": "L006/Y001/T014",
+  "objective": 0.012808368696008885,
+  "improvement": null
+ },
+ "best_history": [
+  null,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885,
+  0.012808368696008885
+ ],
+ "calib": {
+  "k": [
+   0.9782121432346299,
+   0.971090409907364,
+   0.9730530760025183,
+   0.9714035097268849,
+   0.9723806236679954,
+   0.9720702527922612,
+   0.9711054399752974,
+   0.9679316177301044,
+   0.9879143184996648,
+   0.9858119440176318,
+   0.9811917503042903,
+   0.9751235756716735,
+   0.9879143182343294,
+   0.9858119441321708,
+   0.9811917499568215,
+   0.9748480751818444,
+   0.9739753870090405,
+   0.974654902724769,
+   0.9766320871153555,
+   0.9759647646598354
+  ],
+  "b": []
+ },
+ "verification": {
+  "min": 5,
+  "max": 10,
+  "records": [
+   {
+    "iter": 1,
+    "design": "L038/Y001/T014",
+    "type": "TS",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-06T16:38:17",
+    "k_ratio": 0.9782121432346299,
+    "objective": 0.012640939039851907,
+    "instructions": "Code for Project/11-06-26 (Orchestrator)/ts_1m_buck5N_opp2cm_hub40/iterations/it001/abaqus_it001_L038_Y001_T014_instructions.txt",
+    "comparison": "Code for Project/11-06-26 (Orchestrator)/ts_1m_buck5N_opp2cm_hub40/iterations/it001/it001_L038_Y001_T014_comparison.md",
+    "note": ""
+   },
+   {
+    "iter": 13,
+    "design": "L021/Y006/T014",
+    "type": "TS",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-07T01:18:43",
+    "k_ratio": 0.9879143182343294,
+    "objective": 0.013059513180244352,
+    "instructions": "Code for Project/11-06-26 (Orchestrator)/ts_1m_buck5N_opp2cm_hub40/iterations/it013/abaqus_it013_L021_Y006_T014_instructions.txt",
+    "comparison": "Code for Project/11-06-26 (Orchestrator)/ts_1m_buck5N_opp2cm_hub40/iterations/it013/it013_L021_Y006_T014_comparison.md",
+    "note": "Re-recorded: the first verify-result 13 was overwritten by the concurrent record 15 (state.json lost update). Tip stiffness OpenSees/Abaqus 1.021; kxx/kyy CHECKs from SK label swap; root boundary-layer differences only."
+   },
+   {
+    "iter": 2,
+    "design": "L006/Y001/T014",
+    "type": "TS",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-07T01:36:03",
+    "k_ratio": 0.971090409907364,
+    "objective": 0.012808368696008885,
+    "instructions": "Code for Project/11-06-26 (Orchestrator)/ts_1m_buck5N_opp2cm_hub40/iterations/it002/abaqus_it002_L006_Y001_T014_instructions.txt",
+    "comparison": "Code for Project/11-06-26 (Orchestrator)/ts_1m_buck5N_opp2cm_hub40/iterations/it002/it002_L006_Y001_T014_comparison.md",
+    "note": "Best design. Tip stiffness OpenSees/Abaqus 1.016 (uniform scale, S4R vs ASDShellQ4); kxx/kyy CHECKs from SK1/SK2 label swap in the ODB extract; kxy/M11/M22/N22/rz peaks confined to the clamped-root elements (interior scales 0.996-1.018)."
+   },
+   {
+    "iter": 3,
+    "design": "L021/Y001/T015",
+    "type": "TS",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-07T01:36:09",
+    "k_ratio": 0.9730530760025183,
+    "objective": 0.013111118832926281,
+    "instructions": "Code for Project/11-06-26 (Orchestrator)/ts_1m_buck5N_opp2cm_hub40/iterations/it003/abaqus_it003_L021_Y001_T015_instructions.txt",
+    "comparison": "Code for Project/11-06-26 (Orchestrator)/ts_1m_buck5N_opp2cm_hub40/iterations/it003/it003_L021_Y001_T015_comparison.md",
+    "note": "Section T015. Tip stiffness OpenSees/Abaqus 1.017 (uniform scale); kxx/kyy CHECKs from SK label swap (reordered: interior RMS 1.8-3.0%); other CHECKs confined to rigid-end rows."
+   },
+   {
+    "iter": 19,
+    "design": "L004/Y001/T014",
+    "type": "TS",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-07T01:36:11",
+    "k_ratio": 0.9766320871153555,
+    "objective": 0.013226942836401332,
+    "instructions": "Code for Project/11-06-26 (Orchestrator)/ts_1m_buck5N_opp2cm_hub40/iterations/it019/abaqus_it019_L004_Y001_T014_instructions.txt",
+    "comparison": "Code for Project/11-06-26 (Orchestrator)/ts_1m_buck5N_opp2cm_hub40/iterations/it019/it019_L004_Y001_T014_comparison.md",
+    "note": "Smallest stiffness margin. Tip stiffness OpenSees/Abaqus 1.016 (Abaqus k 0.2653 N/mm, still above 0.25); kxx/kyy CHECKs from SK label swap; other CHECKs at rigid ends."
+   }
+  ]
+ },
+ "verification_due": null,
+ "convergence_due": null,
+ "converged": {
+  "1": {
+   "ok": false,
+   "size": 5.0,
+   "fine": 3.0,
+   "dk": 0.008247002103719092,
+   "dF": 0.16810038134322136
+  },
+  "2": {
+   "ok": true,
+   "size": 5.0,
+   "fine": 3.0,
+   "dk": 0.008152824558644634,
+   "dF": 0.04082992277570652
+  }
+ },
+ "stop": {
+  "recommended": true,
+  "why": "best improved < 1% over the last 15 iterations (diminishing returns)"
+ },
+ "regression_record": "  FAILED T12 5 mm: max |h/L - saved| over all steps: got 0.00409636, ref 0, err 4.10e-03, tol 1e-06",
+ "finalized": {
+  "time": "2026-11-07T01:41:13",
+  "forced": "",
+  "open_problems": []
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "top": [
+  {
+   "design": "L021/Y001/R014",
+   "rank": 1,
+   "material": "L021",
+   "layup": "Y001",
+   "geometry": "R014",
+   "h_mm": 0.10499999999999998,
+   "mass_kg": 0.04173965627866561,
+   "k_cal": 12.362818817769588,
+   "buckling_cal": 130.94930169066723,
+   "F_flat": 0.04213023502534628,
+   "F_hub": 0.10973141490026189,
+   "n_angles": 1,
+   "twist_cal": 0.02651544082209635,
+   "predicted_feasible": true
+  }
+ ],
+ "explore": [],
+ "iteration": 0
+}

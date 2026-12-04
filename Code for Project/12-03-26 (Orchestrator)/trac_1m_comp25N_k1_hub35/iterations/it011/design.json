@@ -1,0 +1,101 @@
+{
+ "iter": 11,
+ "key": "L021/Y031/R013",
+ "material": "L021",
+ "layup": "Y031",
+ "layup_str": "[0/0/0/0/0]",
+ "geometry": "R013",
+ "type": "TRAC",
+ "section": {
+  "type": "boom",
+  "id": "R013"
+ },
+ "R": 37.24,
+ "b": 83.99527361312259,
+ "L": 1000.0,
+ "size": 3.0,
+ "name": "it011_L021_Y031_R013",
+ "reason": "Best untried TOP (rank 67, 24.57 g): L021 [0]5 on R013; predicted k_cal 1.308, buckling 270 N, but F_hub 0.92 at the 35 mm hub (thickest 0.175 mm laminate on the tighter R013 flange): checks the coiling limit near F_hub 1 and gives a 5-ply point for the thickness trend.",
+ "override": "",
+ "screen_rank": 67,
+ "h_mm": 0.175,
+ "k_est": 1.3179016068291565,
+ "buckling_est": 269.7563947577042,
+ "Ex": 222000.00000000003,
+ "EIz": 450138095.38649434,
+ "EIy": 221767393.82382703,
+ "F_flat": 0.5160425856299395,
+ "F_hub": 0.9184588572244934,
+ "r_min": 37.24,
+ "cross_ply": true,
+ "GJ_est": 1048.8789857747352,
+ "twist_est": null,
+ "kGAz": 54739.049326967965,
+ "kGAy": 18650.279891781636,
+ "exploratory": false,
+ "buckling_est_cal": 269.7563947577042,
+ "abd_check": {
+  "A": 5.6e-16,
+  "B": 1.1e-16,
+  "D": 0.0044,
+  "D_expected": 0.0044,
+  "ok": true
+ },
+ "failure_log": "Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it011/logs/failure.log",
+ "F_governing_fc": 0.516,
+ "buckling_value": 44.69840624030852,
+ "buckling_kind": "B LOWER BOUND: path passed the cutoff 28 (= 1.12 x requirement) on the 4 mm B mesh still rising; stopped there by design",
+ "buckling_A": null,
+ "buckling_B": 44.69840624030852,
+ "buckling_amplitude": 0.0175,
+ "buckling_imperfection": "segment LBA",
+ "buckling_notes": [
+  "seed: segment LBA (segment L 440 mm, 4 x 8 mm, tiled; 47 s, cached)"
+ ],
+ "buckling_pipeline": "fast",
+ "buckling_B_size": 4.0,
+ "buckling_seed": {
+  "method": "segment LBA",
+  "model": "segment L 440 mm, 4 x 8 mm, tiled",
+  "ndof": 7729,
+  "lam": [
+   67.37259044704493,
+   67.37731920485116,
+   67.38934630188483,
+   67.39415573084534
+  ],
+  "lam_small": 0.025,
+  "times": {
+   "K0": 9.86918929964304,
+   "K1": 18.75075520016253,
+   "eig": 18.248035598546267,
+   "total": 46.867980098351836
+  },
+  "time": 46.867980098351836,
+  "target_dofs": 34650,
+  "global_scan": {
+   "skipped": "Euler 1833.8 >= segment 67.373"
+  },
+  "key": {
+   "section": {
+    "type": "boom",
+    "id": "R013"
+   },
+   "L": 1000.0,
+   "size": 4.0,
+   "load": {
+    "type": "compression",
+    "ends": "pinned"
+   }
+  },
+  "cached": true
+ },
+ "buckling_fine_check": null,
+ "buckling_time_s": 49.441998,
+ "k_fe": 1.3115014932857818,
+ "k_beam": 1.3179016068291565,
+ "k_ratio": 0.9951437091280485,
+ "sanity": [],
+ "feasible": true,
+ "objective": 0.024562953242940895
+}

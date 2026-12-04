@@ -1,0 +1,18 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe objective-constraints/objective_constraints.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it019\results\it019_L017_Y031_R023.npz" --constraints "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\constraints.json" --boom R023 --flatten-radius 49.66 --json "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it019\objcon_pre.json" --value F_hub=0.09140708560454407
+
+Objective / constraints: it019_L017_Y031_R023  [[0/0/0/0/0] h = 0.175 mm]
+OBJECTIVE  minimize mass: 0.0248833 kg (24.88 g)
+CONSTRAINTS (g <= 0 is satisfied; g_rel = g / |limit|)
+  [satisfied    ] no failure: F_governing < 1.0  value 0.0415951, limit 1, g -0.958405, g_rel -0.958405
+  [satisfied    ] boom length: L == 1000  value 1000, limit 1000, g -0.01, g_rel -1e-05
+  [satisfied    ] bending stiffness: abs(force_z) / abs(tip_uz) >= 1.0  value 1.11012, limit 1, g -0.110125, g_rel -0.110125
+  [not evaluated] buckling: buckling_load >= 25.0  -- not evaluated: buckling_load not available (not in a static results file: run the shell-buckling skill and pass --value buckling_load=...)
+  [satisfied    ] coiling on hub: F_hub < 1  value 0.0914071, limit 1, g -0.908593, g_rel -0.908593
+FEASIBLE: unknown (constraints not evaluated)
+  note: web facets: 666 of 9324 (the web facets of the FE model, which carry the doubled mirror laminate)
+  note: catalog L017 rho = 1580 kg/m^3 (estimate)
+  note: tip = free end xL: rigid end master node at xL
+  note: S23 = Yc/2 (default)
+  note: coiling: flange flattened from r = 49.66 mm (given with --flatten-radius), F = 0.0416 (matrix tension)
+  note: critical point of the simulation: {'group': 'web', 'facet': 0, 'i': 0, 'j': 0, 'ply': 10, 'theta': 0.0, 'at': 'top', 'mode': 'fibre compression', 's1_s2_t12': [-49.0234044851205, -0.6395497129255064, -0.7024386681536644]}
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it019\objcon_pre.json

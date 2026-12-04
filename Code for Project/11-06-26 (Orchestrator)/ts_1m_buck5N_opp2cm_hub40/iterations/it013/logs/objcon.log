@@ -1,0 +1,18 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe objective-constraints/objective_constraints.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\ts_1m_buck5N_opp2cm_hub40\iterations\it013\results\it013_L021_Y006_T014.npz" --constraints "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\ts_1m_buck5N_opp2cm_hub40\constraints.json" --boom T014 --flatten-radius 20.0 --json "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\ts_1m_buck5N_opp2cm_hub40\iterations\it013\objcon.json" --value F_hub=0.8622121024884665 --value buckling_load=29.935535145890654
+
+Objective / constraints: it013_L021_Y006_T014  [[0/-30/0] h = 0.105 mm]
+OBJECTIVE  minimize mass: 0.0130595 kg (13.06 g)
+CONSTRAINTS (g <= 0 is satisfied; g_rel = g / |limit|)
+  [satisfied    ] no failure: F_governing < 1.0  value 0.644091, limit 1, g -0.355909, g_rel -0.355909
+  [satisfied    ] boom length: L == 1000  value 1000, limit 1000, g -0.01, g_rel -1e-05
+  [satisfied    ] bending stiffness: abs(force_z) / abs(tip_uz) >= 0.25  value 0.313423, limit 0.25, g -0.0634228, g_rel -0.253691
+  [satisfied    ] buckling: buckling_load >= 5.0  value 29.9355, limit 5, g -24.9355, g_rel -4.98711
+  [satisfied    ] coiling on hub: F_hub < 1  value 0.862212, limit 1, g -0.137788, g_rel -0.137788
+FEASIBLE: yes
+  note: web facets: 0 of 3200 (no web (T014 is a TS))
+  note: catalog L021 rho = 1560 kg/m^3 (estimate)
+  note: tip = free end xL: rigid end master node at xL
+  note: S23 = Yc/2 (default)
+  note: coiling: flange flattened from r = 20 mm (given with --flatten-radius), F = 0.6441 (matrix tension)
+  note: critical point of the simulation: {'group': 'flange', 'facet': 0, 'i': 0, 'j': 0, 'ply': 2, 'theta': -30.0, 'at': 'top', 'mode': 'matrix tension', 's1_s2_t12': [27.66502327218406, 4.488454799038139, 5.952428751389322]}
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\ts_1m_buck5N_opp2cm_hub40\iterations\it013\objcon.json

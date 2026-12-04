@@ -1,0 +1,54 @@
+{
+ "name": "it001_L030_Y001_T008",
+ "laminate": {
+  "json": "lam.json"
+ },
+ "geometry": {
+  "L": 500.0,
+  "section": {
+   "type": "arc",
+   "R": 5.56,
+   "b": 17.467255
+  },
+  "size": 2.2,
+  "boom": "T008"
+ },
+ "element": {
+  "type": "ASDShellQ4",
+  "corotational": false
+ },
+ "supports": [
+  {
+   "rigid_end": "x0",
+   "dofs": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "rigid_end": "xL"
+  }
+ ],
+ "loads": [
+  {
+   "node": {
+    "rigid": "xL"
+   },
+   "force": [
+    0.0,
+    0.0,
+    -0.1
+   ]
+  }
+ ],
+ "analysis": {
+  "type": "linear"
+ },
+ "report_node": {
+  "rigid": "xL"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "name": "it019_L017_Y031_R023_buck",
+ "laminate": {
+  "json": "lam.json"
+ },
+ "geometry": {
+  "L": 1000.0,
+  "section": {
+   "type": "boom",
+   "id": "R023"
+  },
+  "size": 3.0
+ },
+ "load": {
+  "type": "compression",
+  "ends": "pinned"
+ },
+ "A": {
+  "step": 0.0031292142873130383,
+  "max": 0.1877528572387823,
+  "n_coarse": 8,
+  "tol": 1e-06,
+  "max_iter": 10,
+  "workers": 16,
+  "n_rounds": 2,
+  "max_step": 0.025033714298504307
+ },
+ "B": {
+  "step": 0.0031292142873130383,
+  "max": 0.1877528572387823,
+  "amplitude": 0.0175,
+  "control": "disp",
+  "tol": 1e-06,
+  "max_iter": 40,
+  "max_step": 0.025033714298504307
+ }
+}

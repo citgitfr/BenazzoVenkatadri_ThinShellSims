@@ -1,0 +1,68 @@
+{
+ "prompt": "of length 1 m with only TRAC cross-section so that it withstands 25 N of compression load without buckling when pinned on both ends. Should not deflect by more than 5 mm under a 5N lateral force under bending when constrained as a cantilever beam at the root. Find the most optimal geometry from the list of geometries and then optimize the cross-section further using the hybrid optimizer to get the most lightweight design. Check 20 designs minimum among the catalog and then do at least 30 further analysis fine-tuning the cross-section to get the most lightweight design that passes the test cases\n\nUser answers 2026-12-03: hub radius 35 mm; the 5 N lateral force is along z (web plane, stiff axis), downwards; add a min_iterations key so the shape phase runs at least 30 designs.",
+ "study_name": "trac_1m_comp25N_k1_hub35",
+ "length_mm": 1000,
+ "section_classes": [
+  "TRAC"
+ ],
+ "objective": {
+  "sense": "minimize",
+  "quantity": "mass"
+ },
+ "requirements": {
+  "bending_stiffness": {
+   "text": "should not deflect by more than 5 mm under a 5N lateral force under bending when constrained as a cantilever beam at the root (tip load along -z, web plane, user answer 2026-12-03): k >= 5 N / 5 mm = 1 N/mm",
+   "direction": "z",
+   "sign": -1,
+   "min_N_per_mm": 1.0,
+   "load_N": 5.0
+  },
+  "buckling": {
+   "text": "withstands 25 N of compression load without buckling when pinned on both ends",
+   "load": "compression",
+   "ends": "pinned",
+   "min_value": 25.0,
+   "units": "N"
+  },
+  "coiling": {
+   "text": "coils on a 35 mm radius hub (user answer 2026-12-03)",
+   "hub_radius_mm": 35
+  }
+ },
+ "extra_constraints": [],
+ "limits": {
+  "max_thickness_mm": null,
+  "max_width_mm": null,
+  "max_height_mm": null
+ },
+ "materials": {
+  "allow": "all",
+  "exclude": [],
+  "allow_caution": false
+ },
+ "layups": {
+  "allow": "all",
+  "min_plies": 3,
+  "max_plies": 5,
+  "cross_ply_only": false
+ },
+ "geometries": {
+  "allow": "all",
+  "exclude": []
+ },
+ "max_iterations": 100,
+ "shape_optimization": {
+  "enabled": true,
+  "max_iterations": 35,
+  "min_iterations": 30,
+  "equal_flange_length": false,
+  "min_flange_ratio": 0.5,
+  "bounds": {},
+  "safety": 1.05,
+  "stage1_step": 0.25
+ },
+ "verification": {
+  "min": 5,
+  "max": 10
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "study": "Code for Project/11-06-26 (Orchestrator)/abaqus_pipeline_test",
+ "created": "2026-11-06T16:13:45",
+ "req_hash": "042194298c5e",
+ "phase": "closed",
+ "iteration": 1,
+ "max_iterations": 100,
+ "steps": [
+  "laminate",
+  "model",
+  "visualize",
+  "failure",
+  "objcon"
+ ],
+ "iter_steps_done": [
+  "laminate",
+  "model",
+  "visualize",
+  "failure",
+  "objcon"
+ ],
+ "designs": {
+  "L030/Y001/T008": {
+   "iter": 1,
+   "feasible": true,
+   "objective": 0.0014487282329063535,
+   "sanity": false
+  }
+ },
+ "best": {
+  "iter": 1,
+  "design": "L030/Y001/T008",
+  "objective": 0.0014487282329063535,
+  "improvement": null
+ },
+ "best_history": [
+  0.0014487282329063535
+ ],
+ "calib": {
+  "k": [
+   0.9673407263931726
+  ],
+  "b": []
+ },
+ "verification": {
+  "min": 5,
+  "max": 10,
+  "records": [
+   {
+    "iter": 1,
+    "design": "L030/Y001/T008",
+    "type": "TS",
+    "status": "done",
+    "verdict": "disagree",
+    "requested": "2026-11-06T16:14:33",
+    "k_ratio": 0.9673407263931726,
+    "objective": 0.0014487282329063535,
+    "instructions": "Code for Project/11-06-26 (Orchestrator)/abaqus_pipeline_test/iterations/it001/abaqus_it001_L030_Y001_T008_instructions.txt",
+    "comparison": "Code for Project/11-06-26 (Orchestrator)/abaqus_pipeline_test/iterations/it001/comparison/it001_L030_Y001_T008_comparison.md",
+    "note": "Pipeline test: Abaqus uniformly 7.35% more compliant than OpenSees (u, strains, N11, M11); comparator's equilibrium/beam checks point at the OpenSees model. Not investigated."
+   }
+  ]
+ },
+ "verification_due": null,
+ "convergence_due": null,
+ "converged": {
+  "1": {
+   "ok": true,
+   "size": 2.2,
+   "fine": 1.32,
+   "dk": 0.019123459475296256,
+   "dF": 0.026925666103614798
+  }
+ },
+ "stop": {
+  "recommended": false
+ },
+ "regression_record": "  FAILED T12 5 mm: max |h/L - saved| over all steps: got 0.00409636, ref 0, err 4.10e-03, tol 1e-06",
+ "model_trust": {
+  "ok": false,
+  "iter": 1,
+  "note": "Pipeline test: Abaqus uniformly 7.35% more compliant than OpenSees (u, strains, N11, M11); comparator's equilibrium/beam checks point at the OpenSees model. Not investigated."
+ },
+ "closed": {
+  "time": "2026-11-06T16:23:50",
+  "reason": "pipeline test only (OpenSees + Abaqus run + comparator), not a design study"
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "iter": 30,
+ "key": "L028/Y001/TRAC(7,64.67,30,64.67,30)",
+ "material": "L028",
+ "layup": "Y001",
+ "layup_str": "[0/0/0]",
+ "geometry": "S030",
+ "type": "TRAC",
+ "section": {
+  "type": "branched",
+  "web_stack": "mirror",
+  "branches": [
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "line",
+       7.0
+      ]
+     ],
+     "start": [
+      0.0,
+      -7.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "web"
+   },
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "arc",
+       -64.67,
+       33.861132817941986
+      ]
+     ],
+     "start": [
+      0.0,
+      0.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "flange",
+    "flip": true
+   },
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "arc",
+       64.67,
+       33.861132817941986
+      ]
+     ],
+     "start": [
+      0.0,
+      0.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "flange"
+   }
+  ]
+ },
+ "R": 64.67,
+ "b": 74.72226563588397,
+ "L": 1000.0,
+ "size": 3.1,
+ "name": "it030_L028_Y001_S030",
+ "reason": "Separates the two buckling suspects: it028 (w 12, theta 30.55) and it029 (w 10, theta 30.5) stalled at 21.1 / 22.8 N while it023 (w 8.62, theta 33.68) passed >= 28.4 N. This point keeps theta 30 but shortens the web to 7 mm; R 64.67 from screen bisection at k_screen x 0.994 (FE/screen of it021-it029 symmetric 0.9934-0.9941) = 1.002; predicted 13.81 g.",
+ "override": "User decision 2026-12-03 (chat): symmetric refinement around the best (it023) instead of the cEI points, after FE it024/it025/it027 (asymmetric) lost 10-24% of the bending stiffness to shear-centre twist (Abaqus-confirmed on it027) and 4 consecutive suggestions had PoF 0.000",
+ "screen_rank": null,
+ "h_mm": 0.10499999999999998,
+ "k_est": 1.0081083286898613,
+ "buckling_est": 70.57610727245205,
+ "Ex": 310000.00000000006,
+ "EIz": 347519227.16288483,
+ "EIy": 33543779.457161196,
+ "F_flat": 0.01900501591938307,
+ "F_hub": 0.335725602736066,
+ "r_min": 64.67,
+ "cross_ply": true,
+ "GJ_est": 182.84857647070152,
+ "twist_est": null,
+ "kGAz": 30508.877423239275,
+ "kGAy": 2355.5372626659178,
+ "exploratory": false,
+ "shape": true,
+ "shape_x": [
+  7.0,
+  64.67,
+  30.0,
+  64.67,
+  30.0
+ ],
+ "shape_x_full": [
+  7.0,
+  64.67,
+  30.0,
+  64.67,
+  30.0
+ ],
+ "shape_geometry": {
+  "id": "S030",
+  "type": "TRAC",
+  "A": [
+   [
+    64.67,
+    30.0
+   ]
+  ],
+  "B": [
+   [
+    64.67,
+    30.0
+   ]
+  ],
+  "w": 7.0,
+  "origin": "shape-optimized",
+  "source": "TRAC shape phase",
+  "note": "continuous TRAC from R013"
+ },
+ "shape_describe": "w 7.00 mm, R_A 64.67 mm, theta_A 30.00 deg, R_B 64.67 mm, theta_B 30.00 deg (s_A 33.86, s_B 33.86 mm)",
+ "shape_mode": "override",
+ "buckling_est_cal": 17.13837312778928,
+ "abd_check": {
+  "A": 3.3e-16,
+  "B": 9.3e-17,
+  "D": 0.0044,
+  "D_expected": 0.0044,
+  "ok": true
+ },
+ "failure_log": "Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it030/logs/failure.log",
+ "F_governing_fc": 0.01901,
+ "buckling_value": 25.017832202141772,
+ "buckling_kind": "B LOWER BOUND: path passed the cutoff 25 (= 1 x requirement) on the 3.1 mm B mesh still rising; stopped there by design",
+ "buckling_A": null,
+ "buckling_B": 25.017832202141772,
+ "buckling_amplitude": 0.0105,
+ "buckling_imperfection": "segment LBA",
+ "buckling_notes": [
+  "seed: segment LBA (segment L 544 mm, 4 x 8 mm, tiled; 60 s)",
+  "4 mm B ended at 26.2811, between the requirement 25 and 1.12 x requirement (inconclusive: the coarse mesh is stiff near the limit point): design-mesh B run"
+ ],
+ "buckling_pipeline": "fast",
+ "buckling_B_size": 3.1,
+ "buckling_seed": {
+  "method": "segment LBA",
+  "model": "segment L 544 mm, 4 x 8 mm, tiled",
+  "ndof": 7867,
+  "lam": [
+   34.85248738373766,
+   34.968155710187986,
+   36.48024160460189,
+   36.59931735874362
+  ],
+  "lam_small": 0.025,
+  "times": {
+   "K0": 9.55817350000143,
+   "K1": 30.237970799207687,
+   "eig": 20.472586000338197,
+   "total": 60.268730299547315
+  },
+  "time": 60.268730299547315,
+  "target_dofs": 28626,
+  "global_scan": {
+   "skipped": "Euler 331.06 >= segment 34.852"
+  },
+  "key": {
+   "section": {
+    "type": "branched",
+    "web_stack": "mirror",
+    "branches": [
+     {
+      "section": {
+       "type": "segments",
+       "segments": [
+        [
+         "line",
+         7.0
+        ]
+       ],
+       "start": [
+        0.0,
+        -7.0
+       ],
+       "heading": 90.0
+      },
+      "laminate": "web"
+     },
+     {
+      "section": {
+       "type": "segments",
+       "segments": [
+        [
+         "arc",
+         -64.67,
+         33.861132817941986
+        ]
+       ],
+       "start": [
+        0.0,
+        0.0
+       ],
+       "heading": 90.0
+      },
+      "laminate": "flange",
+      "flip": true
+     },
+     {
+      "section": {
+       "type": "segments",
+       "segments": [
+        [
+         "arc",
+         64.67,
+         33.861132817941986
+        ]
+       ],
+       "start": [
+        0.0,
+        0.0
+       ],
+       "heading": 90.0
+      },
+      "laminate": "flange"
+     }
+    ]
+   },
+   "L": 1000.0,
+   "size": 4.0,
+   "load": {
+    "type": "compression",
+    "ends": "pinned"
+   }
+  },
+  "cached": false
+ },
+ "buckling_fine_check": {
+  "coarse_value": 26.28107109224023,
+  "coarse_kind": "B LOWER BOUND: path passed the requirement 25 still rising, then the solver crawled (consecutive cut / slow steps); stopped there by design (4 mm B mesh)",
+  "coarse_size": 4.0
+ },
+ "buckling_time_s": 2647.873686,
+ "k_fe": 1.0020651003434558,
+ "k_beam": 1.0081083286898613,
+ "k_ratio": 0.9940053780189879,
+ "sanity": [],
+ "feasible": true,
+ "objective": 0.013814068231501836
+}

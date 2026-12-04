@@ -1,0 +1,150 @@
+{
+ "iter": 27,
+ "key": "L028/Y001/TRAC(9.21,26.69,52.11,66.06,30.48)",
+ "material": "L028",
+ "layup": "Y001",
+ "layup_str": "[0/0/0]",
+ "geometry": "S027",
+ "type": "TRAC",
+ "section": {
+  "type": "branched",
+  "web_stack": "mirror",
+  "branches": [
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "line",
+       9.21
+      ]
+     ],
+     "start": [
+      0.0,
+      -9.21
+     ],
+     "heading": 90.0
+    },
+    "laminate": "web"
+   },
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "arc",
+       -26.69,
+       24.274316744088203
+      ]
+     ],
+     "start": [
+      0.0,
+      0.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "flange",
+    "flip": true
+   },
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "arc",
+       66.06,
+       35.142358077880004
+      ]
+     ],
+     "start": [
+      0.0,
+      0.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "flange"
+   }
+  ]
+ },
+ "R": 26.69,
+ "b": 68.62667482196821,
+ "L": 1000.0,
+ "size": 2.9,
+ "name": "it027_L028_Y001_S027",
+ "reason": "SUGGESTION (cEI, 7 observations) point x=9.21,26.69,52.11,66.06,30.48 printed by study.py candidates; predictions:  mass 0.013158 kg (best feasible 0.013875069982893553), F_flat 0.112, F_hub 0.33914001163888186, PoF 0.000, acquisition 1.09e-09 (0.00% of best); k 0.8431 [95%: 0.7794 .. 0.9119] need >= 1; buckling 17.63 [95%: 9.02 .. 34.44] need >= 25; ",
+ "override": "",
+ "screen_rank": null,
+ "h_mm": 0.10499999999999998,
+ "k_est": 0.8564054357870075,
+ "buckling_est": 65.80578516727223,
+ "Ex": 310000.00000000006,
+ "EIz": 294554734.303723,
+ "EIy": 32620524.157862972,
+ "F_flat": 0.11157754769375257,
+ "F_hub": 0.33914001163888186,
+ "r_min": 26.69,
+ "cross_ply": true,
+ "GJ_est": 196.70258654930433,
+ "twist_est": null,
+ "kGAz": 27762.62122701555,
+ "kGAy": 3539.0831197339503,
+ "exploratory": false,
+ "shape": true,
+ "shape_x": [
+  9.21,
+  26.69,
+  52.11,
+  66.06,
+  30.48
+ ],
+ "shape_x_full": [
+  9.21,
+  26.69,
+  52.11,
+  66.06,
+  30.48
+ ],
+ "shape_geometry": {
+  "id": "S027",
+  "type": "TRAC",
+  "A": [
+   [
+    26.69,
+    52.11
+   ]
+  ],
+  "B": [
+   [
+    66.06,
+    30.48
+   ]
+  ],
+  "w": 9.21,
+  "origin": "shape-optimized",
+  "source": "TRAC shape phase",
+  "note": "continuous TRAC from R013"
+ },
+ "shape_describe": "w 9.21 mm, R_A 26.69 mm, theta_A 52.11 deg, R_B 66.06 mm, theta_B 30.48 deg (s_A 24.27, s_B 35.14 mm)",
+ "shape_mode": "cEI",
+ "buckling_est_cal": 15.979970329194794,
+ "abd_check": {
+  "A": 3.3e-16,
+  "B": 9.3e-17,
+  "D": 0.0044,
+  "D_expected": 0.0044,
+  "ok": true
+ },
+ "failure_log": "Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it027/logs/failure.log",
+ "F_governing_fc": 0.1116,
+ "buckling_value": null,
+ "buckling_kind": "skipped: already violates bending stiffness",
+ "k_fe": 0.6543367191880175,
+ "k_beam": 0.8564054357870075,
+ "k_ratio": 0.7640501704507565,
+ "sanity": [
+  "tip stiffness -23.6% from thin-walled beam theory (Timoshenko; tolerance 15%)",
+  "FE/beam ratio 0.764 differs > 5% from the Abaqus-verified iteration 1 (0.993)"
+ ],
+ "feasible": false,
+ "objective": 0.013155593900801217
+}

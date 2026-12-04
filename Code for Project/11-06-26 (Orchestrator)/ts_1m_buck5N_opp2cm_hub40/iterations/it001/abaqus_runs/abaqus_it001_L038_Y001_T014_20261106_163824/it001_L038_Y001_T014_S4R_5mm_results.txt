@@ -1,0 +1,13 @@
+shell normal flipped on the face through [0.0, 0.0]
+ODB extraction: done by run_abaqus.py after this script (abaqus python odb_extract.py)
+=== it001_L038_Y001_T014_S4R_5mm: S4R, 5 mm mesh, 3200 elements, 3417 nodes
+Report node displacement (final frame)
+[PASS] uz                                 Abaqus = -20.518   OpenSees = -20.198   diff = -1.58%
+[PASS] ry                                 Abaqus = +0.030437   OpenSees = +0.029959   diff = +1.59%
+[PASS] max |u_i| over the model [mm]      Abaqus = +20.518   OpenSees = +20.198   diff = +1.58%
+Top-ply top-surface stress, ply axes [MPa] (section point 9), largest magnitude
+[PASS] s1 (S11)                           Abaqus = +115.28   OpenSees = +114.27   diff = +0.89%
+[CHECK] s2 (S22)                           Abaqus = +0.77976   OpenSees = +0.90225   diff = -13.58%
+[PASS] t12 (S12)                          Abaqus = -1.2354   OpenSees = -1.25   diff = +1.16%
+
+SOME COMPARISONS DIFFER BY MORE THAN 3% (see CHECK lines)

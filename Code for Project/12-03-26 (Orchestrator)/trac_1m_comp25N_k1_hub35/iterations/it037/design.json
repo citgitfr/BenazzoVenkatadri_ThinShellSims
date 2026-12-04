@@ -1,0 +1,147 @@
+{
+ "iter": 37,
+ "key": "L028/Y001/TRAC(6,57.64,35,57.64,35)",
+ "material": "L028",
+ "layup": "Y001",
+ "layup_str": "[0/0/0]",
+ "geometry": "S037",
+ "type": "TRAC",
+ "section": {
+  "type": "branched",
+  "web_stack": "mirror",
+  "branches": [
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "line",
+       6.0
+      ]
+     ],
+     "start": [
+      0.0,
+      -6.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "web"
+   },
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "arc",
+       -57.64,
+       35.210272329733606
+      ]
+     ],
+     "start": [
+      0.0,
+      0.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "flange",
+    "flip": true
+   },
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "arc",
+       57.64,
+       35.210272329733606
+      ]
+     ],
+     "start": [
+      0.0,
+      0.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "flange"
+   }
+  ]
+ },
+ "R": 57.64,
+ "b": 76.42054465946721,
+ "L": 1000.0,
+ "size": 3.0,
+ "name": "it037_L028_Y001_S037",
+ "reason": "Web-length boundary is now bracketed at theta 30 deg (it035 w 8 passed, it036 w 8.15 stalled at 24.97 N). Check the screen's mass frontier off the theta bound: symmetric theta 35 deg with a short web (w 6) and R 57.64 from screen bisection at k_screen x 0.994 >= 1.0; screen predicts 13.93 g (heavier than it035), the FE run tests that prediction for the global-optimality claim.",
+ "override": "User decision 2026-12-03 (chat): symmetric refinement around the best (it023) instead of the cEI points, after FE it024/it025/it027 (asymmetric) lost 10-24% of the bending stiffness to shear-centre twist (Abaqus-confirmed on it027) and 4 consecutive suggestions had PoF 0.000",
+ "screen_rank": null,
+ "h_mm": 0.10499999999999998,
+ "k_est": 1.006116192869746,
+ "buckling_est": 79.86024436475932,
+ "Ex": 310000.00000000006,
+ "EIz": 347059468.06435937,
+ "EIy": 50732049.35556468,
+ "F_flat": 0.023923571514344932,
+ "F_hub": 0.3360175704680061,
+ "r_min": 57.64,
+ "cross_ply": true,
+ "GJ_est": 175.01285962406303,
+ "twist_est": null,
+ "kGAz": 29876.793635883703,
+ "kGAy": 3268.353200596039,
+ "exploratory": false,
+ "shape": true,
+ "shape_x": [
+  6.0,
+  57.64,
+  35.0,
+  57.64,
+  35.0
+ ],
+ "shape_x_full": [
+  6.0,
+  57.64,
+  35.0,
+  57.64,
+  35.0
+ ],
+ "shape_geometry": {
+  "id": "S037",
+  "type": "TRAC",
+  "A": [
+   [
+    57.64,
+    35.0
+   ]
+  ],
+  "B": [
+   [
+    57.64,
+    35.0
+   ]
+  ],
+  "w": 6.0,
+  "origin": "shape-optimized",
+  "source": "TRAC shape phase",
+  "note": "continuous TRAC from R013"
+ },
+ "shape_describe": "w 6.00 mm, R_A 57.64 mm, theta_A 35.00 deg, R_B 57.64 mm, theta_B 35.00 deg (s_A 35.21, s_B 35.21 mm)",
+ "shape_mode": "override",
+ "buckling_est_cal": 19.392889731308696,
+ "abd_check": {
+  "A": 3.3e-16,
+  "B": 9.3e-17,
+  "D": 0.0044,
+  "D_expected": 0.0044,
+  "ok": true
+ },
+ "failure_log": "Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it037/logs/failure.log",
+ "F_governing_fc": 0.02392,
+ "buckling_value": null,
+ "buckling_kind": "skipped: already violates bending stiffness",
+ "k_fe": 0.9999665125492884,
+ "k_beam": 1.006116192869746,
+ "k_ratio": 0.9938877036628176,
+ "sanity": [],
+ "feasible": false,
+ "objective": 0.013931907736002447
+}

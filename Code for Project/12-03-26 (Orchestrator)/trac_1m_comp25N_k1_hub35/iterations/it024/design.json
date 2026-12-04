@@ -1,0 +1,149 @@
+{
+ "iter": 24,
+ "key": "L028/Y001/TRAC(5.59,42.48,43.26,65.41,33.12)",
+ "material": "L028",
+ "layup": "Y001",
+ "layup_str": "[0/0/0]",
+ "geometry": "S024",
+ "type": "TRAC",
+ "section": {
+  "type": "branched",
+  "web_stack": "mirror",
+  "branches": [
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "line",
+       5.59
+      ]
+     ],
+     "start": [
+      0.0,
+      -5.59
+     ],
+     "heading": 90.0
+    },
+    "laminate": "web"
+   },
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "arc",
+       -42.48,
+       32.07365037385349
+      ]
+     ],
+     "start": [
+      0.0,
+      0.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "flange",
+    "flip": true
+   },
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "arc",
+       65.41,
+       37.81044988672074
+      ]
+     ],
+     "start": [
+      0.0,
+      0.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "flange"
+   }
+  ]
+ },
+ "R": 42.48,
+ "b": 75.47410026057423,
+ "L": 1000.0,
+ "size": 2.8,
+ "name": "it024_L028_Y001_S024",
+ "reason": "SUGGESTION (cEI, 4 observations) point x=5.59,42.48,43.26,65.41,33.12 printed by study.py candidates; predictions:  mass 0.013704 kg (best feasible 0.013875069982893553), F_flat 0.044, F_hub 0.33697697358752204, PoF 0.020, acquisition 3.4e-06 (0.02% of best); k 0.9417 [95%: 0.8708 .. 1.018] need >= 1; buckling 21.32 [95%: 11.81 .. 38.49] need >= 25; ",
+ "override": "",
+ "screen_rank": null,
+ "h_mm": 0.10499999999999998,
+ "k_est": 0.9482076577954338,
+ "buckling_est": 69.21541650919329,
+ "Ex": 310000.00000000006,
+ "EIz": 326818182.9849273,
+ "EIy": 55171992.03175645,
+ "F_flat": 0.04404584472824121,
+ "F_hub": 0.33697697358752204,
+ "r_min": 42.48,
+ "cross_ply": true,
+ "GJ_est": 169.37235307806793,
+ "twist_est": null,
+ "kGAz": 28829.895782675812,
+ "kGAy": 3769.7083406079873,
+ "exploratory": false,
+ "shape": true,
+ "shape_x": [
+  5.59,
+  42.48,
+  43.26,
+  65.41,
+  33.12
+ ],
+ "shape_x_full": [
+  5.59,
+  42.48,
+  43.26,
+  65.41,
+  33.12
+ ],
+ "shape_geometry": {
+  "id": "S024",
+  "type": "TRAC",
+  "A": [
+   [
+    42.48,
+    43.26
+   ]
+  ],
+  "B": [
+   [
+    65.41,
+    33.12
+   ]
+  ],
+  "w": 5.59,
+  "origin": "shape-optimized",
+  "source": "TRAC shape phase",
+  "note": "continuous TRAC from R013"
+ },
+ "shape_describe": "w 5.59 mm, R_A 42.48 mm, theta_A 43.26 deg, R_B 65.41 mm, theta_B 33.12 deg (s_A 32.07, s_B 37.81 mm)",
+ "shape_mode": "cEI",
+ "buckling_est_cal": 16.8079493212985,
+ "abd_check": {
+  "A": 3.3e-16,
+  "B": 9.3e-17,
+  "D": 0.0044,
+  "D_expected": 0.0044,
+  "ok": true
+ },
+ "failure_log": "Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it024/logs/failure.log",
+ "F_governing_fc": 0.04405,
+ "buckling_value": null,
+ "buckling_kind": "skipped: already violates bending stiffness",
+ "k_fe": 0.858673900895394,
+ "k_beam": 0.9482076577954338,
+ "k_ratio": 0.9055757922181263,
+ "sanity": [
+  "FE/beam ratio 0.906 differs > 5% from the Abaqus-verified iteration 1 (0.993)"
+ ],
+ "feasible": false,
+ "objective": 0.013702367805246448
+}

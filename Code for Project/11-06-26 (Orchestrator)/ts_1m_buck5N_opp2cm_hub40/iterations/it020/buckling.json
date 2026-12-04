@@ -1,0 +1,38 @@
+{
+ "name": "it020_L017_Y001_T014_buck",
+ "laminate": {
+  "json": "lam.json"
+ },
+ "geometry": {
+  "L": 1000.0,
+  "section": {
+   "type": "arc",
+   "R": 20,
+   "b": 79.93608
+  },
+  "size": 5.0
+ },
+ "load": {
+  "type": "compression",
+  "ends": "pinned"
+ },
+ "A": {
+  "step": 0.006105563724961062,
+  "max": 0.36633382349766375,
+  "n_coarse": 8
+ },
+ "B": {
+  "step": 0.0010831164958332357,
+  "max": 0.021662329916664714,
+  "amplitude": 0.0105,
+  "control": "disp"
+ },
+ "B_cutoff": 15.0,
+ "mode_file": "C:\\Users\\fbenazzo\\Desktop\\ME295\\BenazzoVenkatadri_ThinShellSims\\Code for Project\\11-06-26 (Orchestrator)\\ts_1m_buck5N_opp2cm_hub40\\iterations\\it020\\buckling\\it020_L017_Y001_T014_buck_modeA.npz",
+ "A_known": {
+  "critical_load": null,
+  "critical_param": null,
+  "from_section": true,
+  "source": "it002 (L006/Y001/T014): A mode of section T014, size 5.0 mm, reused as imperfection shape"
+ }
+}

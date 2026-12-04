@@ -1,0 +1,17 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe objective-constraints/objective_constraints.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\convergence\results\it001_L030_Y001_T008_fine.npz" --constraints "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\constraints.json" --boom T008 --flatten-radius 5.56 --json "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\convergence\objcon_fine.json" --value F_hub=0.9831250637493577
+
+Objective / constraints: it001_L030_Y001_T008_fine  [[0/0/0] h = 0.105 mm]
+OBJECTIVE  minimize mass: 0.00145453 kg (1.455 g)
+CONSTRAINTS (g <= 0 is satisfied; g_rel = g / |limit|)
+  [satisfied    ] no failure: F_governing < 1.0  value 0.901174, limit 1, g -0.0988263, g_rel -0.0988263
+  [satisfied    ] boom length: L == 500  value 500, limit 500, g -0.01, g_rel -2e-05
+  [satisfied    ] bending stiffness: abs(force_z) / abs(tip_uz) >= 0.02  value 0.0219528, limit 0.02, g -0.00195279, g_rel -0.0976395
+  [satisfied    ] coiling on hub: F_hub < 1  value 0.983125, limit 1, g -0.0168749, g_rel -0.0168749
+FEASIBLE: yes
+  note: web facets: 0 of 4927 (no web (T008 is a TS))
+  note: catalog L030 rho = 1590 kg/m^3
+  note: tip = free end xL: rigid end master node at xL
+  note: S23 = Yc/2 (default)
+  note: coiling: flange flattened from r = 5.56 mm (given with --flatten-radius), F = 0.9012 (matrix tension)
+  note: critical point of the simulation: {'group': 'flange', 'facet': 2274, 'i': 0, 'j': 6, 'ply': 1, 'theta': 0.0, 'at': 'bottom', 'mode': 'fibre compression', 's1_s2_t12': [-20.247266011020997, -0.3044960479589601, 0.0007385495752928859]}
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\convergence\objcon_fine.json

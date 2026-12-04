@@ -1,0 +1,92 @@
+{
+ "_help": "Written by the orchestrator from the user's prompt (PROTOCOL.md step 1), then checked by study.py init. Units N, mm. Remove the requirements the user did not give; keep their words in each 'text'. Keys starting with _ are ignored.",
+ "prompt": "Test run of the TRAC shape phase (user request 2026-12-02, Federico): 'once done, do a test run optimization if all looks good, on very low CPU usage for abaqus verification'. Requirements copied from study boom_1m_comp50N_k10_tors1deg_hub40, whose original prompt was: 1 m long, any cross-section, 50 N under compression buckling load pin-pin, transverse bending stiffness such that no more than 5 mm deflection under 50 N, torsional stiffness such that it will not rotate more than 1 degrees under 1 Nmm torque, include any layups and materials, coil on 40 mm hub, ensure to check no material failure throughout the simulation runs.\n\n-do not modify any files outside of the current folder\n-do not use more than 16 CPUs with abaqus anlaysis\n-give me an update every 3 hours",
+ "study_name": "trac_shape_test_comp50N_k10_tors1deg_hub40",
+ "length_mm": 1000,
+ "section_classes": [
+  "TRAC"
+ ],
+ "objective": {
+  "sense": "minimize",
+  "quantity": "mass"
+ },
+ "requirements": {
+  "bending_stiffness": {
+   "text": "transverse bending stiffness such that no more than 5 mm deflection under 50 N (cantilever, tip load along z, user answer 2026-11-19): k >= 50 N / 5 mm = 10 N/mm",
+   "direction": "z",
+   "sign": -1,
+   "min_N_per_mm": 10.0,
+   "load_N": 50.0
+  },
+  "buckling": {
+   "text": "50 N under compression buckling load pin-pin",
+   "load": "compression",
+   "ends": "pinned",
+   "min_value": 50.0,
+   "units": "N"
+  },
+  "torsional_stiffness": {
+   "text": "torsional stiffness such that it will not rotate more than 1 degrees under 1 Nmm torque",
+   "torque_Nmm": 1.0,
+   "max_twist_deg": 1.0
+  },
+  "failure_load_cases": [
+   {
+    "name": "axial50N",
+    "text": "ensure to check no material failure throughout the simulation runs: Hashin F < 1 under a 50 N axial compression tip load, linear, cantilever (user answer 2026-11-19)",
+    "force": [
+     -50.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "coiling": {
+   "text": "coil on 40 mm hub (radius, user answer 2026-11-19)",
+   "hub_radius_mm": 40
+  }
+ },
+ "extra_constraints": [],
+ "limits": {
+  "max_thickness_mm": null,
+  "max_width_mm": null,
+  "max_height_mm": null
+ },
+ "materials": {
+  "allow": [
+   "L021"
+  ],
+  "exclude": [],
+  "allow_caution": false
+ },
+ "layups": {
+  "allow": [
+   "Y001"
+  ],
+  "min_plies": 3,
+  "max_plies": 5,
+  "cross_ply_only": false
+ },
+ "geometries": {
+  "allow": [
+   "R014"
+  ],
+  "exclude": []
+ },
+ "max_iterations": 100,
+ "shape_optimization": {
+  "enabled": true,
+  "max_iterations": 4,
+  "equal_flange_length": false,
+  "min_flange_ratio": 0.5,
+  "bounds": {},
+  "safety": 1.05,
+  "stage1_step": 0.25,
+  "_help": "TRAC shape phase after the catalog loop (PROTOCOL.md 3b): when the best design is a TRAC, its cross-section becomes continuous and asymmetric (w, R_A, theta_A, R_B, theta_B). bounds: optional [lo, hi] per variable (default w 0.5-2 x, R 0.5-2 x the catalog row, theta 30-200 deg). enabled false = catalog only."
+ },
+ "verification": {
+  "min": 1,
+  "max": 3
+ },
+ "_test_note": "catalog restricted to the 11-19 winner L021/Y001/R014 so the catalog loop stops after one iteration"
+}

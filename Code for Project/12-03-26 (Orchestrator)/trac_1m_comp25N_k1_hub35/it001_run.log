@@ -1,0 +1,7 @@
+laminate L028 [0/0/0]: ABD check A 3.3e-16, B 9.3e-17, D 4.4e-03 (expected ~4.4e-03) -> OK
+assembled + ran Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it001/it001_L028_Y001_R013_opensees.py -> Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it001/results/it001_L028_Y001_R013.npz (OK; log Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it001/logs/model.log)
+picture Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it001/results/it001_L028_Y001_R013.png: READ IT before going on (deformed shape, supports, load direction)
+failure-check: GOVERNING F = 0.05731 (log Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it001/logs/failure.log)
+buckling (fast pipeline): B LOWER BOUND: path passed the cutoff 28 (= 1.12 x requirement) on the 4 mm B mesh still rising; stopped there by design = 32.77433635582336 (B 32.77433635582336 on 4 mm, imperfection segment LBA; seed: segment LBA (segment L 440 mm, 4 x 8 mm, tiled; 47 s); Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it001/buckling/it001_L028_Y001_R013_buck_s4.json, picture Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it001/buckling/it001_L028_Y001_R013_buck_s4.png; 110 s)
+objective-constraints -> Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it001/objcon.json
+NEXT: study.py record 1

@@ -1,0 +1,1 @@
+shell normal flipped on the face through [0.0, 0.0]

@@ -1,0 +1,18 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe objective-constraints/objective_constraints.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\ts_1m_buck5N_opp2cm_hub40\iterations\it003\results\it003_L021_Y001_T015.npz" --constraints "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\ts_1m_buck5N_opp2cm_hub40\constraints.json" --boom T015 --flatten-radius 27.5 --json "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\ts_1m_buck5N_opp2cm_hub40\iterations\it003\objcon_pre.json" --value F_hub=0.5036395858010141
+
+Objective / constraints: it003_L021_Y001_T015  [[0/0/0] h = 0.105 mm]
+OBJECTIVE  minimize mass: 0.0131111 kg (13.11 g)
+CONSTRAINTS (g <= 0 is satisfied; g_rel = g / |limit|)
+  [satisfied    ] no failure: F_governing < 1.0  value 0.340676, limit 1, g -0.659324, g_rel -0.659324
+  [satisfied    ] boom length: L == 1000  value 1000, limit 1000, g -0.01, g_rel -1e-05
+  [satisfied    ] bending stiffness: abs(force_z) / abs(tip_uz) >= 0.25  value 0.304, limit 0.25, g -0.0540004, g_rel -0.216002
+  [not evaluated] buckling: buckling_load >= 5.0  -- not evaluated: buckling_load not available (not in a static results file: run the shell-buckling skill and pass --value buckling_load=...)
+  [satisfied    ] coiling on hub: F_hub < 1  value 0.50364, limit 1, g -0.49636, g_rel -0.49636
+FEASIBLE: unknown (constraints not evaluated)
+  note: web facets: 0 of 3200 (no web (T015 is a TS))
+  note: catalog L021 rho = 1560 kg/m^3 (estimate)
+  note: tip = free end xL: rigid end master node at xL
+  note: S23 = Yc/2 (default)
+  note: coiling: flange flattened from r = 27.5 mm (given with --flatten-radius), F = 0.3407 (matrix tension)
+  note: critical point of the simulation: {'group': 'flange', 'facet': 1600, 'i': 0, 'j': 8, 'ply': 1, 'theta': 0.0, 'at': 'bottom', 'mode': 'fibre compression', 's1_s2_t12': [-96.84670582246979, -0.8490160160313591, -0.2075896845170537]}
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\ts_1m_buck5N_opp2cm_hub40\iterations\it003\objcon_pre.json

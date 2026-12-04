@@ -1,0 +1,34 @@
+{
+ "evaluated": 1,
+ "screen_ok": 1,
+ "screen_ok_fe": 1,
+ "screen_ok_by_type": {
+  "TRAC": 1
+ },
+ "note": "only screen_ok rows are written; rejected combinations are counted in \"rejections\"",
+ "rejections": {},
+ "materials_used": [
+  "L021"
+ ],
+ "materials_skipped": {},
+ "n_layups": 1,
+ "geometries": [
+  "R014"
+ ],
+ "fe_supported_types": [
+  "CO",
+  "OM",
+  "TRAC",
+  "TS"
+ ],
+ "ranking_key": "minimize mass_kg",
+ "margins": {
+  "stiffness": 0.85,
+  "buckling": 0.5,
+  "torsion": {
+   "closed": 0.85,
+   "open": 0.5
+  }
+ },
+ "GJ_required_Nmm2": 57295.77951308232
+}

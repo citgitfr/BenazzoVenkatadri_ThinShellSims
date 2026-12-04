@@ -1,0 +1,250 @@
+{
+ "iter": 45,
+ "key": "L028/Y001/TRAC(12,41.81,40,41.81,40)",
+ "material": "L028",
+ "layup": "Y001",
+ "layup_str": "[0/0/0]",
+ "geometry": "S045",
+ "type": "TRAC",
+ "section": {
+  "type": "branched",
+  "web_stack": "mirror",
+  "branches": [
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "line",
+       12.0
+      ]
+     ],
+     "start": [
+      0.0,
+      -12.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "web"
+   },
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "arc",
+       -41.81,
+       29.188886410353167
+      ]
+     ],
+     "start": [
+      0.0,
+      0.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "flange",
+    "flip": true
+   },
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "arc",
+       41.81,
+       29.188886410353167
+      ]
+     ],
+     "start": [
+      0.0,
+      0.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "flange"
+   }
+  ]
+ },
+ "R": 41.81,
+ "b": 70.37777282070633,
+ "L": 1000.0,
+ "size": 2.9,
+ "name": "it045_L028_Y001_S045",
+ "reason": "Map the buckling web limit vs theta for the report: theta 35 limit between 10 (it044 B >= 28.3 N) and 12 mm (it043 stall 24.79 N). theta 40, w 12, R 41.81 from screen bisection at k_cal >= 1.0005; screen predicts 13.926 g (heavier than the best it035 13.791 g).",
+ "override": "User decision 2026-12-03 (chat): symmetric refinement around the best (it023) instead of the cEI points, after FE it024/it025/it027 (asymmetric) lost 10-24% of the bending stiffness to shear-centre twist (Abaqus-confirmed on it027) and 4 consecutive suggestions had PoF 0.000",
+ "screen_rank": null,
+ "h_mm": 0.10499999999999998,
+ "k_est": 1.006933354554571,
+ "buckling_est": 110.03952445532039,
+ "Ex": 310000.00000000006,
+ "EIz": 347435926.0536338,
+ "EIy": 37238632.709859654,
+ "F_flat": 0.045468813813475034,
+ "F_hub": 0.3370354726395675,
+ "r_min": 41.81,
+ "cross_ply": true,
+ "GJ_est": 228.1540083718479,
+ "twist_est": null,
+ "kGAz": 29669.302296534283,
+ "kGAy": 3458.6210699549642,
+ "exploratory": false,
+ "shape": true,
+ "shape_x": [
+  12.0,
+  41.81,
+  40.0,
+  41.81,
+  40.0
+ ],
+ "shape_x_full": [
+  12.0,
+  41.81,
+  40.0,
+  41.81,
+  40.0
+ ],
+ "shape_geometry": {
+  "id": "S045",
+  "type": "TRAC",
+  "A": [
+   [
+    41.81,
+    40.0
+   ]
+  ],
+  "B": [
+   [
+    41.81,
+    40.0
+   ]
+  ],
+  "w": 12.0,
+  "origin": "shape-optimized",
+  "source": "TRAC shape phase",
+  "note": "continuous TRAC from R013"
+ },
+ "shape_describe": "w 12.00 mm, R_A 41.81 mm, theta_A 40.00 deg, R_B 41.81 mm, theta_B 40.00 deg (s_A 29.19, s_B 29.19 mm)",
+ "shape_mode": "override",
+ "buckling_est_cal": 26.721485525398144,
+ "abd_check": {
+  "A": 3.3e-16,
+  "B": 9.3e-17,
+  "D": 0.0044,
+  "D_expected": 0.0044,
+  "ok": true
+ },
+ "failure_log": "Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it045/logs/failure.log",
+ "F_governing_fc": 0.04547,
+ "buckling_value": 28.46272050573241,
+ "buckling_kind": "B LOWER BOUND: path passed the cutoff 28 (= 1.12 x requirement) on the 4 mm B mesh still rising; stopped there by design",
+ "buckling_A": null,
+ "buckling_B": 28.46272050573241,
+ "buckling_amplitude": 0.0105,
+ "buckling_imperfection": "segment LBA",
+ "buckling_notes": [
+  "seed: segment LBA (segment L 576 mm, 4 x 8 mm, tiled; 44 s)"
+ ],
+ "buckling_pipeline": "fast",
+ "buckling_B_size": 4.0,
+ "buckling_seed": {
+  "method": "segment LBA",
+  "model": "segment L 576 mm, 4 x 8 mm, tiled",
+  "ndof": 7885,
+  "lam": [
+   25.02443937974788,
+   25.14480611665655,
+   28.100081317940962,
+   28.312448152762965
+  ],
+  "lam_small": 0.025,
+  "times": {
+   "K0": 8.463192800059915,
+   "K1": 16.766865698620677,
+   "eig": 18.30780770070851,
+   "total": 43.5378661993891
+  },
+  "time": 43.5378661993891,
+  "target_dofs": 27120,
+  "global_scan": {
+   "skipped": "Euler 367.53 >= segment 25.024"
+  },
+  "key": {
+   "section": {
+    "type": "branched",
+    "web_stack": "mirror",
+    "branches": [
+     {
+      "section": {
+       "type": "segments",
+       "segments": [
+        [
+         "line",
+         12.0
+        ]
+       ],
+       "start": [
+        0.0,
+        -12.0
+       ],
+       "heading": 90.0
+      },
+      "laminate": "web"
+     },
+     {
+      "section": {
+       "type": "segments",
+       "segments": [
+        [
+         "arc",
+         -41.81,
+         29.188886410353167
+        ]
+       ],
+       "start": [
+        0.0,
+        0.0
+       ],
+       "heading": 90.0
+      },
+      "laminate": "flange",
+      "flip": true
+     },
+     {
+      "section": {
+       "type": "segments",
+       "segments": [
+        [
+         "arc",
+         41.81,
+         29.188886410353167
+        ]
+       ],
+       "start": [
+        0.0,
+        0.0
+       ],
+       "heading": 90.0
+      },
+      "laminate": "flange"
+     }
+    ]
+   },
+   "L": 1000.0,
+   "size": 4.0,
+   "load": {
+    "type": "compression",
+    "ends": "pinned"
+   }
+  },
+  "cached": false
+ },
+ "buckling_fine_check": null,
+ "buckling_time_s": 129.045759,
+ "k_fe": 1.0008268096187674,
+ "k_beam": 1.006933354554571,
+ "k_ratio": 0.9939355023764161,
+ "sanity": [],
+ "feasible": true,
+ "objective": 0.01392395848612365
+}

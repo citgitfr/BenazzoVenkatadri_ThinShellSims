@@ -1,0 +1,5 @@
+Analysis initiated from SIMULIA established products
+Abaqus JOB it001_L030_Y001_T008_S4R_2p2mm
+Abaqus 2026
+Abaqus Error: Unable to create a temporary directory "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\abaqus_pipeline_test\iterations\it001\abaqus_runs\abaqus_it001_L030_Y001_T008_20261106_161443\scratch\fbenazzo_it001_L030_Y001_T008_S4R_2p2mm_145924" to be used for scratch files. 
+Abaqus/Analysis exited with errors

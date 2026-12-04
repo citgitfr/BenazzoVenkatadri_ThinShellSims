@@ -1,0 +1,97 @@
+{
+ "name": "it003_L021_Y001_S003_buck",
+ "laminate": {
+  "json": "lam.json"
+ },
+ "geometry": {
+  "L": 1000.0,
+  "section": {
+   "type": "branched",
+   "web_stack": "mirror",
+   "branches": [
+    {
+     "section": {
+      "type": "segments",
+      "segments": [
+       [
+        "line",
+        28.48
+       ]
+      ],
+      "start": [
+       0.0,
+       -28.48
+      ],
+      "heading": 90.0
+     },
+     "laminate": "web"
+    },
+    {
+     "section": {
+      "type": "segments",
+      "segments": [
+       [
+        "arc",
+        -68.16,
+        83.22556461442707
+       ]
+      ],
+      "start": [
+       0.0,
+       0.0
+      ],
+      "heading": 90.0
+     },
+     "laminate": "flange",
+     "flip": true
+    },
+    {
+     "section": {
+      "type": "segments",
+      "segments": [
+       [
+        "arc",
+        68.16,
+        83.22556461442707
+       ]
+      ],
+      "start": [
+       0.0,
+       0.0
+      ],
+      "heading": 90.0
+     },
+     "laminate": "flange"
+    }
+   ]
+  },
+  "size": 5.0
+ },
+ "load": {
+  "type": "compression",
+  "ends": "pinned"
+ },
+ "A": {
+  "step": 0.0005568307980520066,
+  "max": 0.033409847883120396,
+  "n_coarse": 8,
+  "tol": 1e-06,
+  "max_iter": 10,
+  "workers": 16,
+  "n_rounds": 2,
+  "max_step": 0.004454646384416052
+ },
+ "B": {
+  "step": 0.0005568307980520066,
+  "max": 0.022007794788731334,
+  "amplitude": 0.0105,
+  "control": "disp",
+  "tol": 1e-06,
+  "max_iter": 40,
+  "max_step": 0.004454646384416052
+ },
+ "B_cutoff": 50.0,
+ "B_pass": 50.0,
+ "mode_file": "C:\\Users\\fbenazzo\\Desktop\\ME295\\BenazzoVenkatadri_ThinShellSims\\Code for Project\\12-02-26 (Orchestrator)\\trac_shape_test_comp50N_k10_tors1deg_hub40\\buckling_seeds\\seed_8de08240a0ea.npz",
+ "mode_label": "segment LBA"
+}

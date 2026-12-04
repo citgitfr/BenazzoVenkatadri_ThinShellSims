@@ -1,0 +1,18 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe objective-constraints/objective_constraints.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\ts_1m_buck5N_opp2cm_hub40\iterations\it001\convergence\results\it001_L038_Y001_T014_fine.npz" --constraints "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\ts_1m_buck5N_opp2cm_hub40\constraints.json" --boom T014 --flatten-radius 20.0 --json "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\ts_1m_buck5N_opp2cm_hub40\iterations\it001\convergence\objcon_fine.json" --value F_hub=0.07209641745395894
+
+Objective / constraints: it001_L038_Y001_T014_fine  [[0/0/0] h = 0.105 mm]
+OBJECTIVE  minimize mass: 0.0126623 kg (12.66 g)
+CONSTRAINTS (g <= 0 is satisfied; g_rel = g / |limit|)
+  [satisfied    ] no failure: F_governing < 1.0  value 0.0522201, limit 1, g -0.94778, g_rel -0.94778
+  [satisfied    ] boom length: L == 1000  value 1000, limit 1000, g -0.01, g_rel -1e-05
+  [VIOLATED     ] bending stiffness: abs(force_z) / abs(tip_uz) >= 0.25  value 0.249587, limit 0.25, g 0.000413029, g_rel 0.00165211
+  [not evaluated] buckling: buckling_load >= 5.0  -- not evaluated: buckling_load not available (not in a static results file: run the shell-buckling skill and pass --value buckling_load=...)
+  [satisfied    ] coiling on hub: F_hub < 1  value 0.0720964, limit 1, g -0.927904, g_rel -0.927904
+FEASIBLE: NO
+  note: web facets: 0 of 8991 (no web (T014 is a TS))
+  note: catalog L038 rho = 1510 kg/m^3 (estimate)
+  note: tip = free end xL: rigid end master node at xL
+  note: S23 = Yc/2 (default)
+  note: coiling: flange flattened from r = 20 mm (given with --flatten-radius), F = 0.05222 (matrix compression)
+  note: critical point of the simulation: {'group': 'flange', 'facet': 0, 'i': 0, 'j': 0, 'ply': 1, 'theta': 0.0, 'at': 'bottom', 'mode': 'fibre tension', 's1_s2_t12': [129.1645864888227, 0.4235412844570104, 1.093973517009544]}
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-06-26 (Orchestrator)\ts_1m_buck5N_opp2cm_hub40\iterations\it001\convergence\objcon_fine.json

@@ -1,0 +1,250 @@
+{
+ "iter": 21,
+ "key": "L028/Y001/TRAC(8.25,43.98,44.7,43.98,44.7)",
+ "material": "L028",
+ "layup": "Y001",
+ "layup_str": "[0/0/0]",
+ "geometry": "S021",
+ "type": "TRAC",
+ "section": {
+  "type": "branched",
+  "web_stack": "mirror",
+  "branches": [
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "line",
+       8.25
+      ]
+     ],
+     "start": [
+      0.0,
+      -8.25
+     ],
+     "heading": 90.0
+    },
+    "laminate": "web"
+   },
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "arc",
+       -43.98,
+       34.31153248471165
+      ]
+     ],
+     "start": [
+      0.0,
+      0.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "flange",
+    "flip": true
+   },
+   {
+    "section": {
+     "type": "segments",
+     "segments": [
+      [
+       "arc",
+       43.98,
+       34.31153248471165
+      ]
+     ],
+     "start": [
+      0.0,
+      0.0
+     ],
+     "heading": 90.0
+    },
+    "laminate": "flange"
+   }
+  ]
+ },
+ "R": 43.98,
+ "b": 76.8730649694233,
+ "L": 1000.0,
+ "size": 3.2,
+ "name": "it021_L028_Y001_S021",
+ "reason": "SUGGESTION (stage1, 1 observations) point x=8.25,43.98,44.7,43.98,44.7 printed by study.py candidates; predictions:  mass 0.01439 kg (best feasible None), F_flat 0.041, F_hub 0.33685248450548483; k 1.05 (corrected screen) need >= 1; buckling 26.25 (corrected screen) need >= 25; Stage-1 SLSQP optimum on the screen corrected at it001 (k x0.993, buckling x0.243 from a lower bound, conservative): symmetric, -5.4% mass, k and buckling active.",
+ "override": "",
+ "screen_rank": null,
+ "h_mm": 0.10499999999999998,
+ "k_est": 1.0578815449043237,
+ "buckling_est": 108.09589725704905,
+ "Ex": 310000.00000000006,
+ "EIz": 365846578.5802198,
+ "EIy": 74451533.19224867,
+ "F_flat": 0.04109258948509481,
+ "F_hub": 0.33685248450548483,
+ "r_min": 43.98,
+ "cross_ply": true,
+ "GJ_est": 198.95798849329884,
+ "twist_est": null,
+ "kGAz": 29276.853198644043,
+ "kGAy": 4954.949962797841,
+ "exploratory": false,
+ "shape": true,
+ "shape_x": [
+  8.25,
+  43.98,
+  44.7,
+  43.98,
+  44.7
+ ],
+ "shape_x_full": [
+  8.25,
+  43.98,
+  44.7,
+  43.98,
+  44.7
+ ],
+ "shape_geometry": {
+  "id": "S021",
+  "type": "TRAC",
+  "A": [
+   [
+    43.98,
+    44.7
+   ]
+  ],
+  "B": [
+   [
+    43.98,
+    44.7
+   ]
+  ],
+  "w": 8.25,
+  "origin": "shape-optimized",
+  "source": "TRAC shape phase",
+  "note": "continuous TRAC from R013"
+ },
+ "shape_describe": "w 8.25 mm, R_A 43.98 mm, theta_A 44.70 deg, R_B 43.98 mm, theta_B 44.70 deg (s_A 34.31, s_B 34.31 mm)",
+ "shape_mode": "stage1",
+ "buckling_est_cal": 26.249504150501654,
+ "abd_check": {
+  "A": 3.3e-16,
+  "B": 9.3e-17,
+  "D": 0.0044,
+  "D_expected": 0.0044,
+  "ok": true
+ },
+ "failure_log": "Code for Project/12-03-26 (Orchestrator)/trac_1m_comp25N_k1_hub35/iterations/it021/logs/failure.log",
+ "F_governing_fc": 0.04109,
+ "buckling_value": 32.49273701991768,
+ "buckling_kind": "B LOWER BOUND: path passed the cutoff 28 (= 1.12 x requirement) on the 4 mm B mesh still rising; stopped there by design",
+ "buckling_A": null,
+ "buckling_B": 32.49273701991768,
+ "buckling_amplitude": 0.0105,
+ "buckling_imperfection": "segment LBA",
+ "buckling_notes": [
+  "seed: segment LBA (segment L 488 mm, 4 x 8 mm, tiled; 60 s)"
+ ],
+ "buckling_pipeline": "fast",
+ "buckling_B_size": 4.0,
+ "buckling_seed": {
+  "method": "segment LBA",
+  "model": "segment L 488 mm, 4 x 8 mm, tiled",
+  "ndof": 7813,
+  "lam": [
+   43.07872615281981,
+   43.23118764656563,
+   46.44559402822086,
+   46.90308178918085
+  ],
+  "lam_small": 0.025,
+  "times": {
+   "K0": 10.12350369989872,
+   "K1": 28.647473899647593,
+   "eig": 21.391285199671984,
+   "total": 60.1622627992183
+  },
+  "time": 60.1622627992183,
+  "target_dofs": 31638,
+  "global_scan": {
+   "skipped": "Euler 734.81 >= segment 43.079"
+  },
+  "key": {
+   "section": {
+    "type": "branched",
+    "web_stack": "mirror",
+    "branches": [
+     {
+      "section": {
+       "type": "segments",
+       "segments": [
+        [
+         "line",
+         8.25
+        ]
+       ],
+       "start": [
+        0.0,
+        -8.25
+       ],
+       "heading": 90.0
+      },
+      "laminate": "web"
+     },
+     {
+      "section": {
+       "type": "segments",
+       "segments": [
+        [
+         "arc",
+         -43.98,
+         34.31153248471165
+        ]
+       ],
+       "start": [
+        0.0,
+        0.0
+       ],
+       "heading": 90.0
+      },
+      "laminate": "flange",
+      "flip": true
+     },
+     {
+      "section": {
+       "type": "segments",
+       "segments": [
+        [
+         "arc",
+         43.98,
+         34.31153248471165
+        ]
+       ],
+       "start": [
+        0.0,
+        0.0
+       ],
+       "heading": 90.0
+      },
+      "laminate": "flange"
+     }
+    ]
+   },
+   "L": 1000.0,
+   "size": 4.0,
+   "load": {
+    "type": "compression",
+    "ends": "pinned"
+   }
+  },
+  "cached": false
+ },
+ "buckling_fine_check": null,
+ "buckling_time_s": 144.966863,
+ "k_fe": 1.0509504624688757,
+ "k_beam": 1.0578815449043237,
+ "k_ratio": 0.9934481488321314,
+ "sanity": [],
+ "feasible": true,
+ "objective": 0.014387622874516249
+}
