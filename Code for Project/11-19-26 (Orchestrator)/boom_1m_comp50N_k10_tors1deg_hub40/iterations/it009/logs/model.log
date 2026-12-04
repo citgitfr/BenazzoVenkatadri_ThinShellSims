@@ -1,0 +1,13 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe shell-assemble-run/assemble_run.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it009\case.json" --laminate "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it009\lam.json"
+
+Using ASDShellQ4 - Developed by: Massimo Petracca, Guido Camata, ASDEA Software Technology
+1000 x 343.731 mm shell, M005 branched section: 4 branches, 2 web(s) with the doubled (mirror) laminate; 385 x 132 = 50820 quads of 2.6 x 2.59-2.63 mm, 50952 nodes
+103180 elements, 305724 DOFs; linear solved in 51.2 s
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it009\results\it009_L028_Y002_M005.npz
+report node 50954: u = [0.0, -0.02923, -4.442992, 0.0, 0.005844, 0.000334]
+max |u| = 4.44855 mm
+laminate piece: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it009\it009_L028_Y002_M005_code\laminate_code.py
+    mesh piece: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it009\it009_L028_Y002_M005_code\mesh_code.py
+      bc piece: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it009\it009_L028_Y002_M005_code\bc_code.py
+joined script: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it009\it009_L028_Y002_M005_opensees.py (102254 lines)
+it009_L028_Y002_M005_opensees.py ran in 73.5 s

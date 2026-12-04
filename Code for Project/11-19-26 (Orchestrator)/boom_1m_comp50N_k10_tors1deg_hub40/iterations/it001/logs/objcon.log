@@ -1,0 +1,21 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe objective-constraints/objective_constraints.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it001\results\it001_L028_Y001_M008.npz" --constraints "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\constraints.json" --boom M008 --flatten-radius 12.0 --json "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it001\objcon.json" --value tip_twist_deg=0.0006512764938754719 --value F_torsion=5.153e-10 --value F_axial50N=5.595e-06 --value F_hub=0.6557895069529357 --value buckling_load=86.85611659281443
+
+Objective / constraints: it001_L028_Y001_M008  [[0/0/0] h = 0.105 mm]
+OBJECTIVE  minimize mass: 0.0439124 kg (43.91 g)
+CONSTRAINTS (g <= 0 is satisfied; g_rel = g / |limit|)
+  [satisfied    ] no failure: F_governing < 1.0  value 0.551965, limit 1, g -0.448035, g_rel -0.448035
+  [satisfied    ] boom length: L == 1000  value 1000, limit 1000, g -0.01, g_rel -1e-05
+  [satisfied    ] bending stiffness: abs(force_z) / abs(tip_uz) >= 10.0  value 11.0338, limit 10, g -1.03383, g_rel -0.103383
+  [satisfied    ] buckling: buckling_load >= 50.0  value 86.8561, limit 50, g -36.8561, g_rel -0.737122
+  [satisfied    ] torsional stiffness: tip_twist_deg <= 1.0  value 0.000651276, limit 1, g -0.999349, g_rel -0.999349
+  [satisfied    ] no failure under the torque: F_torsion < 1  value 5.153e-10, limit 1, g -1, g_rel -1
+  [satisfied    ] no failure: axial50N: F_axial50N < 1  value 5.595e-06, limit 1, g -0.999994, g_rel -0.999994
+  [satisfied    ] coiling on hub: F_hub < 1  value 0.65579, limit 1, g -0.34421, g_rel -0.34421
+FEASIBLE: yes
+  note: web facets: 1820 of 52780 (the web facets of the FE model, which carry the doubled mirror laminate)
+  note: catalog L028 rho = 1610 kg/m^3
+  note: tip = free end xL: rigid end master node at xL
+  note: S23 = Yc/2 (default)
+  note: coiling: flange flattened from r = 12 mm (given with --flatten-radius), F = 0.552 (matrix tension)
+  note: critical point of the simulation: {'group': 'flange', 'facet': 39130, 'i': 0, 'j': 86, 'ply': 3, 'theta': 0.0, 'at': 'top', 'mode': 'fibre compression', 's1_s2_t12': [-135.34599529156623, -0.9323656965558674, 0.13528536875411967]}
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it001\objcon.json

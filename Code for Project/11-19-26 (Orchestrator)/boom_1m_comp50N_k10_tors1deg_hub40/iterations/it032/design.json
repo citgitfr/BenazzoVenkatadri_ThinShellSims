@@ -1,0 +1,109 @@
+{
+ "iter": 32,
+ "key": "L021/Y024/R014",
+ "material": "L021",
+ "layup": "Y024",
+ "layup_str": "[30/0/0/30]",
+ "geometry": "R014",
+ "type": "TRAC",
+ "section": {
+  "type": "boom",
+  "id": "R014"
+ },
+ "R": 78.2,
+ "b": 237.83232146463774,
+ "L": 1000.0,
+ "size": 5.0,
+ "name": "it032_L021_Y024_R014",
+ "reason": "Best non-duplicate TOP design (rank 62, 55.7 g). L021/R014 kept from it030/it031 (4-ply: [0/0/0/0] k 16.03, [0/30/30/0] k 11.19 N/mm FE/beam 1.056, confirmed by Abaqus to 0.3%). Y024 [30/0/0/30] puts the 30 deg plies outside: more D16 bend-twist and D66 for torsion, 0 plies in the core; k_cal 10.28 N/mm (3% margin), F_hub 0.24.",
+ "override": "skipped L028/Y006, Y007, Y008 on R014 (mirrors of it021-it023) and L021/Y021/R014 [0/-30/-30/0] (mirror of it031) on the mirror-symmetric TRAC (it007 vs it005: mirror layups identical to 1e-10)",
+ "screen_rank": 62,
+ "h_mm": 0.13999999999999999,
+ "k_est": 10.599995897352642,
+ "buckling_est": 142.1122553186302,
+ "Ex": 124747.58558197976,
+ "EIz": 3681431514.6375012,
+ "EIy": 3695573055.7849727,
+ "F_flat": 0.05308632058589111,
+ "F_hub": 0.23820982269820867,
+ "r_min": 78.2,
+ "cross_ply": false,
+ "GJ_est": 1633506.7270707358,
+ "twist_est": 0.03507532510492149,
+ "kGAz": 263492.76046883804,
+ "kGAy": 165197.49496297873,
+ "exploratory": false,
+ "buckling_est_cal": 142.1122553186302,
+ "abd_check": {
+  "A": 1.5e-16,
+  "B": 4.5e-16,
+  "D": 0.0049,
+  "D_expected": 0.0039,
+  "ok": true
+ },
+ "failure_log": "Code for Project/11-19-26 (Orchestrator)/boom_1m_comp50N_k10_tors1deg_hub40/iterations/it032/logs/failure.log",
+ "F_governing_fc": 0.05309,
+ "tip_twist_deg": 0.03790792519108055,
+ "GJ_fe": 1511445.9370771258,
+ "loadcase_F": {
+  "torsion": 1.515e-07,
+  "axial50N": 9.899e-06
+ },
+ "buckling_value": 80.04123849668866,
+ "buckling_kind": "B LOWER BOUND: path passed the cutoff 50 (= 1 x requirement) on the 5 mm B mesh still rising; stopped there by design",
+ "buckling_A": null,
+ "buckling_B": 80.04123849668866,
+ "buckling_amplitude": 0.014,
+ "buckling_imperfection": "segment LBA",
+ "buckling_notes": [
+  "seed: segment LBA (segment L 152 mm, 4 x 8 mm, tiled; 98 s, cached)"
+ ],
+ "buckling_pipeline": "fast",
+ "buckling_B_size": 5.0,
+ "buckling_seed": {
+  "method": "segment LBA",
+  "model": "segment L 152 mm, 4 x 8 mm, tiled",
+  "ndof": 7321,
+  "lam": [
+   73.31440019203045,
+   114.21018799908573,
+   114.21018826069498,
+   114.25760949140196
+  ],
+  "lam_small": 0.05,
+  "times": {
+   "K0": 12.576506501063704,
+   "K1": 69.61531320028007,
+   "eig": 16.016335198655725,
+   "total": 98.2081548999995
+  },
+  "time": 98.2081548999995,
+  "target_dofs": 57900,
+  "global_scan": {
+   "skipped": "Euler 67718 >= segment 73.314"
+  },
+  "key": {
+   "section": {
+    "type": "boom",
+    "id": "R014"
+   },
+   "L": 1000.0,
+   "size": 5.0,
+   "load": {
+    "type": "compression",
+    "ends": "pinned"
+   }
+  },
+  "cached": true
+ },
+ "buckling_fine_check": null,
+ "buckling_time_s": 122.269903,
+ "k_fe": 11.201757457028327,
+ "k_beam": 10.599995897352642,
+ "k_ratio": 1.0567699804323487,
+ "sanity": [
+  "FE/beam ratio 1.057 differs > 5% from the Abaqus-verified iteration 19 (0.961)"
+ ],
+ "feasible": true,
+ "objective": 0.055647101719511205
+}

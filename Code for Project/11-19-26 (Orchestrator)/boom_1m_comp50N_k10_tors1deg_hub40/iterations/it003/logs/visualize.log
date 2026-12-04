@@ -1,0 +1,7 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe shell-visualize/shell_visualize.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it003\results\it003_L028_Y001_M018.npz" --png "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it003\results\it003_L028_Y001_M018.png" --no-gui --boom M018
+
+web facets: 1820 of 52325 (the web facets of the FE model, which carry the doubled mirror laminate)
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it003\results\it003_L028_Y001_M018.vtp: 52325 facets, 52442 nodes
+k_xx [1/mm]: min -0.0011637, max 0.0011738
+hashin_max [-]: min 1.841e-07, max 0.034415
+saved C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it003\results\it003_L028_Y001_M018.png

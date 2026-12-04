@@ -1,0 +1,106 @@
+{
+ "iter": 3,
+ "key": "L028/Y001/M018",
+ "material": "L028",
+ "layup": "Y001",
+ "layup_str": "[0/0/0]",
+ "geometry": "M018",
+ "type": "OM",
+ "section": {
+  "type": "boom",
+  "id": "M018"
+ },
+ "R": 12,
+ "b": 250.90263432641405,
+ "L": 1000.0,
+ "size": 2.2,
+ "name": "it003_L028_Y001_M018",
+ "reason": "Best untried TOP design (rank 8). Material L028 kept: it001 (same material) gave k_FE/beam 0.969 and the lightest feasible mass. Geometry M018: same flattened width and mass as M008 (0.04393 kg) but a different omega shape; k_cal 10.38 N/mm (4% margin after the 0.956 stiffness calibration) tests whether an equal-mass omega can match it001 and probes the stiffness bound. Layup Y001 [0/0/0] 0.105 mm: the thinnest catalog laminate (3 plies min), F_hub 0.66.",
+ "override": "",
+ "screen_rank": 8,
+ "h_mm": 0.10499999999999998,
+ "k_est": 10.852457830658503,
+ "buckling_est": 6085.170630292848,
+ "Ex": 310000.00000000006,
+ "EIz": 4656639405.999662,
+ "EIy": 4898880032.3087845,
+ "F_flat": 0.5519649077964275,
+ "F_hub": 0.6557895069529357,
+ "r_min": 12.0,
+ "cross_ply": true,
+ "GJ_est": 71625101.78128912,
+ "twist_est": 0.0007999399384874578,
+ "kGAz": 48631.876438346444,
+ "kGAy": 55870.576438346456,
+ "buckling_est_cal": 6085.170630292848,
+ "abd_check": {
+  "A": 3.3e-16,
+  "B": 9.3e-17,
+  "D": 0.0044,
+  "D_expected": 0.0044,
+  "ok": true
+ },
+ "failure_log": "Code for Project/11-19-26 (Orchestrator)/boom_1m_comp50N_k10_tors1deg_hub40/iterations/it003/logs/failure.log",
+ "F_governing_fc": 0.552,
+ "tip_twist_deg": 0.0007790192578977803,
+ "GJ_fe": 73548604.77736795,
+ "loadcase_F": {
+  "torsion": 6.674e-10,
+  "axial50N": 5.734e-06
+ },
+ "buckling_value": 86.8626306477564,
+ "buckling_kind": "B LOWER BOUND: path passed the cutoff 56 (= 1.12 x requirement) on the 4 mm B mesh still rising; stopped there by design",
+ "buckling_A": null,
+ "buckling_B": 86.8626306477564,
+ "buckling_amplitude": 0.0105,
+ "buckling_imperfection": "segment LBA",
+ "buckling_notes": [
+  "seed: segment LBA (segment L 144 mm, 4 x 8 mm, tiled; 55 s)"
+ ],
+ "buckling_pipeline": "fast",
+ "buckling_B_size": 4.0,
+ "buckling_seed": {
+  "method": "segment LBA",
+  "model": "segment L 144 mm, 4 x 8 mm, tiled",
+  "ndof": 7297,
+  "lam": [
+   554.863554832935,
+   554.8635653534667,
+   558.298278120984,
+   558.2987306660195
+  ],
+  "lam_small": 0.05,
+  "times": {
+   "K0": 12.288379900157452,
+   "K1": 28.94627510011196,
+   "eig": 14.208338899537921,
+   "total": 55.442993899807334
+  },
+  "time": 55.442993899807334,
+  "target_dofs": 96396,
+  "global_scan": {
+   "skipped": "Euler 45959 >= segment 554.86"
+  },
+  "key": {
+   "section": {
+    "type": "boom",
+    "id": "M018"
+   },
+   "L": 1000.0,
+   "size": 4.0,
+   "load": {
+    "type": "compression",
+    "ends": "pinned"
+   }
+  },
+  "cached": false
+ },
+ "buckling_fine_check": null,
+ "buckling_time_s": 280.087766,
+ "k_fe": 10.421882677183962,
+ "k_beam": 10.852457830658503,
+ "k_ratio": 0.9603246416440196,
+ "sanity": [],
+ "feasible": true,
+ "objective": 0.04391331902505986
+}

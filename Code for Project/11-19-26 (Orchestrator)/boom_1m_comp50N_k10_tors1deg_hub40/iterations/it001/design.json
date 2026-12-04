@@ -1,0 +1,106 @@
+{
+ "iter": 1,
+ "key": "L028/Y001/M008",
+ "material": "L028",
+ "layup": "Y001",
+ "layup_str": "[0/0/0]",
+ "geometry": "M008",
+ "type": "OM",
+ "section": {
+  "type": "boom",
+  "id": "M008"
+ },
+ "R": 12,
+ "b": 250.90263432641405,
+ "L": 1000.0,
+ "size": 2.2,
+ "name": "it001_L028_Y001_M008",
+ "reason": "Material L028 (M55JB/LM-PAEK, E1 310 GPa, 1.61 g/cc): highest E1/rho in the catalog drives the 10 N/mm stiffness at the lowest mass (rank-1 design, 0.0439 kg). Geometry M008 (NASA CTM-like omega, 121 mm flat width, 86 mm wide x 77 mm tall): closed section gives twist_cal 6.6e-4 deg vs 1 deg allowed and buckling_cal 6085 N vs 50 N, with k_cal 11.38 N/mm (14% margin on 10). Layup Y001 [0/0/0] 0.105 mm: thinnest laminate, all-0 plies maximize EI per mass, one angle runs fastest, F_hub 0.66 and F_flat 0.55 below 1.",
+ "override": "",
+ "screen_rank": 1,
+ "h_mm": 0.10499999999999998,
+ "k_est": 11.382569756339254,
+ "buckling_est": 6085.067826259467,
+ "Ex": 310000.00000000006,
+ "EIz": 4953638476.632412,
+ "EIy": 5245256408.816493,
+ "F_flat": 0.5519649077964275,
+ "F_hub": 0.6557895069529357,
+ "r_min": 12.0,
+ "cross_ply": true,
+ "GJ_est": 86181525.77931608,
+ "twist_est": 0.0006648267014881923,
+ "kGAz": 48630.99369616,
+ "kGAy": 55869.693696160044,
+ "buckling_est_cal": 6085.067826259467,
+ "abd_check": {
+  "A": 3.3e-16,
+  "B": 9.3e-17,
+  "D": 0.0044,
+  "D_expected": 0.0044,
+  "ok": true
+ },
+ "failure_log": "Code for Project/11-19-26 (Orchestrator)/boom_1m_comp50N_k10_tors1deg_hub40/iterations/it001/logs/failure.log",
+ "F_governing_fc": 0.552,
+ "tip_twist_deg": 0.0006512764938754719,
+ "GJ_fe": 87974585.37485254,
+ "loadcase_F": {
+  "torsion": 5.153e-10,
+  "axial50N": 5.595e-06
+ },
+ "buckling_value": 86.85611659281443,
+ "buckling_kind": "B LOWER BOUND: path passed the cutoff 56 (= 1.12 x requirement) on the 4 mm B mesh still rising; stopped there by design",
+ "buckling_A": null,
+ "buckling_B": 86.85611659281443,
+ "buckling_amplitude": 0.0105,
+ "buckling_imperfection": "segment LBA",
+ "buckling_notes": [
+  "seed: segment LBA (segment L 144 mm, 4 x 8 mm, tiled; 55 s)"
+ ],
+ "buckling_pipeline": "fast",
+ "buckling_B_size": 4.0,
+ "buckling_seed": {
+  "method": "segment LBA",
+  "model": "segment L 144 mm, 4 x 8 mm, tiled",
+  "ndof": 7297,
+  "lam": [
+   608.5342979841233,
+   608.5343027656431,
+   618.2284815412253,
+   618.2287981218119
+  ],
+  "lam_small": 0.05,
+  "times": {
+   "K0": 12.421960899606347,
+   "K1": 28.778566701337695,
+   "eig": 13.547561699524522,
+   "total": 54.748089300468564
+  },
+  "time": 54.748089300468564,
+  "target_dofs": 96396,
+  "global_scan": {
+   "skipped": "Euler 48890 >= segment 608.53"
+  },
+  "key": {
+   "section": {
+    "type": "boom",
+    "id": "M008"
+   },
+   "L": 1000.0,
+   "size": 4.0,
+   "load": {
+    "type": "compression",
+    "ends": "pinned"
+   }
+  },
+  "cached": false
+ },
+ "buckling_fine_check": null,
+ "buckling_time_s": 265.189162,
+ "k_fe": 11.033826061725026,
+ "k_beam": 11.382569756339254,
+ "k_ratio": 0.9693616026890586,
+ "sanity": [],
+ "feasible": true,
+ "objective": 0.04391235328128557
+}

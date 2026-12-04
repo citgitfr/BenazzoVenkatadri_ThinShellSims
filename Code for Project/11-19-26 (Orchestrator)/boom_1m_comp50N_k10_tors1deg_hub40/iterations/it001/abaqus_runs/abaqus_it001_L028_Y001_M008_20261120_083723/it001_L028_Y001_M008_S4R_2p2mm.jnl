@@ -1,0 +1,220 @@
+# -*- coding: mbcs -*-
+from mesh import *
+from interaction import *
+from step import *
+from load import *
+from job import *
+mdb.Model(name='ShellModel')
+del mdb.models['Model-1']
+mdb.models['ShellModel'].ConstrainedSketch(name='section', sheetSize=
+    1003.61053730566)
+mdb.models['ShellModel'].sketches['section'].Line(point1=(-43.0, 0.0), point2=(
+    -38.5, 0.0))
+mdb.models['ShellModel'].sketches['section'].ArcByCenterEnds(center=(-38.5, 
+    12.0), direction=COUNTERCLOCKWISE, point1=(-38.5, 0.0), point2=(-26.5, 
+    12.0))
+mdb.models['ShellModel'].sketches['section'].ArcByCenterEnds(center=(0.0, 12.0)
+    , direction=CLOCKWISE, point1=(-26.5, 12.0), point2=(26.5, 12.0))
+mdb.models['ShellModel'].sketches['section'].ArcByCenterEnds(center=(38.5, 
+    12.0), direction=COUNTERCLOCKWISE, point1=(26.5, 12.0), point2=(38.5, 0.0))
+mdb.models['ShellModel'].sketches['section'].ArcByCenterEnds(center=(-38.5, 
+    -12.0), direction=CLOCKWISE, point1=(-38.5, 0.0), point2=(-26.5, -12.0))
+mdb.models['ShellModel'].sketches['section'].ArcByCenterEnds(center=(
+    5.36258668498189e-16, -12.0), direction=COUNTERCLOCKWISE, point1=(-26.5, 
+    -12.0), point2=(26.5, -12.0))
+mdb.models['ShellModel'].sketches['section'].ArcByCenterEnds(center=(38.5, 
+    -12.0), direction=CLOCKWISE, point1=(26.5, -12.0), point2=(38.5, 0.0))
+mdb.models['ShellModel'].sketches['section'].Line(point1=(38.5, 0.0), point2=(
+    43.0, 0.0))
+mdb.models['ShellModel'].Part(dimensionality=THREE_D, name='Shell', type=
+    DEFORMABLE_BODY)
+mdb.models['ShellModel'].parts['Shell'].BaseShellExtrude(depth=1000.0, sketch=
+    mdb.models['ShellModel'].sketches['section'])
+mdb.models['ShellModel'].parts['Shell'].flipNormal(regions=Region(
+    side1Faces=mdb.models['ShellModel'].parts['Shell'].faces.getSequenceFromMask(
+    mask=('[#40 ]', ), )))
+mdb.models['ShellModel'].parts['Shell'].flipNormal(regions=Region(
+    side1Faces=mdb.models['ShellModel'].parts['Shell'].faces.getSequenceFromMask(
+    mask=('[#80 ]', ), )))
+mdb.models['ShellModel'].Material(name='MAT0')
+mdb.models['ShellModel'].materials['MAT0'].Elastic(table=((310000.0, 6830.0, 
+    0.3, 3830.0, 3830.0, 2291.94630872483), ), type=LAMINA)
+mdb.models['ShellModel'].CompositeShellSection(idealization=NO_IDEALIZATION, 
+    integrationRule=SIMPSON, layup=(SectionLayer(thickness=0.035, 
+    material='MAT0', plyName='ply1'), SectionLayer(thickness=0.035, 
+    material='MAT0', plyName='ply2'), SectionLayer(thickness=0.035, 
+    material='MAT0', plyName='ply3')), name='Section', poissonDefinition=
+    DEFAULT, preIntegrate=OFF, symmetric=False, temperature=GRADIENT, 
+    thicknessType=UNIFORM)
+mdb.models['ShellModel'].CompositeShellSection(idealization=NO_IDEALIZATION, 
+    integrationRule=SIMPSON, layup=(SectionLayer(thickness=0.035, 
+    material='MAT0', plyName='webply1'), SectionLayer(thickness=0.035, 
+    material='MAT0', plyName='webply2'), SectionLayer(thickness=0.035, 
+    material='MAT0', plyName='webply3'), SectionLayer(thickness=0.035, 
+    material='MAT0', plyName='webply4'), SectionLayer(thickness=0.035, 
+    material='MAT0', plyName='webply5'), SectionLayer(thickness=0.035, 
+    material='MAT0', plyName='webply6')), name='WebSection', poissonDefinition=
+    DEFAULT, preIntegrate=OFF, symmetric=False, temperature=GRADIENT, 
+    thicknessType=UNIFORM)
+mdb.models['ShellModel'].parts['Shell'].SectionAssignment(offsetType=
+    MIDDLE_SURFACE, region=Region(
+    faces=mdb.models['ShellModel'].parts['Shell'].faces.getSequenceFromMask(
+    mask=('[#3f ]', ), )), sectionName='Section', thicknessAssignment=
+    FROM_SECTION)
+mdb.models['ShellModel'].parts['Shell'].SectionAssignment(offsetType=
+    MIDDLE_SURFACE, region=Region(
+    faces=mdb.models['ShellModel'].parts['Shell'].faces.getSequenceFromMask(
+    mask=('[#c0 ]', ), )), sectionName='WebSection', thicknessAssignment=
+    FROM_SECTION)
+mdb.models['ShellModel'].parts['Shell'].MaterialOrientation(
+    additionalRotationType=ROTATION_NONE, axis=AXIS_3, flipNormalDirection=
+    False, flipPrimaryDirection=False, normalAxisDefinition=SURFACE, 
+    normalAxisDirection=AXIS_3, normalAxisRegion=Region(
+    side1Faces=mdb.models['ShellModel'].parts['Shell'].faces.getSequenceFromMask(
+    mask=('[#ff ]', ), )), orientationType=DISCRETE, primaryAxisDefinition=
+    VECTOR, primaryAxisDirection=AXIS_1, primaryAxisVector=(0.0, 0.0, 1.0), 
+    region=Region(
+    faces=mdb.models['ShellModel'].parts['Shell'].faces.getSequenceFromMask(
+    mask=('[#ff ]', ), )), stackDirection=STACK_3)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#80000 ]', ), ), number=455)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#8 ]', ), ), number=455)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#2 ]', ), ), number=455)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#20 ]', ), ), number=455)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#100 ]', ), ), number=455)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#4000 ]', ), ), number=455)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#800 ]', ), ), number=455)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#800000 ]', ), ), number=455)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#100000 ]', ), ), number=2)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#40000 ]', ), ), number=2)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#4 ]', ), ), number=9)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#1 ]', ), ), number=9)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#40 ]', ), ), number=38)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#10 ]', ), ), number=38)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#200 ]', ), ), number=9)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#80 ]', ), ), number=9)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#20000 ]', ), ), number=9)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#10000 ]', ), ), number=9)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#8000 ]', ), ), number=38)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#2000 ]', ), ), number=38)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#1000 ]', ), ), number=9)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#400 ]', ), ), number=9)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#400000 ]', ), ), number=2)
+mdb.models['ShellModel'].parts['Shell'].seedEdgeByNumber(constraint=FIXED, 
+    edges=mdb.models['ShellModel'].parts['Shell'].edges.getSequenceFromMask(
+    mask=('[#200000 ]', ), ), number=2)
+mdb.models['ShellModel'].parts['Shell'].setMeshControls(elemShape=QUAD, 
+    regions=mdb.models['ShellModel'].parts['Shell'].faces, technique=
+    STRUCTURED)
+mdb.models['ShellModel'].parts['Shell'].setElementType(elemTypes=(ElemType(
+    elemCode=S4R, elemLibrary=STANDARD), ), regions=Region(
+    faces=mdb.models['ShellModel'].parts['Shell'].faces.getSequenceFromMask(
+    mask=('[#ff ]', ), )))
+mdb.models['ShellModel'].parts['Shell'].generateMesh()
+mdb.models['ShellModel'].rootAssembly.Instance(dependent=ON, name='Shell-1', 
+    part=mdb.models['ShellModel'].parts['Shell'])
+mdb.models['ShellModel'].rootAssembly.rotate(angle=120.0, axisDirection=(1.0, 
+    1.0, 1.0), axisPoint=(0.0, 0.0, 0.0), instanceList=('Shell-1', ))
+mdb.models['ShellModel'].rootAssembly.ReferencePoint(point=(0.0, 
+    -1.55431223447522e-15, 1.64798730217797e-15))
+mdb.models['ShellModel'].rootAssembly.Set(name='RP-X0', referencePoints=(
+    mdb.models['ShellModel'].rootAssembly.referencePoints[3], ))
+mdb.models['ShellModel'].rootAssembly.Set(name='RIGID-X0', nodes=
+    mdb.models['ShellModel'].rootAssembly.instances['Shell-1'].nodes.getSequenceFromMask(
+    mask=('[#aaac #0:13 #c0000000 #3f #0:28 #ff800000 #fffffff', 
+    ' #0:14 #3fc00 #0:14 #ff #0:14 #fff80000 #ffffff', ' #ff #0:13 #28000 ]', 
+    ), ))
+mdb.models['ShellModel'].Coupling(controlPoint=
+    mdb.models['ShellModel'].rootAssembly.sets['RP-X0'], couplingType=KINEMATIC
+    , influenceRadius=WHOLE_SURFACE, localCsys=None, name='Rigid-x0', surface=
+    mdb.models['ShellModel'].rootAssembly.sets['RIGID-X0'], u1=ON, u2=ON, u3=ON
+    , ur1=ON, ur2=ON, ur3=ON)
+mdb.models['ShellModel'].rootAssembly.ReferencePoint(point=(1000.0, 
+    -1.55431223447522e-15, 1.64798730217797e-15))
+mdb.models['ShellModel'].rootAssembly.Set(name='RP-XL', referencePoints=(
+    mdb.models['ShellModel'].rootAssembly.referencePoints[6], ))
+mdb.models['ShellModel'].rootAssembly.Set(name='RIGID-XL', nodes=
+    mdb.models['ShellModel'].rootAssembly.instances['Shell-1'].nodes.getSequenceFromMask(
+    mask=('[#ff5553 #0:28 #fffff000 #1ffff #0:14 #f0000000 #f', 
+    ' #0:13 #3fc0000 #0:14 #ffffff00 #1fff #0:14 #ff000000', 
+    ' #100 #0:13 #10000 ]', ), ))
+mdb.models['ShellModel'].Coupling(controlPoint=
+    mdb.models['ShellModel'].rootAssembly.sets['RP-XL'], couplingType=KINEMATIC
+    , influenceRadius=WHOLE_SURFACE, localCsys=None, name='Rigid-xL', surface=
+    mdb.models['ShellModel'].rootAssembly.sets['RIGID-XL'], u1=ON, u2=ON, u3=ON
+    , ur1=ON, ur2=ON, ur3=ON)
+mdb.models['ShellModel'].StaticStep(name='Load', nlgeom=OFF, previous=
+    'Initial')
+mdb.models['ShellModel'].DisplacementBC(createStepName='Initial', name='BC0', 
+    region=mdb.models['ShellModel'].rootAssembly.sets['RP-X0'], u1=0.0, u2=0.0, 
+    u3=0.0, ur1=0.0, ur2=0.0, ur3=0.0)
+mdb.models['ShellModel'].ConcentratedForce(cf3=-50.0, createStepName='Load', 
+    name='L0F', region=mdb.models['ShellModel'].rootAssembly.sets['RP-XL'])
+mdb.models['ShellModel'].fieldOutputRequests['F-Output-1'].setValues(frequency=
+    1, variables=('S', 'E', 'SE', 'SF', 'U', 'UR', 'RF'))
+mdb.models['ShellModel'].parts['Shell'].Set(faces=
+    mdb.models['ShellModel'].parts['Shell'].faces.getSequenceFromMask(mask=(
+    '[#3f ]', ), ), name='PLIES-FLANGE')
+mdb.models['ShellModel'].FieldOutputRequest(createStepName='Load', frequency=1, 
+    name='F-Output-PLIES-FLANGE', region=
+    mdb.models['ShellModel'].rootAssembly.instances['Shell-1'].sets['PLIES-FLANGE']
+    , sectionPoints=(1, 2, 3, 4, 5, 6, 7, 8, 9), variables=('S', 'E'))
+mdb.models['ShellModel'].parts['Shell'].Set(faces=
+    mdb.models['ShellModel'].parts['Shell'].faces.getSequenceFromMask(mask=(
+    '[#c0 ]', ), ), name='PLIES-WEB')
+mdb.models['ShellModel'].FieldOutputRequest(createStepName='Load', frequency=1, 
+    name='F-Output-PLIES-WEB', region=
+    mdb.models['ShellModel'].rootAssembly.instances['Shell-1'].sets['PLIES-WEB']
+    , sectionPoints=(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 
+    18), variables=('S', 'E'))
+mdb.Job(memory=90, memoryUnits=PERCENTAGE, model='ShellModel', name=
+    'it001_L028_Y001_M008_S4R_2p2mm', nodalOutputPrecision=SINGLE, numCpus=1, 
+    numDomains=1, type=ANALYSIS)
+mdb.jobs['it001_L028_Y001_M008_S4R_2p2mm'].submit(consistencyChecking=OFF)
+mdb.jobs['it001_L028_Y001_M008_S4R_2p2mm'].waitForCompletion()
+# Save by fbenazzo on 2026_11_20-08.37.33; build 2026 2025_09_23-07.43.03 RELr428 206049

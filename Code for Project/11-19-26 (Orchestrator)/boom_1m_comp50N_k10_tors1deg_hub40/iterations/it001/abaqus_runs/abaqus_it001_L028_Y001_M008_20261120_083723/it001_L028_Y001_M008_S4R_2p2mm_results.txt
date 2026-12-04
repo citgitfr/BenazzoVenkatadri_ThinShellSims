@@ -1,0 +1,3 @@
+shell normal flipped on the face through [-40.75, 0.0]
+shell normal flipped on the face through [40.75, 0.0]
+ODB extraction: done by run_abaqus.py after this script (abaqus python odb_extract.py)

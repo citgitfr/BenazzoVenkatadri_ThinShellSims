@@ -1,0 +1,50 @@
+$ C:\Users\fbenazzo\Desktop\ME295\envs\shells312\Scripts\python.exe failure-check/failure_check.py "C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-19-26 (Orchestrator)\boom_1m_comp50N_k10_tors1deg_hub40\iterations\it024\results\it024_L028_Y005_R014_torsion.npz" --boom R014
+
+S23 = Yc/2 (default)
+boom R014 (TRAC)
+web facets: 600 of 9400 (the web facets of the FE model, which carry the doubled mirror laminate)
+web laminate: [[0/-90/0/0/90/0] h = 0.21 mm] (also in the FE model)
+Hashin 2D check (flange): it024_L028_Y005_R014_torsion  [[0/90/0] h = 0.105 mm], 8800 facets, Gauss points, 3 points through each ply
+rank         F        R  facet        x        y        z ply  theta     at         s1         s2        t12  mode
+   1 3.959e-07     1589   9200      2.5   -63.37    76.74   1      0 bottom    -0.5078  -0.003297   0.003804  fibre compression
+   2 3.959e-07     1589   4999    997.5    63.37    76.74   1      0 bottom    -0.5078  -0.003297   0.003804  fibre compression
+   3 3.958e-07     1590   9200      2.5   -63.37    76.74   1      0 bottom    -0.5077  -0.003136   0.002301  fibre compression
+   4 3.958e-07     1590   4999    997.5    63.37    76.74   1      0 bottom    -0.5077  -0.003136   0.002301  fibre compression
+   5 3.916e-07     1598   9200      2.5   -63.37    76.74   1      0 middle     -0.505  -0.003285   0.003786  fibre compression
+   6 3.916e-07     1598   4999    997.5    63.37    76.74   1      0 middle     -0.505  -0.003285   0.003786  fibre compression
+   7 3.915e-07     1598   9200      2.5   -63.37    76.74   1      0 middle     -0.505  -0.003142   0.002272  fibre compression
+   8 3.915e-07     1598   4999    997.5    63.37    76.74   1      0 middle     -0.505  -0.003142   0.002272  fibre compression
+   9 3.874e-07     1607   9200      2.5   -63.37    76.74   1      0    top    -0.5023  -0.003274   0.003767  fibre compression
+  10 3.874e-07     1607   4999    997.5    63.37    76.74   1      0    top    -0.5023  -0.003274   0.003767  fibre compression
+Per ply (max over the model):
+  ply  1 (     0 deg, z -0.0525..-0.0175): max F 3.959e-07 (fibre compression), min R 1589, max |s1| 0.5078, max |s2| 0.003297, max |t12| 0.009621 MPa
+  ply  2 (    90 deg, z -0.0175..+0.0175): max F 7.886e-08 (matrix tension), min R 3561, max |s1| 0.03207, max |s2| 0.01105, max |t12| 0.009795 MPa
+  ply  3 (     0 deg, z +0.0175..+0.0525): max F 3.79e-07 (fibre compression), min R 1624, max |s1| 0.4968, max |s2| 0.00325, max |t12| 0.00997 MPa
+flange: MAX F = 3.959e-07 -> no failure predicted (fibre compression); min strength ratio R = 1589 (at the max F point: 1589; facet 9200, i = 0, j = 46, ply 1, bottom)
+Hashin 2D check (web): it024_L028_Y005_R014_torsion  [[0/-90/0/0/90/0] h = 0.21 mm], 600 facets, Gauss points, 3 points through each ply
+rank         F        R  facet        x        y        z ply  theta     at         s1         s2        t12  mode
+   1 1.063e-08     9698    599    997.5 8.675e-16   -2.833   6      0    top   -0.08321 -0.0006998  0.0004681  fibre compression
+   2 1.063e-08     9698    400      2.5 8.675e-16   -2.833   1      0 bottom   -0.08321 -0.0006998 -0.0004681  fibre compression
+   3 1.062e-08     9702    599    997.5 8.675e-16   -2.833   6      0    top   -0.08318 -0.0005899  0.0002764  fibre compression
+   4 1.062e-08     9702    400      2.5 8.675e-16   -2.833   1      0 bottom   -0.08318 -0.0005899 -0.0002764  fibre compression
+   5 7.383e-09 1.164e+04    599    997.5 8.675e-16   -2.833   6      0 middle   -0.06934 -0.0005832  0.0003901  fibre compression
+   6 7.383e-09 1.164e+04    400      2.5 8.675e-16   -2.833   1      0 middle   -0.06934 -0.0005832 -0.0003901  fibre compression
+   7 7.377e-09 1.164e+04    599    997.5 8.675e-16   -2.833   6      0 middle   -0.06931 -0.0004916  0.0002304  fibre compression
+   8 7.377e-09 1.164e+04    400      2.5 8.675e-16   -2.833   1      0 middle   -0.06931 -0.0004916 -0.0002304  fibre compression
+   9 6.607e-09 1.23e+04    400      2.5 8.675e-16   -2.833   1      0 bottom    -0.0656 -0.0005834 -0.0003984  fibre compression
+  10 6.607e-09 1.23e+04    599    997.5 8.675e-16   -2.833   6      0    top    -0.0656 -0.0005834  0.0003984  fibre compression
+Per ply (max over the model):
+  ply  1 (     0 deg, z -0.105..-0.07): max F 1.063e-08 (fibre compression), min R 9698, max |s1| 0.08321, max |s2| 0.0006998, max |t12| 0.001057 MPa
+  ply  2 (   -90 deg, z -0.07..-0.035): max F 9.895e-10 (matrix tension), min R 3.179e+04, max |s1| 0.008173, max |s2| 0.001252, max |t12| 0.0007048 MPa
+  ply  3 (     0 deg, z -0.035..+1.388e-17): max F 1.181e-09 (fibre compression), min R 2.91e+04, max |s1| 0.02774, max |s2| 0.0002333, max |t12| 0.0003524 MPa
+  ply  4 (     0 deg, z +1.388e-17..+0.035): max F 1.181e-09 (fibre compression), min R 2.91e+04, max |s1| 0.02774, max |s2| 0.0002333, max |t12| 0.0003524 MPa
+  ply  5 (    90 deg, z +0.035..+0.07): max F 9.895e-10 (matrix tension), min R 3.179e+04, max |s1| 0.008173, max |s2| 0.001252, max |t12| 0.0007048 MPa
+  ply  6 (     0 deg, z +0.07..+0.105): max F 1.063e-08 (fibre compression), min R 9698, max |s1| 0.08321, max |s2| 0.0006998, max |t12| 0.001057 MPa
+web: MAX F = 1.063e-08 -> no failure predicted (fibre compression); min strength ratio R = 9698 (at the max F point: 9698; facet 599, i = 199, j = 2, ply 6, top)
+SIMULATION MAX F = 3.959e-07 -> no failure predicted (in the flange)
+Coiling check: flange [[0/90/0] h = 0.105 mm] flattened from r = 78.2 mm (smallest arc radius of catalog boom R014): k = +0.012788 1/mm transverse (k_xx = k_xy = 0, N = 0), eps0 = [1.15e-22, -3.8e-20, -2.55e-36]
+  max F = 0.013 (matrix tension), R = 8.771, ply 3 (0 deg), top: s1 1.378, s2 4.594, t12 -9.751e-33 MPa
+  ply  1 (     0 deg, z -0.0525..-0.0175): max F 0.0008246
+  ply  2 (    90 deg, z -0.0175..+0.0175): max F 0.007419
+  ply  3 (     0 deg, z +0.0175..+0.0525): max F 0.013
+GOVERNING F = 0.013 from the coiling (flattening the flange) -> no failure predicted

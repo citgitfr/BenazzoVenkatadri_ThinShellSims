@@ -1,0 +1,79 @@
+{
+ "case": {
+  "name": "it024_L028_Y005_R014_buck",
+  "laminate": {
+   "json": "lam.json"
+  },
+  "geometry": {
+   "L": 1000.0,
+   "section": {
+    "type": "boom",
+    "id": "R014"
+   },
+   "size": 5.0
+  },
+  "load": {
+   "type": "compression",
+   "ends": "pinned"
+  },
+  "A": {
+   "step": 0.0011214970166465777,
+   "max": 0.06728982099879466,
+   "n_coarse": 8,
+   "tol": 1e-06,
+   "max_iter": 10,
+   "workers": 16,
+   "n_rounds": 2,
+   "max_step": 0.008971976133172622
+  },
+  "B": {
+   "step": 0.0009565335026282959,
+   "max": 0.01913067005256592,
+   "amplitude": 0.0105,
+   "control": "disp",
+   "tol": 1e-06,
+   "max_iter": 40,
+   "max_step": 0.008971976133172622
+  },
+  "B_cutoff": 50.0,
+  "B_pass": 50.0,
+  "mode_file": "C:\\Users\\fbenazzo\\Desktop\\ME295\\BenazzoVenkatadri_ThinShellSims\\Code for Project\\11-19-26 (Orchestrator)\\boom_1m_comp50N_k10_tors1deg_hub40\\buckling_seeds\\seed_1bd6a0fe2c2f.npz",
+  "mode_label": "segment LBA"
+ },
+ "B": {
+  "peak_load": 57.86835335205634,
+  "param_at_peak": 0.010521868528911257,
+  "amplitude": 0.0105,
+  "imperfection": "segment LBA",
+  "history": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    -0.0009565335026282959,
+    5.262543998030564,
+    3.0
+   ],
+   [
+    -0.002869600507884888,
+    15.787287148019763,
+    5.0
+   ],
+   [
+    -0.006695734518398073,
+    36.83420992214881,
+    8.0
+   ],
+   [
+    -0.010521868528911257,
+    57.86835335205634,
+    17.0
+   ]
+  ],
+  "time": 188.22135869972408,
+  "peak_is_last_point": true,
+  "stop": "cutoff"
+ }
+}

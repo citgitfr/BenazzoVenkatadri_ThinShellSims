@@ -1,0 +1,36 @@
+{
+ "method": "segment LBA",
+ "model": "segment L 144 mm, 4 x 8 mm, tiled",
+ "ndof": 7297,
+ "lam": [
+  608.5342979841233,
+  608.5343027656431,
+  618.2284815412253,
+  618.2287981218119
+ ],
+ "lam_small": 0.05,
+ "times": {
+  "K0": 12.421960899606347,
+  "K1": 28.778566701337695,
+  "eig": 13.547561699524522,
+  "total": 54.748089300468564
+ },
+ "time": 54.748089300468564,
+ "target_dofs": 96396,
+ "global_scan": {
+  "skipped": "Euler 48890 >= segment 608.53"
+ },
+ "key": {
+  "section": {
+   "type": "boom",
+   "id": "M008"
+  },
+  "L": 1000.0,
+  "size": 4.0,
+  "load": {
+   "type": "compression",
+   "ends": "pinned"
+  }
+ },
+ "cached": false
+}
