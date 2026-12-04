@@ -1,0 +1,8 @@
+Format for lab report entries:
+Date
+Person (Tara or Federico)
+Entry
+
+12/3/26
+Tara
+I drafted and iterated the slides for the final presentation using Claude.  This still has a placeholder on the final slide for a continuous-geometry optimization that Federico is currently working on.
