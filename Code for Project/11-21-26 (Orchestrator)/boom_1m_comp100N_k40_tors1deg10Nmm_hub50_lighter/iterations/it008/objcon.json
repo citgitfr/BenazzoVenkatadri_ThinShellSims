@@ -1,0 +1,400 @@
+{
+ "results": "C:\\Users\\fbenazzo\\Desktop\\ME295\\BenazzoVenkatadri_ThinShellSims\\Code for Project\\11-21-26 (Orchestrator)\\boom_1m_comp100N_k40_tors1deg10Nmm_hub50_lighter\\iterations\\it008\\results\\it008_L028_Y031_R014.npz",
+ "title": "it008_L028_Y031_R014",
+ "laminate": "[0/0/0/0/0] h = 0.175 mm",
+ "objective": {
+  "name": "mass",
+  "sense": "minimize",
+  "value": 0.07178832834007454,
+  "units": "kg",
+  "note": "mass of the shell (web facets with the doubled laminate)"
+ },
+ "constraints": [
+  {
+   "name": "no failure",
+   "text": "always: the component must not fail (failure-check skill)",
+   "expr": "F_governing",
+   "op": "<",
+   "limit": 1.0,
+   "units": "",
+   "value": 0.05605150839020065,
+   "limit_value": 1.0,
+   "g": -0.9439484916097993,
+   "g_rel": -0.9439484916097993,
+   "satisfied": true,
+   "status": "satisfied"
+  },
+  {
+   "name": "boom length",
+   "text": "boom length 1000 mm (requirements.json)",
+   "expr": "L",
+   "op": "==",
+   "limit": 1000,
+   "units": "mm",
+   "tol": 0.01,
+   "value": 1000.0,
+   "limit_value": 1000.0,
+   "g": -0.01,
+   "g_rel": -1e-05,
+   "satisfied": true,
+   "status": "satisfied"
+  },
+  {
+   "name": "bending stiffness",
+   "text": "bending stiffness relaxed by the user on 2026-11-21 to 40 N/mm (cantilever, 100 N tip load along z: tip deflection <= 2.5 mm); originally 50 N/mm (2 mm), unreachable with the catalogs (study 11-20-26 boom_1m_comp100N_k50_tors1deg10Nmm_hub50)",
+   "expr": "abs(force_z) / abs(tip_uz)",
+   "op": ">=",
+   "limit": 40.0,
+   "units": "N/mm",
+   "value": 24.863319096531185,
+   "limit_value": 40.0,
+   "g": 15.136680903468815,
+   "g_rel": 0.3784170225867204,
+   "satisfied": false,
+   "status": "VIOLATED"
+  },
+  {
+   "name": "buckling",
+   "text": "100 N under compression buckling load pin-pin",
+   "expr": "buckling_load",
+   "op": ">=",
+   "limit": 100.0,
+   "units": "N",
+   "status": "not evaluated: buckling_load not available (not in a static results file: run the shell-buckling skill and pass --value buckling_load=...)"
+  },
+  {
+   "name": "torsional stiffness",
+   "text": "torsional stiffness such that it will not rotate more than 1 degrees under 10 Nmm torque",
+   "expr": "tip_twist_deg",
+   "op": "<=",
+   "limit": 1.0,
+   "units": "deg",
+   "value": 0.19301935174559903,
+   "limit_value": 1.0,
+   "g": -0.806980648254401,
+   "g_rel": -0.806980648254401,
+   "satisfied": true,
+   "status": "satisfied"
+  },
+  {
+   "name": "no failure under the torque",
+   "text": "Hashin F < 1 under the 10 N mm torque (study step loadcases)",
+   "expr": "F_torsion",
+   "op": "<",
+   "limit": 1,
+   "units": "-",
+   "value": 7.522e-06,
+   "limit_value": 1.0,
+   "g": -0.999992478,
+   "g_rel": -0.999992478,
+   "satisfied": true,
+   "status": "satisfied"
+  },
+  {
+   "name": "no failure: axial100N",
+   "text": "ensure to check no material failure throughout the simulation runs: Hashin F < 1 under a 100 N axial compression tip load, linear, cantilever (interpreted as in the 11-19-26 study)",
+   "expr": "F_axial100N",
+   "op": "<",
+   "limit": 1,
+   "units": "-",
+   "value": 1.112e-05,
+   "limit_value": 1.0,
+   "g": -0.99998888,
+   "g_rel": -0.99998888,
+   "satisfied": true,
+   "status": "satisfied"
+  },
+  {
+   "name": "coiling on hub",
+   "text": "coil on 50 mm hub (taken as the hub RADIUS, as the user answered for the 11-19-26 study)",
+   "expr": "F_hub",
+   "op": "<",
+   "limit": 1,
+   "units": "-",
+   "value": 0.457550984336917,
+   "limit_value": 1.0,
+   "g": -0.542449015663083,
+   "g_rel": -0.542449015663083,
+   "satisfied": true,
+   "status": "satisfied"
+  }
+ ],
+ "feasible": false,
+ "quantities": {
+  "mass": {
+   "value": 0.07178832834007454,
+   "units": "kg",
+   "description": "mass of the shell (web facets with the doubled laminate)"
+  },
+  "mass_g": {
+   "value": 71.78832834007454,
+   "units": "g",
+   "description": "mass in grams"
+  },
+  "mass_flange": {
+   "value": 0.06220882834007455,
+   "units": "kg",
+   "description": "mass of the flange (single-laminate) facets"
+  },
+  "mass_web": {
+   "value": 0.009579499999999998,
+   "units": "kg",
+   "description": "mass of the web (doubled-laminate) facets"
+  },
+  "areal_density": {
+   "value": 0.28175,
+   "units": "kg/m^2",
+   "description": "flange laminate mass per area"
+  },
+  "mass_per_length": {
+   "value": 0.07178832834007454,
+   "units": "kg/m",
+   "description": "mass / L"
+  },
+  "L": {
+   "value": 1000.0,
+   "units": "mm",
+   "description": "length along x"
+  },
+  "b": {
+   "value": 237.83232146463774,
+   "units": "mm",
+   "description": "cross-section arc length (flat width)"
+  },
+  "section_width": {
+   "value": 131.66407828139876,
+   "units": "mm",
+   "description": "cross-section extent along y"
+  },
+  "section_height": {
+   "value": 94.21575968792128,
+   "units": "mm",
+   "description": "cross-section extent along z"
+  },
+  "radius_min": {
+   "value": 78.2,
+   "units": "mm",
+   "description": "smallest arc radius of the section"
+  },
+  "radius_max": {
+   "value": 78.2,
+   "units": "mm",
+   "description": "largest arc radius of the section"
+  },
+  "area": {
+   "value": 237794.42179263374,
+   "units": "mm^2",
+   "description": "shell mid-surface area"
+  },
+  "h": {
+   "value": 0.175,
+   "units": "mm",
+   "description": "flange laminate thickness"
+  },
+  "n_plies": {
+   "value": 5.0,
+   "units": "",
+   "description": "plies in the flange laminate"
+  },
+  "h_web": {
+   "value": 0.35,
+   "units": "mm",
+   "description": "web (doubled) laminate thickness"
+  },
+  "h_max": {
+   "value": 0.35,
+   "units": "mm",
+   "description": "largest laminate thickness anywhere"
+  },
+  "tip_ux": {
+   "value": 0.016781422774606918,
+   "units": "mm",
+   "description": "tip ux (rigid end master node at xL)"
+  },
+  "tip_uy": {
+   "value": -4.2204482539578796e-12,
+   "units": "mm",
+   "description": "tip uy (rigid end master node at xL)"
+  },
+  "tip_uz": {
+   "value": -4.02198916450988,
+   "units": "mm",
+   "description": "tip uz (rigid end master node at xL)"
+  },
+  "tip_rx": {
+   "value": 1.1113397359621043e-12,
+   "units": "rad",
+   "description": "tip rx (rigid end master node at xL)"
+  },
+  "tip_ry": {
+   "value": 0.0043744939935159545,
+   "units": "rad",
+   "description": "tip ry (rigid end master node at xL)"
+  },
+  "tip_rz": {
+   "value": 4.1952366104770326e-15,
+   "units": "rad",
+   "description": "tip rz (rigid end master node at xL)"
+  },
+  "tip_u": {
+   "value": 4.022024173918553,
+   "units": "mm",
+   "description": "tip translation magnitude"
+  },
+  "tip_rot": {
+   "value": 0.0043744939935159545,
+   "units": "rad",
+   "description": "tip rotation magnitude (small-rotation vector)"
+  },
+  "max_u": {
+   "value": 4.02951046119833,
+   "units": "mm",
+   "description": "largest node translation magnitude"
+  },
+  "max_abs_ux": {
+   "value": 0.25218899476076934,
+   "units": "mm",
+   "description": "largest |ux| over all nodes"
+  },
+  "max_abs_uy": {
+   "value": 0.1320999183409755,
+   "units": "mm",
+   "description": "largest |uy| over all nodes"
+  },
+  "max_abs_uz": {
+   "value": 4.021989164583044,
+   "units": "mm",
+   "description": "largest |uz| over all nodes"
+  },
+  "max_rot": {
+   "value": 0.010305037030055373,
+   "units": "rad",
+   "description": "largest node rotation magnitude"
+  },
+  "force_x": {
+   "value": 0.0,
+   "units": "N",
+   "description": "total applied force x at the final load factor"
+  },
+  "force_y": {
+   "value": 0.0,
+   "units": "N",
+   "description": "total applied force y at the final load factor"
+  },
+  "force_z": {
+   "value": -100.0,
+   "units": "N",
+   "description": "total applied force z at the final load factor"
+  },
+  "couple_x": {
+   "value": 0.0,
+   "units": "N mm",
+   "description": "applied couples x at the final load factor (not r x F)"
+  },
+  "couple_y": {
+   "value": 0.0,
+   "units": "N mm",
+   "description": "applied couples y at the final load factor (not r x F)"
+  },
+  "couple_z": {
+   "value": 0.0,
+   "units": "N mm",
+   "description": "applied couples z at the final load factor (not r x F)"
+  },
+  "load_factor": {
+   "value": 1.0,
+   "units": "",
+   "description": "final load factor (linear)"
+  },
+  "load_factor_peak": {
+   "value": null,
+   "units": "",
+   "description": "linear analysis: no load path"
+  },
+  "limit_point": {
+   "value": null,
+   "units": "",
+   "description": "linear analysis: no load path"
+  },
+  "control_disp": {
+   "value": null,
+   "units": "mm",
+   "description": "not a displacement-control analysis"
+  },
+  "buckling_load": {
+   "value": null,
+   "units": "",
+   "description": "not in a static results file: run the shell-buckling skill and pass --value buckling_load=..."
+  },
+  "F_sim": {
+   "value": 0.05605150839020065,
+   "units": "",
+   "description": "max Hashin 2D index of the simulation (all facets, plies, points)"
+  },
+  "F_coil": {
+   "value": 0.03610421882355738,
+   "units": "",
+   "description": "coiling (flattening) index"
+  },
+  "F_governing": {
+   "value": 0.05605150839020065,
+   "units": "",
+   "description": "governing failure index (simulation)"
+  },
+  "strength_ratio_min": {
+   "value": 4.223829196524204,
+   "units": "",
+   "description": "smallest strength ratio of the simulation (a load factor only for a linear analysis)"
+  },
+  "tip_twist_deg": {
+   "value": 0.19301935174559903,
+   "units": "",
+   "description": "given with --value"
+  },
+  "F_torsion": {
+   "value": 7.522e-06,
+   "units": "",
+   "description": "given with --value"
+  },
+  "F_axial100N": {
+   "value": 1.112e-05,
+   "units": "",
+   "description": "given with --value"
+  },
+  "F_hub": {
+   "value": 0.457550984336917,
+   "units": "",
+   "description": "given with --value"
+  }
+ },
+ "failure": {
+  "F_sim": 0.05605150839020065,
+  "R_min": 4.223829196524204,
+  "critical": {
+   "group": "web",
+   "facet": 0,
+   "i": 0,
+   "j": 0,
+   "ply": 1,
+   "theta": 0.0,
+   "at": "bottom",
+   "mode": "fibre compression",
+   "s1_s2_t12": [
+    -191.05886210173497,
+    -0.9464636227869762,
+    -2.67500767602594
+   ]
+  },
+  "F_coil": 0.03610421882355738,
+  "governing": "simulation",
+  "F_governing": 0.05605150839020065
+ },
+ "notes": [
+  "web facets: 600 of 9400 (the web facets of the FE model, which carry the doubled mirror laminate)",
+  "catalog L028 rho = 1610 kg/m^3",
+  "tip = free end xL: rigid end master node at xL",
+  "S23 = Yc/2 (default)",
+  "coiling: flange flattened from r = 78.2 mm (given with --flatten-radius), F = 0.0361 (matrix tension)",
+  "critical point of the simulation: {'group': 'web', 'facet': 0, 'i': 0, 'j': 0, 'ply': 1, 'theta': 0.0, 'at': 'bottom', 'mode': 'fibre compression', 's1_s2_t12': [-191.05886210173497, -0.9464636227869762, -2.67500767602594]}"
+ ]
+}

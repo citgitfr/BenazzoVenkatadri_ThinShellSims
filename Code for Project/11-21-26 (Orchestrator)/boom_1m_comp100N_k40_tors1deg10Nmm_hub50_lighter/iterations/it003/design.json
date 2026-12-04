@@ -1,0 +1,62 @@
+{
+ "iter": 3,
+ "key": "L028/Y001/C005",
+ "material": "L028",
+ "layup": "Y001",
+ "layup_str": "[0/0/0]",
+ "geometry": "C005",
+ "type": "CO",
+ "section": {
+  "type": "boom",
+  "id": "C005"
+ },
+ "R": 12,
+ "b": 461.9279859032617,
+ "L": 1000.0,
+ "size": 4.5,
+ "name": "it003_L028_Y001_C005",
+ "reason": "Lighter-than-best check (material L028, geometry C005, layup Y001): 3-ply C005, 81.1 g, k_est 38.94 N/mm: same family as it001 of the parent study (39.26 FE), slightly less stiff layup.",
+ "override": "User request 2026-11-21: run 10 designs lighter than the finalized best (105.5 g, L017/Y016/C008) and check that they fail as the screen predicts",
+ "screen_rank": 1,
+ "h_mm": 0.10499999999999998,
+ "k_est": 38.93886556241032,
+ "buckling_est": 18611.2732573969,
+ "Ex": 310000.00000000006,
+ "EIz": 23572983273.27135,
+ "EIy": 28596280714.665695,
+ "F_flat": 0.5519649077964275,
+ "F_hub": 0.6343092406011297,
+ "r_min": 12.0,
+ "cross_ply": true,
+ "GJ_est": 374519069.9843511,
+ "twist_est": 0.0015298494550751813,
+ "kGAz": 86649.09939963592,
+ "kGAy": 106327.17522276261,
+ "exploratory": false,
+ "buckling_est_cal": 18611.2732573969,
+ "abd_check": {
+  "A": 3.3e-16,
+  "B": 9.3e-17,
+  "D": 0.0044,
+  "D_expected": 0.0044,
+  "ok": true
+ },
+ "failure_log": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50_lighter/iterations/it003/logs/failure.log",
+ "F_governing_fc": 0.552,
+ "tip_twist_deg": 0.0015062771891194411,
+ "GJ_fe": 380380051.7391957,
+ "loadcase_F": {
+  "torsion": 6.382e-09,
+  "axial100N": 6.392e-06
+ },
+ "buckling_value": null,
+ "buckling_kind": "skipped: already violates bending stiffness",
+ "k_fe": 32.8327377520865,
+ "k_beam": 38.93886556241032,
+ "k_ratio": 0.8431868077785405,
+ "sanity": [
+  "tip stiffness -15.7% from thin-walled beam theory (Timoshenko; tolerance 15%)"
+ ],
+ "feasible": false,
+ "objective": 0.08080348986852448
+}

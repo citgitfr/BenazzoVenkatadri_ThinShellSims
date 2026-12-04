@@ -1,0 +1,22 @@
+{
+ "top": [
+  {
+   "design": "L030/Y095/C008",
+   "rank": 218,
+   "material": "L030",
+   "layup": "Y095",
+   "geometry": "C008",
+   "h_mm": 0.175,
+   "mass_kg": 0.1335735056244961,
+   "k_cal": 42.46297824459284,
+   "buckling_cal": 27874.625721404656,
+   "F_flat": 0.899979546519435,
+   "F_hub": 0.9680664547692706,
+   "n_angles": 2,
+   "twist_cal": 0.00021274388711572928,
+   "predicted_feasible": true
+  }
+ ],
+ "explore": [],
+ "iteration": 19
+}

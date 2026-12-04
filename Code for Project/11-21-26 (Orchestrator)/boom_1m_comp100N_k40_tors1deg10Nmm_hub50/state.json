@@ -1,0 +1,398 @@
+{
+ "study": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50",
+ "created": "2026-11-21T08:06:30",
+ "req_hash": "da53f49f82d6",
+ "phase": "finalized",
+ "iteration": 20,
+ "max_iterations": 100,
+ "steps": [
+  "laminate",
+  "model",
+  "visualize",
+  "failure",
+  "loadcases",
+  "buckling",
+  "objcon"
+ ],
+ "iter_steps_done": [
+  "laminate",
+  "model",
+  "visualize",
+  "failure",
+  "loadcases",
+  "buckling",
+  "objcon"
+ ],
+ "designs": {
+  "L028/Y002/C005": {
+   "iter": 1,
+   "feasible": false,
+   "objective": 0.08080348986852448,
+   "sanity": false
+  },
+  "L017/Y016/C008": {
+   "iter": 2,
+   "feasible": true,
+   "objective": 0.1055197989576179,
+   "sanity": false
+  },
+  "L028/Y024/C005": {
+   "iter": 3,
+   "feasible": true,
+   "objective": 0.10773798649136596,
+   "sanity": false
+  },
+  "L028/Y028/C005": {
+   "iter": 4,
+   "feasible": true,
+   "objective": 0.10773798649136596,
+   "sanity": false
+  },
+  "L038/Y031/C008": {
+   "iter": 5,
+   "feasible": true,
+   "objective": 0.1260560889446226,
+   "sanity": false
+  },
+  "L017/Y031/C005": {
+   "iter": 6,
+   "feasible": true,
+   "objective": 0.13216305796301106,
+   "sanity": false
+  },
+  "L017/Y032/C005": {
+   "iter": 7,
+   "feasible": true,
+   "objective": 0.13216305796301106,
+   "sanity": false
+  },
+  "L017/Y033/C005": {
+   "iter": 8,
+   "feasible": true,
+   "objective": 0.13216305796301106,
+   "sanity": false
+  },
+  "L017/Y034/C005": {
+   "iter": 9,
+   "feasible": true,
+   "objective": 0.13216305796301106,
+   "sanity": false
+  },
+  "L017/Y036/C005": {
+   "iter": 10,
+   "feasible": true,
+   "objective": 0.13216305796301106,
+   "sanity": false
+  },
+  "L017/Y037/C005": {
+   "iter": 11,
+   "feasible": true,
+   "objective": 0.13216305796301106,
+   "sanity": false
+  },
+  "L017/Y038/C005": {
+   "iter": 12,
+   "feasible": true,
+   "objective": 0.13216305796301106,
+   "sanity": false
+  },
+  "L030/Y031/C005": {
+   "iter": 13,
+   "feasible": true,
+   "objective": 0.13299953301340986,
+   "sanity": true
+  },
+  "L030/Y032/C005": {
+   "iter": 14,
+   "feasible": true,
+   "objective": 0.13299953301340986,
+   "sanity": false
+  },
+  "L030/Y033/C005": {
+   "iter": 15,
+   "feasible": true,
+   "objective": 0.13299953301340986,
+   "sanity": false
+  },
+  "L030/Y034/C005": {
+   "iter": 16,
+   "feasible": false,
+   "objective": 0.13299953301340986,
+   "sanity": false
+  },
+  "L030/Y036/C005": {
+   "iter": 17,
+   "feasible": true,
+   "objective": 0.13299953301340986,
+   "sanity": false
+  },
+  "L030/Y037/C005": {
+   "iter": 18,
+   "feasible": true,
+   "objective": 0.13299953301340986,
+   "sanity": false
+  },
+  "L030/Y038/C005": {
+   "iter": 19,
+   "feasible": false,
+   "objective": 0.13299953301340986,
+   "sanity": false
+  },
+  "L030/Y095/C008": {
+   "iter": 20,
+   "feasible": true,
+   "objective": 0.13273455723307948,
+   "sanity": false
+  }
+ },
+ "best": {
+  "iter": 2,
+  "design": "L017/Y016/C008",
+  "objective": 0.1055197989576179,
+  "improvement": null
+ },
+ "best_history": [
+  null,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179,
+  0.1055197989576179
+ ],
+ "calib": {
+  "k": [
+   0.9363970730552147,
+   0.9506066527106659,
+   0.9528939446000052,
+   0.9528939445850126,
+   0.955799561638319,
+   0.9055371902350031,
+   0.9423528734591261,
+   0.9415431974295916,
+   0.9315847545446004,
+   0.9423528734497475,
+   0.9415431974203889,
+   0.9315847545377105,
+   0.9362091290135305,
+   0.9342983208607886,
+   0.9190636313315242,
+   0.9362091289968694,
+   0.9342983208464664,
+   0.9190636313090879,
+   0.9773605489664112
+  ],
+  "b": [],
+  "t": [
+   0.9837860842754572,
+   0.9854719146807082,
+   0.9787803624000491,
+   0.9787803624413943,
+   0.985954314861619,
+   0.9890515394323602,
+   0.9887694151850055,
+   0.9897754912588252,
+   0.9891905260934069,
+   0.9887694152230913,
+   0.9897754913071869,
+   0.989190526137967,
+   0.9879579514202701,
+   0.989350034489388,
+   0.9882164060048131,
+   0.9879579514488847,
+   0.9893500345229858,
+   0.9882164060401777,
+   0.9788703577708959
+  ]
+ },
+ "verification": {
+  "min": 5,
+  "max": 10,
+  "records": [
+   {
+    "iter": 1,
+    "design": "L028/Y002/C005",
+    "type": "CO",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-21T08:13:57",
+    "k_ratio": 0.9363970730552147,
+    "objective": 0.08080348986852448,
+    "instructions": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it001/abaqus_it001_L028_Y002_C005_instructions.txt",
+    "all_cases": false,
+    "cases": [
+     {
+      "case": "static",
+      "abaqus": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it001/abaqus_it001_L028_Y002_C005.py",
+      "opensees_npz": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it001/results/it001_L028_Y002_C005.npz"
+     }
+    ],
+    "comparison": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it001/verification_S4R_4p5mm/it001_L028_Y002_C005_comparison.md",
+    "comparisons": [
+     "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it001/verification_S4R_4p5mm/it001_L028_Y002_C005_comparison.md"
+    ],
+    "note": "tip uz -0.12%; CHECKs at rigid ends / tiny secondary quantities"
+   },
+   {
+    "iter": 13,
+    "design": "L030/Y031/C005",
+    "type": "CO",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-21T10:48:53",
+    "k_ratio": 0.8825096708634877,
+    "objective": 0.13299953301340986,
+    "instructions": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it013/abaqus_it013_L030_Y031_C005_instructions.txt",
+    "all_cases": false,
+    "cases": [
+     {
+      "case": "static",
+      "abaqus": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it013/abaqus_it013_L030_Y031_C005.py",
+      "opensees_npz": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it013/results/it013_L030_Y031_C005.npz"
+     }
+    ],
+    "comparison": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it013/comparison_S4R_4p5mm/it013_L030_Y031_C005_comparison.md",
+    "comparisons": [
+     "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it013/comparison_S4R_4p5mm/it013_L030_Y031_C005_comparison.md"
+    ],
+    "note": "tip uz -0.16%; CHECKs drilling rz, rigid-end rows, tiny web s2/t12"
+   },
+   {
+    "iter": 2,
+    "design": "L017/Y016/C008",
+    "type": "CO",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-21T10:51:47",
+    "k_ratio": 0.9506066527106659,
+    "objective": 0.1055197989576179,
+    "instructions": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it002/abaqus_it002_L017_Y016_C008_instructions.txt",
+    "all_cases": true,
+    "cases": [
+     {
+      "case": "static",
+      "abaqus": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it002/abaqus_it002_L017_Y016_C008.py",
+      "opensees_npz": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it002/results/it002_L017_Y016_C008.npz"
+     },
+     {
+      "case": "torsion",
+      "abaqus": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it002/abaqus_it002_L017_Y016_C008_torsion.py",
+      "opensees_npz": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it002/results/it002_L017_Y016_C008_torsion.npz"
+     },
+     {
+      "case": "axial100N",
+      "abaqus": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it002/abaqus_it002_L017_Y016_C008_axial100N.py",
+      "opensees_npz": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it002/results/it002_L017_Y016_C008_axial100N.npz"
+     }
+    ],
+    "comparison": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it002/verification_S4R_4p5mm/it002_L017_Y016_C008_comparison.md",
+    "comparisons": [
+     "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it002/verification_S4R_4p5mm/it002_L017_Y016_C008_comparison.md",
+     "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it002/verify_torsion/it002_L017_Y016_C008_torsion_comparison.md",
+     "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it002/comparison_S4R_4p5mm/it002_L017_Y016_C008_axial100N_comparison.md"
+    ],
+    "note": "All-cases Abaqus S4R 4.5 mm, 1 CPU: static tip uz -0.13%, torsion twist +0.24%, axial 100 N ux 0.00%; comparator verdict agree in all three."
+   },
+   {
+    "iter": 3,
+    "design": "L028/Y024/C005",
+    "type": "CO",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-21T12:05:20",
+    "k_ratio": 0.9528939446000052,
+    "objective": 0.10773798649136596,
+    "instructions": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it003/abaqus_it003_L028_Y024_C005_instructions.txt",
+    "all_cases": false,
+    "cases": [
+     {
+      "case": "static",
+      "abaqus": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it003/abaqus_it003_L028_Y024_C005.py",
+      "opensees_npz": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it003/results/it003_L028_Y024_C005.npz"
+     }
+    ],
+    "comparison": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it003/comparison_S4R_4p5mm/it003_L028_Y024_C005_comparison.md",
+    "comparisons": [
+     "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it003/comparison_S4R_4p5mm/it003_L028_Y024_C005_comparison.md"
+    ],
+    "note": "Abaqus S4R 4.5 mm, 1 CPU, static: tip uz -0.14%, flange 0 deg ply s1 +1.2%; CHECKs only at root/tip rows or near-zero components."
+   },
+   {
+    "iter": 20,
+    "design": "L030/Y095/C008",
+    "type": "CO",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-21T12:05:53",
+    "k_ratio": 0.9773605489664112,
+    "objective": 0.13273455723307948,
+    "instructions": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it020/abaqus_it020_L030_Y095_C008_instructions.txt",
+    "all_cases": false,
+    "cases": [
+     {
+      "case": "static",
+      "abaqus": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it020/abaqus_it020_L030_Y095_C008.py",
+      "opensees_npz": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it020/results/it020_L030_Y095_C008.npz"
+     }
+    ],
+    "comparison": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it020/comparison_S4R_4p5mm/it020_L030_Y095_C008_comparison.md",
+    "comparisons": [
+     "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it020/comparison_S4R_4p5mm/it020_L030_Y095_C008_comparison.md"
+    ],
+    "note": "Abaqus S4R 4.5 mm, 1 CPU, static: tip uz +0.09%, flange 0 deg ply s1 +0.96%; CHECKs only at root/tip or small secondary quantities."
+   }
+  ]
+ },
+ "verification_due": null,
+ "convergence_due": null,
+ "converged": {
+  "1": {
+   "ok": true,
+   "size": 4.5,
+   "fine": 2.7,
+   "dk": 0.0021048302043131795,
+   "dF": 0.04643875280049081,
+   "F_coarse": 0.026086300912905334,
+   "F_fine": 0.027297716192478963,
+   "F_floor": 0.5,
+   "F_low": true
+  },
+  "2": {
+   "ok": true,
+   "size": 4.5,
+   "fine": 2.7,
+   "dk": 0.001112872410613086,
+   "dF": 0.04242785542162408,
+   "F_coarse": 0.001739911389278276,
+   "F_fine": 0.0016660906804075403,
+   "F_floor": 0.5,
+   "F_low": true
+  }
+ },
+ "stop": {
+  "recommended": true,
+  "why": "best improved < 1% over the last 15 iterations (diminishing returns)"
+ },
+ "regression_record": "395 checks, 395 passed, 0 failed (1901 s)",
+ "custom": false,
+ "custom_stop": null,
+ "verification_schedule": "schedule",
+ "finalized": {
+  "time": "2026-11-21T12:11:40",
+  "forced": "",
+  "open_problems": []
+ }
+}

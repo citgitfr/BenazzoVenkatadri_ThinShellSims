@@ -1,0 +1,159 @@
+{
+ "study": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50_lighter",
+ "created": "2026-11-21T13:42:42",
+ "req_hash": "5a6623bd39c6",
+ "phase": "closed",
+ "iteration": 9,
+ "max_iterations": 100,
+ "steps": [
+  "laminate",
+  "model",
+  "visualize",
+  "failure",
+  "loadcases",
+  "buckling",
+  "objcon"
+ ],
+ "iter_steps_done": [
+  "laminate",
+  "model",
+  "visualize",
+  "failure"
+ ],
+ "designs": {
+  "L028/Y002/C011": {
+   "iter": 1,
+   "feasible": false,
+   "objective": 0.08086376545688163,
+   "sanity": false
+  },
+  "L011/Y016/C005": {
+   "iter": 2,
+   "feasible": false,
+   "objective": 0.10506126633008979,
+   "sanity": false
+  },
+  "L028/Y001/C005": {
+   "iter": 3,
+   "feasible": false,
+   "objective": 0.08080348986852448,
+   "sanity": true
+  },
+  "L023/Y016/C008": {
+   "iter": 4,
+   "feasible": false,
+   "objective": 0.10418410529992653,
+   "sanity": false
+  },
+  "L038/Y016/C008": {
+   "iter": 5,
+   "feasible": false,
+   "objective": 0.1008448711556981,
+   "sanity": false
+  },
+  "L011/Y001/C008": {
+   "iter": 6,
+   "feasible": false,
+   "objective": 0.07863896409657915,
+   "sanity": false
+  },
+  "L028/Y016/M006": {
+   "iter": 7,
+   "feasible": false,
+   "objective": 0.08802877520754838,
+   "sanity": false
+  },
+  "L028/Y031/R014": {
+   "iter": 8,
+   "feasible": false,
+   "objective": 0.07178832834007454,
+   "sanity": false
+  },
+  "L028/Y031/T016": {
+   "iter": 9
+  }
+ },
+ "best": null,
+ "best_history": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "calib": {
+  "k": [
+   0.9306642830927474,
+   0.9005776522352955,
+   0.9647976619905705,
+   0.955700968956448,
+   0.9481366995462954,
+   0.9136121448585055,
+   0.961582804734819
+  ],
+  "b": [],
+  "t": [
+   1.254839157198344e-06,
+   0.9889098218292903,
+   0.9870474275888655,
+   0.986074261657384,
+   0.985340292944716,
+   0.9480897836089649,
+   1.6945629754934621
+  ]
+ },
+ "verification": {
+  "min": 5,
+  "max": 10,
+  "records": [
+   {
+    "iter": 1,
+    "design": "L028/Y002/C011",
+    "type": "CO",
+    "status": "pending",
+    "verdict": null,
+    "requested": "2026-11-21T13:50:53",
+    "k_ratio": 0.9306642830927474,
+    "objective": 0.08086376545688163,
+    "instructions": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50_lighter/iterations/it001/abaqus_it001_L028_Y002_C011_instructions.txt",
+    "all_cases": false,
+    "cases": [
+     {
+      "case": "static",
+      "abaqus": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50_lighter/iterations/it001/abaqus_it001_L028_Y002_C011.py",
+      "opensees_npz": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50_lighter/iterations/it001/results/it001_L028_Y002_C011.npz"
+     }
+    ]
+   }
+  ]
+ },
+ "verification_due": null,
+ "convergence_due": null,
+ "converged": {
+  "1": {
+   "ok": true,
+   "size": 4.5,
+   "fine": 2.7,
+   "dk": 0.0018038513596640993,
+   "dF": 0.04896022820364632,
+   "F_coarse": 0.022664993388822736,
+   "F_fine": 0.02377467663737363,
+   "F_floor": 0.5,
+   "F_low": true
+  }
+ },
+ "stop": {
+  "recommended": false
+ },
+ "regression_record": "395 checks, 395 passed, 0 failed (1901 s)",
+ "custom": false,
+ "custom_stop": null,
+ "verification_schedule": "schedule",
+ "closed": {
+  "time": "2026-11-21T14:13:36",
+  "reason": "User stopped at 8 designs (2026-11-21): all 8 lighter-than-best designs fail bending stiffness as the screen predicted; it009 (tape spring) unrecorded because of the failure-check SIMULATION MAX F output for web-less sections (fix not approved); it010 not run. Findings in FINDINGS.md."
+ }
+}

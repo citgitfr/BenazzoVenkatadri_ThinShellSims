@@ -1,0 +1,109 @@
+{
+ "iter": 13,
+ "key": "L030/Y031/C005",
+ "material": "L030",
+ "layup": "Y031",
+ "layup_str": "[0/0/0/0/0]",
+ "geometry": "C005",
+ "type": "CO",
+ "section": {
+  "type": "boom",
+  "id": "C005"
+ },
+ "R": 12,
+ "b": 461.9279859032617,
+ "L": 1000.0,
+ "size": 4.5,
+ "name": "it013_L030_Y031_C005",
+ "reason": "Lightest untried TOP design (0.1335 kg) of the 40 N/mm screen; calibrated k 43.24 N/mm vs 40 required, F_hub 1 (material L030, geometry C005, layup Y031 fixed by this TOP row). Mass is the objective, so the lightest predicted-feasible design is tested first; the FE result updates the calibration for the next pick.",
+ "override": "",
+ "screen_rank": 165,
+ "h_mm": 0.175,
+ "k_est": 45.90547315520521,
+ "buckling_est": 29049.406800773893,
+ "Ex": 173000.00000000006,
+ "EIz": 21925409173.526585,
+ "EIy": 26597615933.533154,
+ "F_flat": 0.5373943568613995,
+ "F_hub": 0.6231078109667247,
+ "r_min": 12.0,
+ "cross_ply": true,
+ "GJ_est": 656796377.9436319,
+ "twist_est": 0.0008723522454930409,
+ "kGAz": 151956.42758073664,
+ "kGAy": 186465.84688761242,
+ "exploratory": false,
+ "buckling_est_cal": 29049.406800773893,
+ "abd_check": {
+  "A": 4.8e-16,
+  "B": 8.8e-17,
+  "D": 0.0044,
+  "D_expected": 0.0044,
+  "ok": true
+ },
+ "failure_log": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it013/logs/failure.log",
+ "F_governing_fc": 0.5374,
+ "tip_twist_deg": 0.0008613387220421935,
+ "GJ_fe": 665194516.9402895,
+ "loadcase_F": {
+  "torsion": 1.859e-09,
+  "axial100N": 6.067e-07
+ },
+ "buckling_value": 155.21443163977503,
+ "buckling_kind": "B LOWER BOUND: path passed the cutoff 100 (= 1 x requirement) on the 4.5 mm B mesh still rising; stopped there by design",
+ "buckling_A": null,
+ "buckling_B": 155.21443163977503,
+ "buckling_amplitude": 0.0175,
+ "buckling_imperfection": "segment LBA",
+ "buckling_notes": [
+  "seed: segment LBA (segment L 72 mm, 4 x 8 mm, tiled; 57 s, cached)"
+ ],
+ "buckling_pipeline": "fast",
+ "buckling_B_size": 4.5,
+ "buckling_seed": {
+  "method": "segment LBA",
+  "model": "segment L 72 mm, 4 x 8 mm, tiled",
+  "ndof": 7081,
+  "lam": [
+   1462.4020878782421,
+   1462.4020883309324,
+   2403.78518199156,
+   2403.7851820889655
+  ],
+  "lam_small": 0.1,
+  "times": {
+   "K0": 16.12042590044439,
+   "K1": 27.83314790017903,
+   "eig": 13.130779599770904,
+   "total": 57.08435340039432
+  },
+  "time": 57.08435340039432,
+  "target_dofs": 136488,
+  "global_scan": {
+   "skipped": "Euler 1.6705e+05 >= segment 1462.4"
+  },
+  "key": {
+   "section": {
+    "type": "boom",
+    "id": "C005"
+   },
+   "L": 1000.0,
+   "size": 4.5,
+   "load": {
+    "type": "compression",
+    "ends": "pinned"
+   }
+  },
+  "cached": true
+ },
+ "buckling_fine_check": null,
+ "buckling_time_s": 586.094366,
+ "k_fe": 40.51202400503282,
+ "k_beam": 45.90547315520521,
+ "k_ratio": 0.8825096708634877,
+ "sanity": [
+  "FE/beam ratio 0.883 differs > 5% from the Abaqus-verified iteration 1 (0.936)"
+ ],
+ "feasible": true,
+ "objective": 0.13299953301340986
+}

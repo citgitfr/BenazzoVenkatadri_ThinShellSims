@@ -1,0 +1,90 @@
+=== choose L028/Y024/C005
+case: Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it003/case.json
+NEXT: study.py run 3 --step laminate
+laminate L028 [30/0/0/30]: ABD check A 1.3e-16, B 4.1e-16, D 4.9e-03 (expected ~3.9e-03) -> OK
+failure-check: GOVERNING F = 0.764 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it003/logs/failure.log)
+loadcases: torsion: F = 2.509e-09 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it003/logs/loadcase_torsion_failure.log); tip twist 0.00032573 deg under 10 N mm (limit 1), GJ_FE 1759005623.6780586 N mm^2 vs screen estimate 1721680161.8073342 (FE/es
+iteration 3 recorded: L028/Y024/C005  mass 0.10773798649136596 kg, k_FE 42.91564609663887 N/mm (beam theory 45.04, ratio 0.9528939446000052), buckling 178.17375424307986 (B LOWER BOUND: path passed the cutoff 100 (= 1 x requirement) on the 4.5 mm B mesh still rising; stopped there by design), F_governing 0.7640217671697407, F_hub 0.9554736184008386, feasible True
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L028/Y028/C005
+case: Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it004/case.json
+NEXT: study.py run 4 --step laminate
+laminate L028 [-30/0/0/-30]: ABD check A 1.3e-16, B 4.1e-16, D 4.9e-03 (expected ~3.9e-03) -> OK
+failure-check: GOVERNING F = 0.764 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it004/logs/failure.log)
+loadcases: torsion: F = 5.087e-10 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it004/logs/loadcase_torsion_failure.log); tip twist 0.00032573 deg under 10 N mm (limit 1), GJ_FE 1759005623.6037552 N mm^2 vs screen estimate 1721680161.8073342 (FE/es
+iteration 4 recorded: L028/Y028/C005  mass 0.10773798649136596 kg, k_FE 42.91564609596365 N/mm (beam theory 45.04, ratio 0.9528939445850126), buckling 178.1737542429332 (B LOWER BOUND: path passed the cutoff 100 (= 1 x requirement) on the 4.5 mm B mesh still rising; stopped there by design), F_governing 0.7640217671697407, F_hub 0.9554736184008386, feasible True
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L038/Y031/C008
+case: Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it005/case.json
+NEXT: study.py run 5 --step laminate
+laminate L038 [0/0/0/0/0]: ABD check A 6.5e-16, B 4.8e-17, D 4.4e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.7163 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it005/logs/failure.log)
+loadcases: torsion: F = 2.367e-09 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it005/logs/loadcase_torsion_failure.log); tip twist 0.00044097 deg under 10 N mm (limit 1), GJ_FE 1299303891.674337 N mm^2 vs screen estimate 1281054278.312806 (FE/est 
+iteration 5 recorded: L038/Y031/C008  mass 0.1260560889446226 kg, k_FE 41.700793803246725 N/mm (beam theory 43.63, ratio 0.955799561638319), buckling 154.85776436595881 (B LOWER BOUND: path passed the cutoff 100 (= 1 x requirement) on the 4.5 mm B mesh still rising; stopped there by design), F_governing 0.7163255190999674, F_hub 0.809425630491871, feasible True
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L017/Y031/C005
+case: Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it006/case.json
+NEXT: study.py run 6 --step laminate
+laminate L017 [0/0/0/0/0]: ABD check A 3.8e-16, B 1.8e-17, D 4.4e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.7123 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it006/logs/failure.log)
+loadcases: torsion: F = 1.069e-09 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it006/logs/loadcase_torsion_failure.log); tip twist 0.00062091 deg under 10 N mm (limit 1), GJ_FE 922772846.962683 N mm^2 vs screen estimate 912669904.8348234 (FE/est t
+iteration 6 recorded: L017/Y031/C005  mass 0.13216305796301106 kg, k_FE 43.796474760102925 N/mm (beam theory 48.37, ratio 0.9055371902350031), buckling 155.21574579153526 (B LOWER BOUND: path passed the cutoff 100 (= 1 x requirement) on the 4.5 mm B mesh still rising; stopped there by design), F_governing 0.7123497752333547, F_hub 0.8333484822708161, feasible True
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L017/Y032/C005
+case: Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it007/case.json
+NEXT: study.py run 7 --step laminate
+laminate L017 [0/0/30/0/0]: ABD check A 2.7e-16, B 1.9e-17, D 4.1e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.7123 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it007/logs/failure.log)
+loadcases: torsion: F = 5.579e-10 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it007/logs/loadcase_torsion_failure.log); tip twist 0.00036583 deg under 10 N mm (limit 1), GJ_FE 1566200965.871029 N mm^2 vs screen estimate 1548611613.0864878 (FE/est
+iteration 7 recorded: L017/Y032/C005  mass 0.13216305796301106 kg, k_FE 43.93087742480732 N/mm (beam theory 46.62, ratio 0.9423528734591261), buckling 161.00059976783382 (B LOWER BOUND: path passed the cutoff 100 (= 1 x requirement) on the 4.5 mm B mesh still rising; stopped there by design), F_governing 0.7123497752333547, F_hub 0.8333484822708161, feasible True
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L017/Y033/C005
+case: Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it008/case.json
+NEXT: study.py run 8 --step laminate
+laminate L017 [0/0/45/0/0]: ABD check A 1.5e-16, B 2.0e-17, D 3.8e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.7123 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it008/logs/failure.log)
+loadcases: torsion: F = 8.455e-10 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it008/logs/loadcase_torsion_failure.log); tip twist 0.00037949 deg under 10 N mm (limit 1), GJ_FE 1509810992.1813293 N mm^2 vs screen estimate 1494373916.4942496 (FE/es
+iteration 8 recorded: L017/Y033/C005  mass 0.13216305796301106 kg, k_FE 42.272637805247555 N/mm (beam theory 44.9, ratio 0.9415431974295916), buckling 156.45478543698113 (B LOWER BOUND: path passed the cutoff 100 (= 1 x requirement) on the 4.5 mm B mesh still rising; stopped there by design), F_governing 0.7123497752333547, F_hub 0.8333484822708161, feasible True
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L017/Y034/C005
+case: Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it009/case.json
+NEXT: study.py run 9 --step laminate
+laminate L017 [0/0/60/0/0]: ABD check A 3.0e-16, B 2.0e-17, D 3.7e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.7123 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it009/logs/failure.log)
+loadcases: torsion: F = 1.115e-09 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it009/logs/loadcase_torsion_failure.log); tip twist 0.0004743 deg under 10 N mm (limit 1), GJ_FE 1208014595.624298 N mm^2 vs screen estimate 1194956593.3741136 (FE/est 
+iteration 9 recorded: L017/Y034/C005  mass 0.13216305796301106 kg, k_FE 40.12715600568945 N/mm (beam theory 43.07, ratio 0.9315847545446004), buckling 155.2651989268812 (B LOWER BOUND: path passed the cutoff 100 (= 1 x requirement) on the 4.5 mm B mesh still rising; stopped there by design), F_governing 0.7123497752333547, F_hub 0.8333484822708161, feasible True
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L017/Y036/C005
+case: Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it010/case.json
+NEXT: study.py run 10 --step laminate
+laminate L017 [0/0/-30/0/0]: ABD check A 2.7e-16, B 1.9e-17, D 4.1e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.7123 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it010/logs/failure.log)
+loadcases: torsion: F = 4.38e-10 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it010/logs/loadcase_torsion_failure.log); tip twist 0.00036583 deg under 10 N mm (limit 1), GJ_FE 1566200965.8107014 N mm^2 vs screen estimate 1548611613.0864878 (FE/est
+iteration 10 recorded: L017/Y036/C005  mass 0.13216305796301106 kg, k_FE 43.9308774243701 N/mm (beam theory 46.62, ratio 0.9423528734497475), buckling 161.00059976875053 (B LOWER BOUND: path passed the cutoff 100 (= 1 x requirement) on the 4.5 mm B mesh still rising; stopped there by design), F_governing 0.7123497752333547, F_hub 0.8333484822708161, feasible True
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L017/Y037/C005
+case: Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it011/case.json
+NEXT: study.py run 11 --step laminate
+laminate L017 [0/0/-45/0/0]: ABD check A 1.5e-16, B 2.0e-17, D 3.8e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.7123 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it011/logs/failure.log)
+loadcases: torsion: F = 4.908e-10 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it011/logs/loadcase_torsion_failure.log); tip twist 0.00037949 deg under 10 N mm (limit 1), GJ_FE 1509810992.1075583 N mm^2 vs screen estimate 1494373916.4942496 (FE/es
+iteration 11 recorded: L017/Y037/C005  mass 0.13216305796301106 kg, k_FE 42.27263780483438 N/mm (beam theory 44.9, ratio 0.9415431974203889), buckling 156.45478543714842 (B LOWER BOUND: path passed the cutoff 100 (= 1 x requirement) on the 4.5 mm B mesh still rising; stopped there by design), F_governing 0.7123497752333547, F_hub 0.8333484822708161, feasible True
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L017/Y038/C005
+case: Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it012/case.json
+NEXT: study.py run 12 --step laminate
+laminate L017 [0/0/-60/0/0]: ABD check A 3.0e-16, B 2.0e-17, D 3.7e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.7123 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it012/logs/failure.log)
+loadcases: torsion: F = 7.269e-10 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it012/logs/loadcase_torsion_failure.log); tip twist 0.0004743 deg under 10 N mm (limit 1), GJ_FE 1208014595.5698805 N mm^2 vs screen estimate 1194956593.3741136 (FE/est
+iteration 12 recorded: L017/Y038/C005  mass 0.13216305796301106 kg, k_FE 40.12715600539267 N/mm (beam theory 43.07, ratio 0.9315847545377105), buckling 155.26519892695865 (B LOWER BOUND: path passed the cutoff 100 (= 1 x requirement) on the 4.5 mm B mesh still rising; stopped there by design), F_governing 0.7123497752333547, F_hub 0.8333484822708161, feasible True
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L030/Y031/C005
+case: Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it013/case.json
+NEXT: study.py run 13 --step laminate
+laminate L030 [0/0/0/0/0]: ABD check A 4.8e-16, B 8.8e-17, D 4.4e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.5374 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it013/logs/failure.log)
+loadcases: torsion: F = 1.859e-09 (log Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50/iterations/it013/logs/loadcase_torsion_failure.log); tip twist 0.00086134 deg under 10 N mm (limit 1), GJ_FE 665194516.9402895 N mm^2 vs screen estimate 656796377.9436319 (FE/est 
+iteration 13 recorded: L030/Y031/C005  mass 0.13299953301340986 kg, k_FE 40.51202400503282 N/mm (beam theory 45.91, ratio 0.8825096708634877), buckling 155.21443163977503 (B LOWER BOUND: path passed the cutoff 100 (= 1 x requirement) on the 4.5 mm B mesh still rising; stopped there by design), F_governing 0.5373943568613995, F_hub 0.6231078109667247, feasible True
+NEXT: study.py verify 13  (Abaqus verification due), then continue
+PAUSE: record asked for something else
+SWEEP_DONE

@@ -1,0 +1,53 @@
+{
+ "iter": 9,
+ "key": "L028/Y031/T016",
+ "material": "L028",
+ "layup": "Y031",
+ "layup_str": "[0/0/0/0/0]",
+ "geometry": "T016",
+ "type": "TS",
+ "section": {
+  "type": "arc",
+  "R": 30,
+  "b": 100.007366
+ },
+ "R": 30,
+ "b": 100.00736613927508,
+ "L": 1000.0,
+ "size": 5.0,
+ "name": "it009_L028_Y031_T016",
+ "reason": "Lighter-than-best check (material L028, geometry T016, layup Y031): Stiffest tape spring under 105.5 g (28.2 g, k_est 1.6 N/mm, rejected on stiffness).",
+ "override": "User request 2026-11-21: run 10 designs lighter than the finalized best (105.5 g, L017/Y016/C008) and check that they fail as the screen predicts",
+ "screen_rank": 117444,
+ "h_mm": 0.175,
+ "k_est": 1.6024372674821517,
+ "buckling_est": 720.2207776584125,
+ "Ex": 310000.00000000006,
+ "EIz": 559452173.6369096,
+ "EIy": 2577441185.091217,
+ "F_flat": 0.24531773679841223,
+ "F_hub": 0.46375928892243584,
+ "r_min": 30.0,
+ "cross_ply": true,
+ "GJ_est": 919269.2208110441,
+ "twist_est": 0.6232752953757328,
+ "kGAz": 35425.28299174079,
+ "kGAy": 31585.257753238344,
+ "exploratory": true,
+ "buckling_est_cal": 720.2207776584125,
+ "abd_check": {
+  "A": 6.7e-16,
+  "B": 1e-16,
+  "D": 0.0044,
+  "D_expected": 0.0044,
+  "ok": true
+ },
+ "failure_log": "Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50_lighter/iterations/it009/logs/failure.log",
+ "F_governing_fc": 0.7785,
+ "tip_twist_deg": 0.6871026452657408,
+ "GJ_fe": 833875.1117880335,
+ "loadcase_F": {
+  "torsion": null,
+  "axial100N": null
+ }
+}
