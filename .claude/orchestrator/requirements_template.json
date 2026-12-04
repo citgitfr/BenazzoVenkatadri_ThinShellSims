@@ -21,5 +21,8 @@
  "layups": {"allow": "all", "min_plies": 3, "max_plies": 5, "cross_ply_only": false},
  "geometries": {"allow": "all", "exclude": []},
  "max_iterations": 100,
+ "shape_optimization": {"enabled": true, "max_iterations": 20, "min_iterations": 0, "equal_flange_length": false, "min_flange_ratio": 0.5,
+                        "bounds": {}, "safety": 1.05, "stage1_step": 0.25,
+                        "_help": "TRAC shape phase after the catalog loop (PROTOCOL.md 3b): when the best design is a TRAC, its cross-section becomes continuous and asymmetric (w, R_A, theta_A, R_B, theta_B). bounds: optional [lo, hi] per variable (default w 0.5-2 x, R 0.5-2 x the catalog row, theta 30-200 deg). enabled false = catalog only. min_iterations: no early shape stop before this many shape designs (budget still applies)."},
  "verification": {"min": 5, "max": 10}
 }

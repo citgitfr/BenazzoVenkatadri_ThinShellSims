@@ -16,3 +16,8 @@
 
 If all works well, repeat these steps for TRAC and omega and corrugated omega shapes -> will require writing routine to tie geometries together.
 
+
+
+
+1) 1 m long, any cross-section, 50 N under compression buckling load pin-pin, transverse bending stiffness such that no more than 5 mm deflection under 50 N, torsional stiffness such that it will not rotate more than 5 degrees under 5 Nmm torque, include any layups and materials, coil on 40 mm hub
+2) 1 m long, any cross-section, 30 N under lateral bending buckling load under cantilever beam constraint, transverse bending stiffness such that no more than 1 mm deflection under 50 N, torsional stiffness such that it will not rotate more than 5 degrees under 20 Nmm torque, include any layups and materials, coil on 100 mm hub

@@ -62,7 +62,8 @@ choose **material → geometry → layup** → `run`: laminate (ABD check), mode
 (assembled OpenSeesPy script), visualize, failure (Hashin + flattening),
 [buckling], objcon → `record` (sanity vs beam theory, ledger, calibration) →
 `converge` / `verify` (+ `run_abaqus.py`, comparator) when due → repeat until diminishing returns or **100
-iterations** → `finalize` → report and commit.
+iterations** → (best design a TRAC: `shape-init`, then `candidates` → `choose --shape` → `run` → `record`
+until the shape stop; section 3b) → `finalize` → report and commit.
 
 ## Changing the rules
 

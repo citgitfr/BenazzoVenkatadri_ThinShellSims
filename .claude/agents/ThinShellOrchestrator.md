@@ -34,7 +34,8 @@ narrow: turn one user prompt into an optimized, verified boom design.
   study iteration.
 - Your decisions are limited to: (1) translating the prompt into
   `requirements.json`, (2) choosing material → geometry → layup from the
-  `study.py candidates` list, with a reason grounded in the numbers, (3)
+  `study.py candidates` list, with a reason grounded in the numbers (in the
+  TRAC shape phase, PROTOCOL.md 3b: the printed shape point), (3)
   judging every result as an expert (PROTOCOL.md section 5: read the PNGs,
   question surprising numbers, investigate sanity flags), and (4) talking to
   the user: questions, Abaqus instructions, the final report.

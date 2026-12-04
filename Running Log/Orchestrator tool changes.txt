@@ -178,3 +178,53 @@ Claude (for Federico)
     - The optional global-scan branch of segment_mode.py (Euler < segment load) has not finished a test yet: the
       1 m tape run with a forced Euler load was still running when this was committed. Neither real study case
       triggers it (tape it002: Euler 1035 N >> segment 70 N).
+
+12/2/26
+Claude (for Federico)
+- New: TRAC shape phase (continuous, asymmetric cross-section after the discrete catalog search).
+  Plan: .claude/orchestrator/TRAC_SHAPE_PLAN.md. New files only; no existing tool or skill was changed.
+    - tools/trac_shape.py: asymmetric TRAC family x = (w, R_A, theta_A, R_B, theta_B) (optional s_A = s_B),
+      validity checks, design_screen closed forms per shape, shell-mesh 'branched' spec identical to
+      boom_section (checked node for node on R014), mesh size rule, smallest coilable radius.
+      It adds the product of inertia Iyz (z-stiffness I_yy - Iyz^2/I_zz, Euler on the weakest principal
+      axis). design_screen.py ignores Iyz, which only matters for the asymmetric catalog TRACs
+      R016-R019, R025 (not changed there: an open point).
+    - tools/shape_opt.py: stage 1 = SLSQP multi-start on the screen corrected at the incumbent (FE/screen),
+      inside a +-25% trust box; stage 2 = constrained Bayesian optimization, with residual GPs
+      (Matern 5/2 ARD, numpy/scipy) on log(FE/screen), cEI x PoF and trust-region expansion. CLI:
+      init / stage1 / observe / suggest / status; state in <study>/shape/.
+  Offline test on study boom_1m_comp50N_k10_tors1deg_hub40 (winner it020 L021/Y001/R014, 41.7 g):
+    trac_shape reproduces the screen values of it020 exactly (k_est, buckling_est, F_flat, F_hub, twist).
+    Stage 1 (25 s): symmetric TRAC w 23.4, R 68.8 mm, 78.3 deg, -7.9% mass (corrected screen), with k and
+    buckling active. Stage 2 on a SYNTHETIC "FE" (the screen times a bias field the optimizer does not
+    know) reached 34.5 g feasible in 4 runs and stopped after 7. No real FE run of a shape design yet.
+  Not done (needs the user's OK): wiring into study.py (shape-init, choose --shape, record, finalize),
+  PROTOCOL.md section 3b, hook card.
+
+12/3/26
+Claude (for Federico)
+- TRAC shape phase wired into the orchestrator (user OK 12/2/26):
+    - study.py: shape_optimization block in requirements.json (validated), the catalog STOP leads to
+      shape-init when the best design is a converged TRAC, candidates/choose --shape in the shape phase
+      (branched section, geometry S###), record feeds shape/history.json, shape stop rule, and finalize
+      refuses while the shape phase is unfinished.
+    - PROTOCOL.md section 3b, README loop line, hook CARD, requirements_template.json,
+      ThinShellOrchestrator.md.
+- Live test: study 12-02-26 (Orchestrator)/trac_shape_test_comp50N_k10_tors1deg_hub40 (prompt of the
+  11-19 study, catalog restricted to L021/Y001/R014, shape budget 4):
+    - it001 R014: 41.74 g.
+    - it002 (stage-1 point): 38.41 g; the FE matched the corrected-screen prediction
+      (k 10.56 vs 10.50).
+    - it003 (long web): buckling STALL at 22.4 N on a still-linear path, infeasible (possibly numerical).
+    - it004: 37.60 g.
+    - it005: 37.36 g, feasible, k 10.01 (active), buckling >= 52.3 (LB).
+    - Result: -10.5% mass against the catalog winner. Converged (dk 0.03%). Abaqus (1 CPU, run_abaqus.py)
+      static / torsion / axial verdicts all agree.
+  Open points:
+    - next_action shows shape-init before a due verification in the STOP branch.
+    - shape_choose does not block on verification_due.
+    - The in-run Abaqus results.txt quick check pairs section point 18 (web ply 6) with the flange
+      top ply, giving false t12/s1 CHECKs.
+    - compare_results.py prints a huge rel. RMS when the reference is 0 (cosmetic).
+    - The Abaqus buckling export does not support pinned ends.
+    - Should a buckling STALL be used as a GP observation or treated as censored?

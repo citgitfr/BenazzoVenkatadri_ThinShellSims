@@ -6,3 +6,8 @@ Code for Project/11-10-26 (Tara)/abaqus_axial_check/r2p5/ctm_axial_r25p62_a90_RI
 chrome_profile/
 # Abaqus ODBs of 11-17-26 (40-50 MB each; results extracted to *_odb.npz next to the scripts)
 Code for Project/11-17-26 (Tara)/**/*.odb
+# Files over the GitHub 100 MB limit (12-04-26): Abaqus ODBs of 11-07-26 and full-catalog screen tables
+Code for Project/11-07-26 (Orchestrator)/boom_1m_buck500N_opp1cm_hub50/iterations/it003/abaqus_runs/abaqus_it003_L038_Y035_M008_20261111_083351/it003_L038_Y035_M008_S4R_2p2mm.odb
+Code for Project/11-07-26 (Orchestrator)/boom_1m_buck500N_opp1cm_hub50/iterations/it005/abaqus_buckling/abaqus_runs/abaqus_it005_buck_20261111_085358/it005_buck_RIKS.odb
+Code for Project/11-19-26 (Orchestrator)/boom_1m_comp50N_k10_tors1deg_hub40/explore_lighter/screen/screen.csv
+Code for Project/11-21-26 (Orchestrator)/boom_1m_comp100N_k40_tors1deg10Nmm_hub50_lighter/explore_lighter/screen/screen.csv

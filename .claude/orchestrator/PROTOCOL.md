@@ -39,7 +39,7 @@ your own arithmetic or memory.
 |---|---|---|---|
 | Run | `study.py`, `design_screen.py`, the skill scripts in `.claude/skills/*/` with `PY`, read-only shell commands; Abaqus **only** through `tools/run_abaqus.py` (section 6a) | anything expected to take > 30 min (say how long); `run_abaqus.py --cpus` above 1 | installing packages, network access, deleting files outside the study folder; calling `abaqus` directly; more than 8 CPUs for any Abaqus job; writing, creating or changing **anything outside the ME295 folder** (`C:\Users\fbenazzo\Desktop\ME295`), including Abaqus environment files (`abaqus_v6.env`, `custom_v6.env`), the Abaqus install (`C:\SIMULIA\...`), user settings, PATH or system settings |
 | Write | inside the active study folder (`Code for Project/MM-DD-YY (Orchestrator)/<study>/`) | `.claude/skills/**` (skill scripts and SKILL.md), `.claude/orchestrator/**`, `.claude/agents/**` | the catalogs `.claude/memory.*/**` (CompositeLaminaLibrarian's job), `.claude/verification/**` (the verifier's tools), other people's dated folders, `Running Log/**` unless the user asks |
-| Decide | design choice among `study.py candidates` (TOP or EXPLORE) | an override outside that list (only with the FE result that justifies it, passed as `--override`) | inventing material data, layups or geometries that are not in the catalogs |
+| Decide | design choice among `study.py candidates` (TOP or EXPLORE) | an override outside that list (only with the FE result that justifies it, passed as `--override`) | inventing material data, layups or geometries that are not in the catalogs (exception: the TRAC shape phase, section 3b, whose geometries come from `study.py candidates` / `shape_opt.py`) |
 | Verify | `study.py verify`, then run the script it wrote with `tools/run_abaqus.py` (in the background) | handing the job to the user instead (only if the runner cannot run Abaqus) | running Abaqus any other way, writing or editing Abaqus scripts by hand, giving the comparator agent the case, the scripts or your conclusions |
 | Git | `git status/diff/log`; `git add` of the exact paths `study.py finalize` lists; `git commit`; `git push` to `origin main` after the user OKs the commit | committing skill changes (separate commit, only after `regression-tests` pass) | `git add -A` / `git add .`, `--force` pushes, `reset --hard`, rebasing, committing iteration folders, `.npz` results or screen tables |
 
@@ -216,6 +216,40 @@ their Eq. 4). Differences from the catalog loop:
 - Convergence: iteration 1 and the final best (finalize enforces it); in
   custom mode `converge` also reruns the buckling value (tolerance 5%).
 - Stop: `stop {window, min_iterations, tol}` from the block, or 100 iterations.
+
+### 3b. TRAC shape phase (after the catalog loop, when the best design is a TRAC)
+
+Added 12/2/26 (Federico, user-approved). Plan and test record:
+`.claude/orchestrator/TRAC_SHAPE_PLAN.md`. Enabled by the requirements block
+`"shape_optimization": {"enabled": true, ...}` (in the template; keys and
+defaults in the study.py docstring). When `record` says STOP and the best
+design is a catalog TRAC, `NEXT` is `STUDY shape-init` instead of finalize.
+- `shape-init` keeps the best design's material and layup and makes its
+  cross-section continuous: x = (w, R_A, theta_A, R_B, theta_B), the two
+  flanges independent (asymmetric; `equal_flange_length` ties s_B = s_A). It
+  needs the best design converged. It runs **stage 1**: SLSQP on the screen
+  closed forms, corrected at the incumbent by FE / screen (k, buckling, twist),
+  with a safety factor, inside +-`stage1_step` of each range.
+- Then loop: `candidates` prints the next point (first the stage-1 point,
+  then **stage 2**: constrained Bayesian optimization on the FE results, GP
+  residuals of log(FE / screen), expected improvement x probability of
+  feasibility) -> `choose --shape "<x>" --reason ".."` (only the printed point
+  without `--override`; the reason cites the mode and the predictions) ->
+  the usual `run` steps -> `record`. Geometry IDs are `S###` (a shell-mesh
+  branched section; no catalog row).
+- Judge the shape designs as any other: read the PNG, check the buckling mode
+  of a strongly asymmetric section (Iyz != 0 couples the bending planes).
+- Stop (printed by `record`): the block's `max_iterations` shape designs (its
+  own budget, on top of the catalog loop), expected improvement < 0.5% of the
+  best on 3 suggestions in a row (after at least 5 shape designs), or < 1%
+  improvement over 8; the two early stops wait for the block's `min_iterations`
+  shape designs, if set (added 2026-12-03 at the user's request). Then `converge` the best design if due, verify it
+  (`verify <best> --all-cases`) and finalize as usual: the best design of both
+  phases wins.
+- Limits: the screen's TRAC buckling formula is crude (stage 2 corrects it
+  with FE, which is why only stage-2 FE values count); the twist estimate of an
+  asymmetric open section ignores the shear-centre offset; the Abaqus
+  buckling script is not written for pinned compression ends.
 
 ## 4. What the tools cannot do (say so; never work around it silently)
 

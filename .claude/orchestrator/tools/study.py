@@ -14,6 +14,8 @@ ACTION; the orchestrator follows that line (PROTOCOL.md).
     study.py choose ... --override "..." --exploratory-screen <study>/<dir>/screen/screen.csv
                                                    (a design rejected only on an estimate, at the user's request)
     study.py choose --r1 R1 --alpha ALPHA --reason "..."      (custom-design mode, see below)
+    study.py shape-init [<study>] [--force-reason ..]   TRAC shape phase after the catalog loop's STOP (see below)
+    study.py choose --shape "w,R_A,theta_A,R_B,theta_B" --reason "..."   (shape phase)
     study.py run <iter> --step laminate|model|visualize|failure|loadcases|buckling|objcon|all
     study.py record <iter>                         sanity checks, ledger, calibration, verification/stop decisions
     study.py converge <iter>                       mesh-convergence rerun (element size x 0.6)
@@ -51,6 +53,18 @@ twist is rx of the rigid tip node; failure-check (Hashin) runs on each. The scre
 Shear (added 11-17-26, Tara, user-approved): the beam reference k_beam of record (and the screen's k_est) is the
 Timoshenko tip stiffness 1 / (L^3 / (3 EI) + L / kGA), kGA = A66 * sum(m l (d/ds)^2) from the screen (columns
 kGAz_N, kGAy_N); designs chosen before this change (no kGA) keep Euler-Bernoulli 3 EI / L^3.
+
+TRAC shape phase (added 12/2/26, Federico, user-approved; plan .claude/orchestrator/TRAC_SHAPE_PLAN.md):
+requirements.json "shape_optimization": {"enabled": true, "max_iterations": 20, "min_iterations": 0, "equal_flange_length": false,
+"min_flange_ratio": 0.5, "bounds": {"w": [lo, hi], "R_A": .., "theta_A": .., "R_B": .., "theta_B": ..},
+"safety": 1.05, "stage1_step": 0.25}. When the catalog loop says STOP and the best design is a TRAC,
+`shape-init` keeps its material and layup and makes its cross-section continuous and asymmetric
+(x = w, R_A, theta_A, R_B, theta_B; tools/trac_shape.py), runs stage 1 (SLSQP on the screen corrected at the
+incumbent) and starts stage 2 (constrained Bayesian optimization on the FE results; tools/shape_opt.py).
+`candidates` then prints the next shape point, `choose --shape` builds it (geometry S###, a shell-mesh
+branched section, no catalog row), and the iteration runs the same steps. The shape phase has its own
+budget (max_iterations of the block, on top of the catalog loop) and its own stop test; the best design of
+both phases is converged and verified before finalize.
 """
 import argparse
 import csv
@@ -228,6 +242,35 @@ def custom_coiling(lam, radii, R_hub):
     return flat, hub
 
 
+# --- TRAC shape phase ------------------------------------------------------------------------
+
+SHAPE_DEFAULTS = dict(enabled=False, max_iterations=20, equal_flange_length=False, min_flange_ratio=0.5,
+                      bounds={}, safety=1.05, stage1_step=0.25)
+
+
+def shape_cfg(req):
+    """shape_optimization block with defaults (absent = disabled)."""
+    blk = req.get('shape_optimization')
+    return dict(SHAPE_DEFAULTS, **blk) if blk else dict(SHAPE_DEFAULTS)
+
+
+def shape_active(st):
+    sh = st.get('shape') or {}
+    return bool(sh.get('active')) and not sh.get('done')
+
+
+def shape_pending(st):
+    """the shape phase is enabled, not started, and the best design is a catalog TRAC (R###)"""
+    if not (st.get('shape_cfg') or {}).get('enabled') or st.get('shape') or not st.get('best'):
+        return False
+    return st['best']['design'].split('/')[-1].startswith('R')
+
+
+def _shape_ctx(sd):
+    import shape_opt
+    return shape_opt, shape_opt.Context(sd)
+
+
 def run_cmd(args, log, cwd=SKILLS, timeout=None):
     """Run a skill script with the same python; output to log; returns (code, text)."""
     cmd = [PY] + [str(a) for a in args]
@@ -245,12 +288,21 @@ def next_action(st):
         return 'Abaqus verification DISAGREED: report to the user and wait (no new designs)'
     if ph == 'initialized' or ph == 'recorded':
         if st.get('stop', {}).get('recommended'):
-            return f'STOP recommended ({st["stop"]["why"]}): run study.py finalize (verifications first if needed)'
+            if shape_pending(st) and not st.get('convergence_due'):
+                return (f'catalog loop STOP ({st["stop"]["why"]}); the best design is a TRAC: study.py shape-init '
+                        '(TRAC shape phase, PROTOCOL.md section 3b)')
+            if not st.get('convergence_due'):
+                return f'STOP recommended ({st["stop"]["why"]}): run study.py finalize (verifications first if needed)'
         if st.get('convergence_due'):
             return f'study.py converge {st["convergence_due"]}  (mesh convergence of the new best design)'
         if st.get('verification_due'):
             return f'study.py verify {st["verification_due"]}  (Abaqus verification due), then continue'
+        if shape_active(st):
+            return ('study.py candidates  (next TRAC shape point)  ->  study.py choose --shape "w,R_A,theta_A,R_B,'
+                    'theta_B" --reason ..')
         if i >= st['max_iterations']:
+            if shape_pending(st):
+                return 'iteration budget used; the best design is a TRAC: study.py shape-init'
             return 'iteration budget used: study.py finalize'
         if st.get('custom'):
             return ('study.py candidates  ->  choose the next (r1, alpha) from the ledger  ->  '
@@ -338,6 +390,20 @@ def validate_requirements(req):
         for k in ('h_mm', 'w_mm'):
             if not cd.get(k, 0) > 0:
                 errs.append(f'custom_design.{k} must be > 0')
+    so = req.get('shape_optimization')
+    if so:
+        if 'TRAC' not in (req.get('section_classes') or ['TRAC']) and so.get('enabled'):
+            errs.append('shape_optimization is enabled but TRAC is not an allowed section class')
+        if not 1 <= int(so.get('max_iterations', 20)) <= 100:
+            errs.append('shape_optimization.max_iterations must be 1..100')
+        if not 0 <= int(so.get('min_iterations', 0) or 0) <= int(so.get('max_iterations', 20)):
+            errs.append('shape_optimization.min_iterations must be 0..max_iterations (no early shape stop before it)')
+        for k, v in (so.get('bounds') or {}).items():
+            if k not in ('w', 'R_A', 'theta_A', 'R_B', 'theta_B') or len(v or []) != 2 or not 0 < v[0] < v[1]:
+                errs.append(f'shape_optimization.bounds.{k}: variable w|R_A|theta_A|R_B|theta_B, [lower, upper] > 0')
+        if not 1.0 <= so.get('safety', 1.05) <= 2.0 or not 0 <= so.get('min_flange_ratio', 0.5) <= 1 or \
+                not 0 < so.get('stage1_step', 0.25) <= 1:
+            errs.append('shape_optimization: safety 1..2, min_flange_ratio 0..1, stage1_step 0..1')
     tq = rq.get('torsional_stiffness')
     if tq and not (tq.get('torque_Nmm', 0) > 0 and tq.get('max_twist_deg', 0) > 0):
         errs.append('torsional_stiffness: torque_Nmm > 0 and max_twist_deg > 0 required')
@@ -448,7 +514,8 @@ def cmd_init(a):
               verification_due=None, convergence_due=None, converged={}, stop={},
               regression_record=reg_line[:200], custom=bool(req.get('custom_design')),
               custom_stop=(req.get('custom_design') or {}).get('stop'),
-              verification_schedule=(req.get('custom_design') or {}).get('verification', 'schedule'))
+              verification_schedule=(req.get('custom_design') or {}).get('verification', 'schedule'),
+              shape_cfg=shape_cfg(req))
     save_state(sd, st)
     with open(sd / 'ledger.csv', 'w', newline='') as f:
         csv.writer(f).writerow(LEDGER_COLS)
@@ -600,6 +667,13 @@ def cmd_candidates(a):
     st = load_state(sd)
     if st.get('custom'):
         return custom_candidates(sd, st)
+    if shape_active(st):
+        so, ctx = _shape_ctx(sd)
+        s = so.propose(ctx)
+        so.print_suggestion(s)
+        print(f'\nNEXT: study.py choose --shape "{",".join(f"{v:g}" for v in s["x"])}" --reason "..." '
+              '(the reason cites the mode: stage-1 point, or the GP prediction / acquisition above)')
+        return
     top, explore, ck, cb = candidate_list(sd, st, a.n)
     print(f'calibration (median FE/estimate): stiffness x{ck:.3g} ({len(st["calib"]["k"])} runs), '
           f'buckling x{cb:.3g} ({len(st["calib"]["b"])} runs), twist x'
@@ -745,7 +819,7 @@ def cmd_choose(a):
     st = load_state(sd)
     if st['phase'] not in ('initialized', 'recorded'):
         die(f'iteration {st["iteration"]} is not recorded yet (phase {st["phase"]}). NEXT: {next_action(st)}')
-    if st['iteration'] >= st['max_iterations']:
+    if st['iteration'] >= st['max_iterations'] and not shape_active(st):
         die(f'iteration budget ({st["max_iterations"]}) used: run study.py finalize')
     if st.get('convergence_due'):
         die(f'mesh convergence of iteration {st["convergence_due"]} is due first: study.py converge '
@@ -755,6 +829,8 @@ def cmd_choose(a):
             f'{st["verification_due"]} (it only writes the script; the loop goes on while the user runs Abaqus)')
     if st.get('custom'):
         return custom_choose(a, sd, st)
+    if shape_active(st) or a.shape:
+        return shape_choose(a, sd, st)
     if not (a.material and a.geometry and a.layup):
         die('give --material, --geometry and --layup (catalog IDs)')
     key = f'{a.material}/{a.layup}/{a.geometry}'
@@ -835,12 +911,133 @@ def cmd_choose(a):
         design['buckling_est_cal'] = (design['buckling_est'] or bq['min_value']) * calib_factor(st, 'b', row['type'])
         jsave(idir / 'buckling.json', buckling_case(design, bq))
     jsave(idir / 'design.json', design)
-    st['designs'][key] = dict(iter=i)
+    st['designs'][key] = dict(iter=i, type=row['type'])
     st.update(iteration=i, phase='chosen', iter_steps_done=[])
     save_state(sd, st)
     print(f'iteration {i}: {key} ({row["type"]} R {R:g} mm, b {b:.4g} mm, {lay} = {layup_str}, h {row["h_mm"]} mm, '
           f'L {L:g} mm, element size {size} mm){" OVERRIDE" if a.override else ""}')
     print(f'case: {rel(idir / "case.json")}')
+    print('NEXT: ' + next_action(st))
+
+
+def shape_choose(a, sd, st):
+    """choose --shape: one design of the TRAC shape phase (material / layup of the base iteration, geometry from
+    the continuous family; shell-mesh branched section, no catalog row)."""
+    if not shape_active(st):
+        die('--shape is only for the TRAC shape phase (study.py shape-init after the catalog loop STOP)')
+    if not a.shape:
+        die('shape phase: give --shape "w,R_A,theta_A,R_B,theta_B" (from study.py candidates)')
+    import trac_shape as ts
+    so, ctx = _shape_ctx(sd)
+    fam, sh = ctx.fam, st['shape']
+    if st['iteration'] - sh['start_iter'] >= sh['budget']:
+        die(f'shape budget ({sh["budget"]} designs) used: the shape stop applies, run study.py finalize')
+    try:
+        x = [float(v) for v in a.shape.split(',')]
+    except ValueError:
+        die('--shape: comma-separated numbers')
+    if len(x) != fam.dim:
+        die(f'--shape needs {fam.dim} values: {", ".join(fam.names)}')
+    x = fam.rounded(x)
+    probs = fam.check(x, ctx.req.get('limits'))
+    e, ok = ctx.exact(x)
+    if probs or not ok:
+        die(f'shape {list(x)} is not valid: ' + '; '.join(probs or [f'coiling F_flat {e["F_flat"]:.3f} / F_hub '
+                                                                    f'{e["F_hub"]} >= {so.F_MAX}']))
+    key = f'{ctx.cfg["material"]}/{ctx.cfg["layup"]}/TRAC(' + ','.join(f'{v:g}' for v in x) + ')'
+    if key in st['designs']:
+        die(f'{key} was already evaluated (iteration {st["designs"][key]["iter"]})')
+    sug = ctx.dir / 'suggestion.json'
+    listed = sug.exists() and np_allclose(so.jload(sug)['x'], x)
+    if not listed and not a.override:
+        die('this point is not the current study.py candidates suggestion: run candidates and choose it, or give '
+            '--override "<the FE result that justifies it>"')
+    if not a.reason or len(a.reason) < 20:
+        die('--reason must say why this shape point (stage-1 point, or the GP prediction / acquisition)')
+    if st.get('model_trust', {}).get('ok') is False:
+        die('an Abaqus verification disagreed: report it to the user and wait for instructions')
+    req = ctx.req
+    i = st['iteration'] + 1
+    idir = iter_dir(sd, i)
+    idir.mkdir(parents=True, exist_ok=True)
+    g = fam.geometry(x, gid=f'S{i:03d}')
+    section, R, b = ts.fe_section(g)
+    size = ts.branched_mesh_size(g, b)
+    L = float(req['length_mm'])
+    s = req['requirements'].get('bending_stiffness') or {'direction': 'z', 'sign': -1, 'load_N': 1.0}
+    F = [0.0, 0.0, 0.0]
+    F['xyz'.index(s['direction'])] = s['sign'] * reference_load(s, L)
+    name = f'it{i:03d}_{ctx.cfg["material"]}_{ctx.cfg["layup"]}_S{i:03d}'
+    case = {'name': name, 'laminate': {'json': 'lam.json'},
+            'geometry': {'L': L, 'section': section, 'size': size},
+            'element': {'type': 'ASDShellQ4', 'corotational': False},
+            'supports': [{'rigid_end': 'x0', 'dofs': [1, 1, 1, 1, 1, 1]}, {'rigid_end': 'xL'}],
+            'loads': [{'node': {'rigid': 'xL'}, 'force': F}],
+            'analysis': {'type': 'linear'}, 'report_node': {'rigid': 'xL'}}
+    jsave(idir / 'case.json', case)
+    lam = ts.laminate(ctx.cfg['material'], ctx.cfg['layup'])
+    design = dict(iter=i, key=key, material=ctx.cfg['material'], layup=ctx.cfg['layup'],
+                  layup_str=ctx.cfg['layup_str'], geometry=f'S{i:03d}', type='TRAC', section=section, R=R, b=b,
+                  L=L, size=size, name=name, reason=a.reason, override=a.override or '', screen_rank=None,
+                  h_mm=lam.h, k_est=e['k_est_N_mm'], buckling_est=e['buckling_est'], Ex=e['Ex_MPa'],
+                  EIz=e['EIz_Nmm2'], EIy=e['EIy_Nmm2'], F_flat=e['F_flat'], F_hub=e['F_hub'], r_min=e['r_min_mm'],
+                  cross_ply=True, GJ_est=e['GJ_est_Nmm2'], twist_est=e['twist_est_deg'], kGAz=e['kGAz_N'],
+                  kGAy=e['kGAy_N'], exploratory=False, shape=True, shape_x=[float(v) for v in x],
+                  shape_x_full=fam.full(x).tolist(), shape_geometry=g, shape_describe=fam.describe(x),
+                  shape_mode=(so.jload(sug).get('mode') if listed else 'override'))
+    bq = req['requirements'].get('buckling')
+    if bq:
+        cb = ctx.cfg.get('corrections', {}).get('buckling') or calib_factor(st, 'b', 'TRAC')
+        design['buckling_est_cal'] = (design['buckling_est'] or bq['min_value']) * cb
+        jsave(idir / 'buckling.json', buckling_case(design, bq))
+    jsave(idir / 'design.json', design)
+    st['designs'][key] = dict(iter=i, type='TRAC', shape=True)
+    st.update(iteration=i, phase='chosen', iter_steps_done=[])
+    save_state(sd, st)
+    print(f'iteration {i} (TRAC shape phase, {design["shape_mode"]}): {fam.describe(x)}; {ctx.cfg["material"]} '
+          f'{ctx.cfg["layup_str"]}, h {lam.h:.4g} mm, element size {size} mm{" OVERRIDE" if a.override else ""}')
+    print(f'case: {rel(idir / "case.json")}')
+    print('NEXT: ' + next_action(st))
+
+
+def np_allclose(a, b, tol=1e-6):
+    return len(a) == len(b) and all(abs(float(u) - float(v)) <= tol for u, v in zip(a, b))
+
+
+def cmd_shape_init(a):
+    sd = study_dir(a.study)
+    st = load_state(sd)
+    if st['phase'] not in ('initialized', 'recorded'):
+        die(f'finish iteration {st["iteration"]} first (phase {st["phase"]})')
+    req = jload(sd / 'requirements.clean.json')
+    st.setdefault('shape_cfg', shape_cfg(req))
+    cfg = st['shape_cfg']
+    if st.get('shape'):
+        die('the shape phase was already started (study.py status)')
+    if not cfg.get('enabled') and not a.force_reason:
+        die('requirements.json has no enabled "shape_optimization" block (or --force-reason "<user request>")')
+    if not st.get('best'):
+        die('no feasible best design: the shape phase starts from the best catalog TRAC')
+    best = st['best']
+    d = jload(iter_dir(sd, best['iter']) / 'design.json')
+    if d.get('type') != 'TRAC':
+        die(f'the best design is a {d.get("type")}: the shape phase is implemented for TRAC only')
+    if not st.get('stop', {}).get('recommended') and st['iteration'] < st['max_iterations'] and not a.force_reason:
+        die(f'the catalog loop has not stopped yet (NEXT: {next_action(st)}); or --force-reason "<user request>"')
+    if not st['converged'].get(str(best['iter']), {}).get('ok'):
+        die(f'the best design (iteration {best["iter"]}) has no passed mesh convergence: study.py converge {best["iter"]}')
+    import shape_opt
+    r = shape_opt.initialize(sd, best['iter'], cfg.get('bounds'), cfg.get('equal_flange_length', False),
+                             int(cfg.get('max_iterations', 20)), cfg.get('safety', 1.05),
+                             cfg.get('min_flange_ratio', 0.5), cfg.get('stage1_step', 0.25))
+    st = load_state(sd)
+    st.setdefault('shape_cfg', cfg)
+    st['shape'] = dict(active=True, done=False, base_iter=best['iter'], start_iter=st['iteration'],
+                       budget=int(cfg.get('max_iterations', 20)), forced=a.force_reason or '',
+                       catalog_stop=st.get('stop'), stage1_ok=bool(r and r.get('ok')),
+                       started=dt.datetime.now().isoformat(timespec='seconds'))
+    st['stop'] = {}
+    save_state(sd, st)
     print('NEXT: ' + next_action(st))
 
 
@@ -945,7 +1142,7 @@ def cmd_run(a):
 
 
 def _boom_args(d):
-    return [] if d.get('custom') else ['--boom', d['geometry']]
+    return [] if d.get('custom') or d.get('shape') else ['--boom', d['geometry']]
 
 
 def _fail_args(d):
@@ -1656,8 +1853,17 @@ def cmd_record(a):
     st['convergence_due'] = i if (better or i == 1) and not st['converged'].get(str(i)) else None
     if st.get('custom') and i != 1:     # continuous search: nearly every step is a new best; the final best is
         st['convergence_due'] = None    # converged before finalize (finalize enforces it)
+    if d.get('shape'):
+        so, ctx = _shape_ctx(sd)
+        so.add_observation(ctx, so.observation(sd, i, d['shape_x']))
+        st['convergence_due'] = None    # as custom mode: the final best is converged when the phase stops
     st['verification_due'] = verification_due(st, i, better, bool(sanity))
     st['stop'] = stop_decision(st, sd)
+    if d.get('shape') and st['stop'].get('recommended'):
+        st['shape']['done'] = True
+        b = st['best']
+        if b and not st['converged'].get(str(b['iter']), {}).get('ok'):
+            st['convergence_due'] = b['iter']
     save_state(sd, st)
     print(f'iteration {i} recorded: {d["key"]}  mass {row["mass_kg"]} kg, k_FE {k_fe} N/mm '
           f'(beam theory {k_beam:.4g}, ratio {k_ratio}), buckling {row["buckling_fe"]} ({row["buckling_kind"]}), '
@@ -1701,6 +1907,10 @@ def verification_due(st, i, better, flagged):
 
 def stop_decision(st, sd):
     i = st['iteration']
+    if shape_active(st):
+        so, ctx = _shape_ctx(sd)
+        stop, why = so.stop_test(ctx)
+        return dict(recommended=True, why=f'TRAC shape phase: {why}') if stop else dict(recommended=False)
     if i >= st['max_iterations']:
         return dict(recommended=True, why=f'{st["max_iterations"]} iterations')
     if st.get('custom'):
@@ -2014,6 +2224,10 @@ def cmd_finalize(a):
         if not any(v['iter'] == best['iter'] and v.get('all_cases') for v in V['records']):
             problems.append(f'best design (iteration {best["iter"]}) has no all-cases Abaqus verification (every '
                             f'OpenSeesPy load case; user request 11-17-26): study.py verify {best["iter"]} --all-cases')
+    if shape_pending(st):
+        problems.append('the best design is a TRAC and the shape phase is enabled but was not run: study.py shape-init')
+    if shape_active(st):
+        problems.append('the TRAC shape phase has not stopped yet: study.py candidates / choose --shape')
     if len(V['records']) < V['min']:
         problems.append(f'only {len(V["records"])} verifications requested (minimum {V["min"]}): verify more designs '
                         '(best first, then the most different feasible ones)')
@@ -2036,6 +2250,8 @@ def cmd_finalize(a):
             if f.exists():
                 shutil.copy2(f, fin / f.name)
         files.append(fin)
+    if (sd / 'shape').is_dir():             # TRAC shape phase: config, stage 1, GP history, suggestions
+        files.append(sd / 'shape')
     report = sd / 'REPORT.md'
     if not report.exists():
         report.write_text(report_skeleton(sd, st), encoding='utf-8')
@@ -2061,7 +2277,9 @@ def report_skeleton(sd, st):
         d = jload(iter_dir(sd, best['iter']) / 'design.json')
         lines += [f'- Best design: **{d["key"]}** (iteration {best["iter"]}): material {d["material"]}, '
                   f'layup {d["layup"]} = {d["layup_str"]} (h = {d["h_mm"]} mm), geometry {d["geometry"]} '
-                  f'(R {d["R"]:g} mm, flattened width {d["b"]:.4g} mm), L {d["L"]:g} mm',
+                  f'(R {d["R"]:g} mm, flattened width {d["b"]:.4g} mm), L {d["L"]:g} mm'
+                  + (f'; TRAC shape phase design {d["shape_describe"]} (base iteration {st["shape"]["base_iter"]})'
+                     if d.get('shape') else ''),
                   f'- Objective ({req.get("objective", {}).get("sense", "minimize")} '
                   f'{req.get("objective", {}).get("quantity", "mass")}): {best["objective"]:.6g}',
                   f'- Tip stiffness FE {d.get("k_fe")} N/mm (beam theory {d.get("k_beam"):.4g}); buckling '
@@ -2148,12 +2366,18 @@ def main():
         p.add_argument(f'--{k}', type=str.upper)
     p.add_argument('--r1', type=float, help='custom-design mode (CTM): central arc radius [mm]')
     p.add_argument('--alpha', type=float, help='custom-design mode (CTM): subtended angle [rad]')
+    p.add_argument('--shape', help='TRAC shape phase: "w,R_A,theta_A,R_B,theta_B" (theta_B omitted with '
+                   'equal_flange_length), from study.py candidates')
     p.add_argument('--reason', required=True)
     p.add_argument('--override')
     p.add_argument('--exploratory-screen', help='screen.csv (inside the study folder) of the same requirements with '
                    'only the estimate thresholds relaxed: lets --override pick a design the study screen rejected '
                    'only on an estimate (user request; user-approved 2026-11-20)')
     p.set_defaults(f=cmd_choose)
+    p = sp.add_parser('shape-init', help='start the TRAC shape phase (after the catalog loop STOP)')
+    p.add_argument('study', nargs='?')
+    p.add_argument('--force-reason')
+    p.set_defaults(f=cmd_shape_init)
     p = sp.add_parser('run')
     p.add_argument('iter', type=int)
     p.add_argument('--step', required=True, choices=STEPS + ('all',))
