@@ -1,0 +1,2 @@
+run folder: C:\Users\fbenazzo\Desktop\ME295\abaqus_runs\it022_20261120_174640
+script: C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\11-20-26 (Orchestrator)\boom_1m_comp100N_k50_tors1deg10Nmm_hub50\iterations\it022\abaqus_it022_L030_Y155_C008.py

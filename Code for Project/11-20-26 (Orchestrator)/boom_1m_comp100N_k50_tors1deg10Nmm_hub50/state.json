@@ -1,0 +1,391 @@
+{
+ "study": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50",
+ "created": "2026-11-20T16:45:43",
+ "req_hash": "9959f1632c27",
+ "phase": "closed",
+ "iteration": 24,
+ "max_iterations": 100,
+ "steps": [
+  "laminate",
+  "model",
+  "visualize",
+  "failure",
+  "loadcases",
+  "buckling",
+  "objcon"
+ ],
+ "iter_steps_done": [
+  "laminate",
+  "model",
+  "visualize",
+  "failure",
+  "loadcases",
+  "buckling",
+  "objcon"
+ ],
+ "designs": {
+  "L017/Y031/C005": {
+   "iter": 1,
+   "feasible": false,
+   "objective": 0.13216305796301106,
+   "sanity": false
+  },
+  "L030/Y095/C008": {
+   "iter": 2,
+   "feasible": false,
+   "objective": 0.13273455723307948,
+   "sanity": false
+  },
+  "L017/Y016/C008": {
+   "iter": 3,
+   "feasible": false,
+   "objective": 0.1055197989576179,
+   "sanity": false
+  },
+  "L028/Y024/C005": {
+   "iter": 4,
+   "feasible": false,
+   "objective": 0.10773798649136596,
+   "sanity": true
+  },
+  "L028/Y028/C005": {
+   "iter": 5,
+   "feasible": false,
+   "objective": 0.10773798649136596,
+   "sanity": true
+  },
+  "L038/Y031/C008": {
+   "iter": 6,
+   "feasible": false,
+   "objective": 0.1260560889446226,
+   "sanity": true
+  },
+  "L030/Y032/C005": {
+   "iter": 7,
+   "feasible": false,
+   "objective": 0.13299953301340986,
+   "sanity": false
+  },
+  "L017/Y032/C005": {
+   "iter": 8,
+   "feasible": false,
+   "objective": 0.13216305796301106,
+   "sanity": false
+  },
+  "L030/Y031/C005": {
+   "iter": 9,
+   "feasible": false,
+   "objective": 0.13299953301340986,
+   "sanity": false
+  },
+  "L030/Y033/C005": {
+   "iter": 10,
+   "feasible": false,
+   "objective": 0.13299953301340986,
+   "sanity": false
+  },
+  "L017/Y033/C005": {
+   "iter": 11,
+   "feasible": false,
+   "objective": 0.13216305796301106,
+   "sanity": false
+  },
+  "L030/Y034/C005": {
+   "iter": 12,
+   "feasible": false,
+   "objective": 0.13299953301340986,
+   "sanity": false
+  },
+  "L017/Y034/C005": {
+   "iter": 13,
+   "feasible": false,
+   "objective": 0.13216305796301106,
+   "sanity": false
+  },
+  "L030/Y100/C008": {
+   "iter": 14,
+   "feasible": false,
+   "objective": 0.13273455723307948,
+   "sanity": true
+  },
+  "L030/Y110/C008": {
+   "iter": 15,
+   "feasible": false,
+   "objective": 0.13273455723307948,
+   "sanity": true
+  },
+  "L030/Y036/C005": {
+   "iter": 16,
+   "feasible": false,
+   "objective": 0.13299953301340986,
+   "sanity": false
+  },
+  "L017/Y036/C005": {
+   "iter": 17,
+   "feasible": false,
+   "objective": 0.13216305796301106,
+   "sanity": false
+  },
+  "L030/Y037/C005": {
+   "iter": 18,
+   "feasible": false,
+   "objective": 0.13299953301340986,
+   "sanity": false
+  },
+  "L017/Y037/C005": {
+   "iter": 19,
+   "feasible": false,
+   "objective": 0.13216305796301106,
+   "sanity": false
+  },
+  "L030/Y038/C005": {
+   "iter": 20,
+   "feasible": false,
+   "objective": 0.13299953301340986,
+   "sanity": false
+  },
+  "L017/Y038/C005": {
+   "iter": 21,
+   "feasible": false,
+   "objective": 0.13216305796301106,
+   "sanity": false
+  },
+  "L030/Y155/C008": {
+   "iter": 22,
+   "feasible": false,
+   "objective": 0.13273455723307948,
+   "sanity": true
+  },
+  "L030/Y156/C008": {
+   "iter": 23,
+   "feasible": false,
+   "objective": 0.13273455723307948,
+   "sanity": true
+  },
+  "L030/Y170/C008": {
+   "iter": 24,
+   "feasible": false,
+   "objective": 0.13273455723307948,
+   "sanity": true
+  }
+ },
+ "best": null,
+ "best_history": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "calib": {
+  "k": [
+   0.9055371902350031,
+   0.9773605489664112,
+   0.9506066527106659,
+   0.9362091290135305,
+   0.9423528734591261,
+   0.8825096708634877,
+   0.9342983208607886,
+   0.9415431974295916,
+   0.9190636313315242,
+   0.9315847545446004,
+   0.9362091289968694,
+   0.9423528734497475,
+   0.9342983208464664,
+   0.9415431974203889,
+   0.9190636313090879,
+   0.9315847545377105
+  ],
+  "b": [],
+  "t": [
+   0.9890515394323602,
+   0.9788703577708959,
+   0.9854719146807082,
+   0.9879579514202701,
+   0.9887694151850055,
+   0.9873749124762983,
+   0.989350034489388,
+   0.9897754912588252,
+   0.9882164060048131,
+   0.9891905260934069,
+   0.9879579514488847,
+   0.9887694152230913,
+   0.9893500345229858,
+   0.9897754913071869,
+   0.9882164060401777,
+   0.989190526137967
+  ]
+ },
+ "verification": {
+  "min": 5,
+  "max": 10,
+  "records": [
+   {
+    "iter": 1,
+    "design": "L017/Y031/C005",
+    "type": "CO",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-20T16:53:16",
+    "k_ratio": 0.9055371902350031,
+    "objective": 0.13216305796301106,
+    "instructions": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it001/abaqus_it001_L017_Y031_C005_instructions.txt",
+    "all_cases": false,
+    "cases": [
+     {
+      "case": "static",
+      "abaqus": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it001/abaqus_it001_L017_Y031_C005.py",
+      "opensees_npz": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it001/results/it001_L017_Y031_C005.npz"
+     }
+    ],
+    "comparison": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it001/it001_L017_Y031_C005_S4R_4p5mm_verification.md",
+    "comparisons": [
+     "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it001/it001_L017_Y031_C005_S4R_4p5mm_verification.md"
+    ],
+    "note": "static case: tip uz -0.14%, flange ply stresses within 0.4%; CHECKs = drilling rz (ASDShellQ4 vs S4R), root/tip rigid-end discretization; results.txt top-ply line compares web section point 30 with flange (known summary mismatch)"
+   },
+   {
+    "iter": 6,
+    "design": "L038/Y031/C008",
+    "type": "CO",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-20T17:07:33",
+    "k_ratio": 0.955799561638319,
+    "objective": 0.1260560889446226,
+    "instructions": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it006/abaqus_it006_L038_Y031_C008_instructions.txt",
+    "all_cases": false,
+    "cases": [
+     {
+      "case": "static",
+      "abaqus": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it006/abaqus_it006_L038_Y031_C008.py",
+      "opensees_npz": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it006/results/it006_L038_Y031_C008.npz"
+     }
+    ],
+    "comparison": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it006/it006_L038_Y031_C008_comparison.md",
+    "comparisons": [
+     "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it006/it006_L038_Y031_C008_comparison.md"
+    ],
+    "note": "static: tip uz -0.12%, flange s1 -0.3%; CHECKs = drilling rz, end discretization, small secondary quantities; first Abaqus run of C008"
+   },
+   {
+    "iter": 14,
+    "design": "L030/Y100/C008",
+    "type": "CO",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-20T17:27:04",
+    "k_ratio": 0.9856340855232975,
+    "objective": 0.13273455723307948,
+    "instructions": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it014/abaqus_it014_L030_Y100_C008_instructions.txt",
+    "all_cases": false,
+    "cases": [
+     {
+      "case": "static",
+      "abaqus": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it014/abaqus_it014_L030_Y100_C008.py",
+      "opensees_npz": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it014/results/it014_L030_Y100_C008.npz"
+     }
+    ],
+    "comparison": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it014/it014_L030_Y100_C008_verification_report.md",
+    "comparisons": [
+     "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it014/it014_L030_Y100_C008_verification_report.md"
+    ],
+    "note": "static: tip uz -0.14%, body kyy 4.6% RMS; CHECKs = root/tip discretization, drilling rotations"
+   },
+   {
+    "iter": 22,
+    "design": "L030/Y155/C008",
+    "type": "CO",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-20T17:46:32",
+    "k_ratio": 0.9773605490553278,
+    "objective": 0.13273455723307948,
+    "instructions": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it022/abaqus_it022_L030_Y155_C008_instructions.txt",
+    "all_cases": false,
+    "cases": [
+     {
+      "case": "static",
+      "abaqus": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it022/abaqus_it022_L030_Y155_C008.py",
+      "opensees_npz": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it022/results/it022_L030_Y155_C008.npz"
+     }
+    ],
+    "comparison": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it022/it022_L030_Y155_C008_S4R_4p5mm_verification.md",
+    "comparisons": [
+     "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it022/it022_L030_Y155_C008_S4R_4p5mm_verification.md"
+    ],
+    "note": "static: tip uz -0.09%, flange ply stresses RMS 0.2-2.8%; CHECKs at root/tip end elements and drilling rz; mirror of the closest design it002"
+   },
+   {
+    "iter": 7,
+    "design": "L030/Y032/C005",
+    "type": "CO",
+    "status": "done",
+    "verdict": "agree",
+    "requested": "2026-11-20T19:47:03",
+    "k_ratio": 0.9362091290135305,
+    "objective": 0.13299953301340986,
+    "instructions": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it007/abaqus_it007_L030_Y032_C005_instructions.txt",
+    "all_cases": false,
+    "cases": [
+     {
+      "case": "static",
+      "abaqus": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it007/abaqus_it007_L030_Y032_C005.py",
+      "opensees_npz": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it007/results/it007_L030_Y032_C005.npz"
+     }
+    ],
+    "comparison": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it007/it007_L030_Y032_C005_S4R_4p5mm_verification.md",
+    "comparisons": [
+     "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it007/it007_L030_Y032_C005_S4R_4p5mm_verification.md"
+    ],
+    "note": "tip uz -0.10%; CHECKs at rigid ends/drilling only"
+   }
+  ]
+ },
+ "verification_due": null,
+ "convergence_due": null,
+ "converged": {
+  "1": {
+   "ok": true,
+   "size": 4.5,
+   "fine": 2.7,
+   "dk": 0.0015326482115260998,
+   "dF": 0.049459154418304285,
+   "F_coarse": 0.0013140360796630084,
+   "F_fine": 0.0013790271930382843,
+   "F_floor": 0.5,
+   "F_low": true
+  }
+ },
+ "stop": {
+  "recommended": true,
+  "why": "no untried candidate left"
+ },
+ "regression_record": "395 checks, 395 passed, 0 failed (1901 s)",
+ "custom": false,
+ "custom_stop": null,
+ "verification_schedule": "schedule",
+ "closed": {
+  "time": "2026-11-21T08:05:49",
+  "reason": "User relaxed the bending stiffness to 40 N/mm (2026-11-21); no catalog design reaches 50 N/mm (best 44.3 N/mm, 5 Abaqus verifications agree; FINDINGS.md). Continued as a new study at 40 N/mm."
+ }
+}

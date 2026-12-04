@@ -1,0 +1,37 @@
+{
+ "name": "it003_L017_Y016_C008_buck",
+ "laminate": {
+  "json": "lam.json"
+ },
+ "geometry": {
+  "L": 1000.0,
+  "section": {
+   "type": "boom",
+   "id": "C008"
+  },
+  "size": 4.5
+ },
+ "load": {
+  "type": "compression",
+  "ends": "pinned"
+ },
+ "A": {
+  "step": 0.11161591281002098,
+  "max": 6.696954768601259,
+  "n_coarse": 8,
+  "tol": 1e-06,
+  "max_iter": 10,
+  "workers": 16,
+  "n_rounds": 2,
+  "max_step": 0.8929273024801678
+ },
+ "B": {
+  "step": 0.11161591281002098,
+  "max": 6.696954768601259,
+  "amplitude": 0.014,
+  "control": "disp",
+  "tol": 1e-06,
+  "max_iter": 40,
+  "max_step": 0.8929273024801678
+ }
+}

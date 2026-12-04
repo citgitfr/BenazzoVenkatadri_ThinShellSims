@@ -1,0 +1,22 @@
+{
+ "top": [
+  {
+   "design": "L030/Y170/C008",
+   "rank": 24,
+   "material": "L030",
+   "layup": "Y170",
+   "geometry": "C008",
+   "h_mm": 0.175,
+   "mass_kg": 0.1335735056244961,
+   "k_cal": 39.94220728133198,
+   "buckling_cal": 25777.880002407637,
+   "F_flat": 0.7385937987839605,
+   "F_hub": 0.7962643670688321,
+   "n_angles": 2,
+   "twist_cal": 0.00024275427146740455,
+   "predicted_feasible": false
+  }
+ ],
+ "explore": [],
+ "iteration": 23
+}

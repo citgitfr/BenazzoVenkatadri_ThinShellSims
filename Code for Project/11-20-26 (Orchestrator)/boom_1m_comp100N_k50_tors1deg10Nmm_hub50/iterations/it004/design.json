@@ -1,0 +1,62 @@
+{
+ "iter": 4,
+ "key": "L028/Y024/C005",
+ "material": "L028",
+ "layup": "Y024",
+ "layup_str": "[30/0/0/30]",
+ "geometry": "C005",
+ "type": "CO",
+ "section": {
+  "type": "boom",
+  "id": "C005"
+ },
+ "R": 12,
+ "b": 461.9279859032617,
+ "L": 1000.0,
+ "size": 4.5,
+ "name": "it004_L028_Y024_C005",
+ "reason": "Best untried TOP design (lightest remaining, 0.1082 kg) among the screen survivors; calibrated k 42.81 N/mm vs 50 required, F_hub 2. it001/it002 (C005 FE/beam 0.906, C008 0.977) put every survivor below 50 N/mm; the remaining survivors are run in order to establish whether any catalog design reaches the stiffness (material L028, geometry C005, layup Y024 fixed by this survivor row).",
+ "override": "",
+ "screen_rank": 2,
+ "h_mm": 0.13999999999999999,
+ "k_est": 45.03716949807411,
+ "buckling_est": 19498.51832004653,
+ "Ex": 166942.63802378648,
+ "EIz": 16926176403.141987,
+ "EIy": 20533068990.000088,
+ "F_flat": 0.7640217671697407,
+ "F_hub": 0.9554736184008386,
+ "r_min": 12.0,
+ "cross_ply": false,
+ "GJ_est": 1721680161.8073342,
+ "twist_est": 0.00033278991524730156,
+ "kGAz": 398323.97582511784,
+ "kGAy": 488783.6511450541,
+ "exploratory": false,
+ "buckling_est_cal": 19498.51832004653,
+ "abd_check": {
+  "A": 1.3e-16,
+  "B": 4.1e-16,
+  "D": 0.0049,
+  "D_expected": 0.0039,
+  "ok": true
+ },
+ "failure_log": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it004/logs/failure.log",
+ "F_governing_fc": 0.764,
+ "tip_twist_deg": 0.00032572823384883543,
+ "GJ_fe": 1759005623.6780586,
+ "loadcase_F": {
+  "torsion": 2.509e-09,
+  "axial100N": 1.843e-05
+ },
+ "buckling_value": null,
+ "buckling_kind": "skipped: already violates bending stiffness",
+ "k_fe": 42.91564609663887,
+ "k_beam": 45.03716949807411,
+ "k_ratio": 0.9528939446000052,
+ "sanity": [
+  "FE/beam ratio 0.953 differs > 5% from the Abaqus-verified iteration 1 (0.906)"
+ ],
+ "feasible": false,
+ "objective": 0.10773798649136596
+}

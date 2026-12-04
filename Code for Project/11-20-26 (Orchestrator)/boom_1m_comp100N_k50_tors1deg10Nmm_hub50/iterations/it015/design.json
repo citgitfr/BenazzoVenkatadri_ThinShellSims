@@ -1,0 +1,62 @@
+{
+ "iter": 15,
+ "key": "L030/Y110/C008",
+ "material": "L030",
+ "layup": "Y110",
+ "layup_str": "[45/0/0/0/45]",
+ "geometry": "C008",
+ "type": "CO",
+ "section": {
+  "type": "boom",
+  "id": "C008"
+ },
+ "R": 9,
+ "b": 462.0745935604293,
+ "L": 1000.0,
+ "size": 4.5,
+ "name": "it015_L030_Y110_C008",
+ "reason": "TOP design with the highest calibrated stiffness among the untried distinct survivors (k_cal 39.94 N/mm vs 50 required, mass 0.1336 kg, F_hub 2); mirror layups of already-run designs on these mirror-symmetric sections are skipped (it004 vs it005 identical to 1e-10). Run to establish whether any catalog survivor reaches 50 N/mm (calibration after it001-it006: FE/estimate 0.906-0.977).",
+ "override": "",
+ "screen_rank": 21,
+ "h_mm": 0.175,
+ "k_est": 42.70734905051729,
+ "buckling_est": 25777.880002407637,
+ "Ex": 108906.67736365754,
+ "EIz": 16285213428.964481,
+ "EIy": 21361165629.763767,
+ "F_flat": 0.7385937987839605,
+ "F_hub": 0.7962643670688321,
+ "r_min": 9.0,
+ "cross_ply": false,
+ "GJ_est": 2333730898.3424993,
+ "twist_est": 0.0002455115092908778,
+ "kGAz": 339361.7515179169,
+ "kGAy": 456439.61579264025,
+ "exploratory": false,
+ "buckling_est_cal": 25777.880002407637,
+ "abd_check": {
+  "A": 3.3e-16,
+  "B": 2.5e-17,
+  "D": 0.0071,
+  "D_expected": 0.0044,
+  "ok": true
+ },
+ "failure_log": "Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it015/logs/failure.log",
+ "F_governing_fc": 0.7386,
+ "tip_twist_deg": 0.00024154821557095883,
+ "GJ_fe": 2372022470.8615465,
+ "loadcase_F": {
+  "torsion": 5.484e-10,
+  "axial100N": 1.68e-06
+ },
+ "buckling_value": null,
+ "buckling_kind": "skipped: already violates bending stiffness",
+ "k_fe": 41.580233211956035,
+ "k_beam": 42.70734905051729,
+ "k_ratio": 0.9736083867620062,
+ "sanity": [
+  "FE/beam ratio 0.974 differs > 5% from the Abaqus-verified iteration 1 (0.906)"
+ ],
+ "feasible": false,
+ "objective": 0.13273455723307948
+}

@@ -1,0 +1,58 @@
+=== choose L030/Y036/C005
+iteration 16: L030/Y036/C005 (CO R 12 mm, b 461.9 mm, Y036 = [0/0/-30/0/0], h 0.175 mm, L 1000 mm, element size 4.5 mm)
+case: Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it016/case.json
+laminate L030 [0/0/-30/0/0]: ABD check A 5.2e-16, B 9.2e-17, D 4.1e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.5374 (log Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it016/logs/failure.log)
+buckling skipped: the design already violates bending stiffness (saves the path run)
+iteration 16 recorded: L030/Y036/C005  mass 0.13299953301340986 kg, k_FE 44.247521834261505 N/mm (beam theory 47.26, ratio 0.9362091289968694), buckling None (skipped: already violates bending stiffness), F_governing 0.5373943568613995, F_hub 0.6231078109667247, feasible False
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L017/Y036/C005
+iteration 17: L017/Y036/C005 (CO R 12 mm, b 461.9 mm, Y036 = [0/0/-30/0/0], h 0.175 mm, L 1000 mm, element size 4.5 mm)
+case: Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it017/case.json
+laminate L017 [0/0/-30/0/0]: ABD check A 2.7e-16, B 1.9e-17, D 4.1e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.7123 (log Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it017/logs/failure.log)
+buckling skipped: the design already violates bending stiffness (saves the path run)
+iteration 17 recorded: L017/Y036/C005  mass 0.13216305796301106 kg, k_FE 43.9308774243701 N/mm (beam theory 46.62, ratio 0.9423528734497475), buckling None (skipped: already violates bending stiffness), F_governing 0.7123497752333547, F_hub 0.8333484822708161, feasible False
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L030/Y037/C005
+iteration 18: L030/Y037/C005 (CO R 12 mm, b 461.9 mm, Y037 = [0/0/-45/0/0], h 0.175 mm, L 1000 mm, element size 4.5 mm)
+case: Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it018/case.json
+laminate L030 [0/0/-45/0/0]: ABD check A 4.2e-16, B 9.5e-17, D 3.8e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.5374 (log Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it018/logs/failure.log)
+buckling skipped: the design already violates bending stiffness (saves the path run)
+iteration 18 recorded: L030/Y037/C005  mass 0.13299953301340986 kg, k_FE 42.72660085513056 N/mm (beam theory 45.73, ratio 0.9342983208464664), buckling None (skipped: already violates bending stiffness), F_governing 0.5373943568613995, F_hub 0.6231078109667247, feasible False
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L017/Y037/C005
+iteration 19: L017/Y037/C005 (CO R 12 mm, b 461.9 mm, Y037 = [0/0/-45/0/0], h 0.175 mm, L 1000 mm, element size 4.5 mm)
+case: Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it019/case.json
+laminate L017 [0/0/-45/0/0]: ABD check A 1.5e-16, B 2.0e-17, D 3.8e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.7123 (log Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it019/logs/failure.log)
+buckling skipped: the design already violates bending stiffness (saves the path run)
+iteration 19 recorded: L017/Y037/C005  mass 0.13216305796301106 kg, k_FE 42.27263780483438 N/mm (beam theory 44.9, ratio 0.9415431974203889), buckling None (skipped: already violates bending stiffness), F_governing 0.7123497752333547, F_hub 0.8333484822708161, feasible False
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L030/Y038/C005
+iteration 20: L030/Y038/C005 (CO R 12 mm, b 461.9 mm, Y038 = [0/0/-60/0/0], h 0.175 mm, L 1000 mm, element size 4.5 mm)
+case: Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it020/case.json
+laminate L030 [0/0/-60/0/0]: ABD check A 4.4e-16, B 9.7e-17, D 3.7e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.5374 (log Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it020/logs/failure.log)
+buckling skipped: the design already violates bending stiffness (saves the path run)
+iteration 20 recorded: L030/Y038/C005  mass 0.13299953301340986 kg, k_FE 39.66299491344253 N/mm (beam theory 43.16, ratio 0.9190636313090879), buckling None (skipped: already violates bending stiffness), F_governing 0.5373943568613995, F_hub 0.6231078109667247, feasible False
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L017/Y038/C005
+iteration 21: L017/Y038/C005 (CO R 12 mm, b 461.9 mm, Y038 = [0/0/-60/0/0], h 0.175 mm, L 1000 mm, element size 4.5 mm)
+case: Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it021/case.json
+laminate L017 [0/0/-60/0/0]: ABD check A 3.0e-16, B 2.0e-17, D 3.7e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.7123 (log Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it021/logs/failure.log)
+buckling skipped: the design already violates bending stiffness (saves the path run)
+iteration 21 recorded: L017/Y038/C005  mass 0.13216305796301106 kg, k_FE 40.12715600539267 N/mm (beam theory 43.07, ratio 0.9315847545377105), buckling None (skipped: already violates bending stiffness), F_governing 0.7123497752333547, F_hub 0.8333484822708161, feasible False
+NEXT: study.py candidates  ->  choose material, then geometry, then layup  ->  study.py choose ...
+=== choose L030/Y155/C008
+iteration 22: L030/Y155/C008 (CO R 9 mm, b 462.1 mm, Y155 = [-30/0/0/0/-30], h 0.175 mm, L 1000 mm, element size 4.5 mm)
+case: Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it022/case.json
+laminate L030 [-30/0/0/0/-30]: ABD check A 1.6e-16, B 3.7e-17, D 5.5e-03 (expected ~4.4e-03) -> OK
+failure-check: GOVERNING F = 0.9 (log Code for Project/11-20-26 (Orchestrator)/boom_1m_comp100N_k50_tors1deg10Nmm_hub50/iterations/it022/logs/failure.log)
+buckling skipped: the design already violates bending stiffness (saves the path run)
+iteration 22 recorded: L030/Y155/C008  mass 0.13273455723307948 kg, k_FE 44.32500510338066 N/mm (beam theory 45.35, ratio 0.9773605490553278), buckling None (skipped: already violates bending stiffness), F_governing 0.899979546519435, F_hub 0.9680664547692706, feasible False
+NEXT: study.py verify 22  (Abaqus verification due), then continue
+PAUSE: record asked for something else
+SWEEP_DONE
