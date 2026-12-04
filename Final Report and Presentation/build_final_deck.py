@@ -63,7 +63,9 @@ REFS = {
     "palmeri24": "Palmeri, F., and Laurenzi, S. (2024). Neural network-based surrogate modeling for buckling "
                  "performance optimization of lightweight-composite collapsible tubular masts. Biomimetics.",
 }
-ORDER = ["murphey15", "fernandez17", "murphey26", "liu23", "liu26", "zhu18", "hashin80", "palmeri24"]
+REFS["logg12"] = ("Logg, A., Mardal, K.-A., and Wells, G. N. (Eds.) (2012). Automated solution of differential "
+                  "equations by the finite element method: The FEniCS book. Springer.")
+ORDER = ["murphey15", "fernandez17", "murphey26", "liu23", "liu26", "zhu18", "hashin80", "palmeri24", "logg12"]
 NUM = {k: i + 1 for i, k in enumerate(ORDER)}
 # full citations for the references slide (authors, venue, volume/pages, DOI from the PDFs in Literature/ or the
 # publisher/NTRS/proceedings listings; Murphey 2015 authors given by the user)
@@ -88,6 +90,9 @@ FULL = {
     "palmeri24": "Palmeri, F., and Laurenzi, S. (2024). Neural network-based surrogate modeling for buckling "
                  "performance optimization of lightweight-composite collapsible tubular masts. Biomimetics, 9(8), "
                  "494. doi:10.3390/biomimetics9080494",
+    "logg12": "Logg, A., Mardal, K.-A., and Wells, G. N. (Eds.) (2012). Automated solution of differential "
+              "equations by the finite element method: The FEniCS book. Lecture Notes in Computational Science and "
+              "Engineering, 84. Springer. doi:10.1007/978-3-642-23099-8",
 }
 NB = "\u00a0"      # no-break space: keeps a citation on the line of the word before it
 
@@ -327,10 +332,10 @@ def main():
     y += bullets(s, X, y, 7.1,
                  [(0, "Deploy solar arrays, antennas, solar sails" + cite("murphey15", "fernandez17")),
                   (1, "Flatten and coil on a hub for launch"),
-                  (0, "Minimum mass under many load cases"),
-                  (1, "Bending, torsion, buckling, coiling"),
+                  (0, "Minimum mass under several loading conditions"),
+                  (1, "Compression, bending, torsion"),
                   (0, "Each load case suits a different design" + cite("murphey26")),
-                  (1, "Material, layup, cross-section geometry")], space_after=8)
+                  (1, "Material choice, layup, cross-section geometry")], space_after=8)
     box(s, X, y + 0.15, 7.0,
         [("hc", "Complex optimization problem"),
          (0, "Many coupled variables"),
@@ -549,71 +554,53 @@ def main():
     fig_title(s, xr, 0.78, fw, "Pre-screen of all 716,400 designs: First failed check")
     bullets(s, xr, 1.45 + fh, 11.6 - xr,
             [(0, "3,322 pass (0.5%)"),
-             (0, "All open sections eliminated"),
-             (1, "Tape spring, TRAC: < 1% of torsion requirement")], space_after=8)
+             (0, "Pre-screening algorithm modified many times to allow borderline designs")], space_after=8)
 
-    # 8 ----------------------------------------------------------------------------- pre-screen + grid search
-    s = new_slide("Pre-Screen, Then Calibrated Grid Search",
-                  "Every check is a closed-form formula from beam, plate and shell theory, with loose tolerances so an "
-                  "estimate only rejects designs that miss by more than its error. The survivors are run in FE in order "
-                  "of increasing mass. After each FE run the study tool multiplies the estimates by the measured "
-                  "FE/estimate ratio and re-ranks the candidates, dropping designs that are now unlikely to pass or "
-                  "heavier than the best feasible design.")
-    add_table(s, X, 0.85, [1.7, 4.3, 1.6],
-              [["Check", "Closed-form estimate", "Reject if"],
-               ["Coiling", "Classical laminate theory + Hashin: Flattened, then on hub",
-                "F ≥ 1"],
-               ["Stiffness", "Timoshenko beam", "< 0.85 × req."],
-               ["Buckling", "Euler, curved panel, fit of linear buckling analyses (LBA)", "< 0.5 × req."],
-               ["Torsion", "Bredt (closed), Vlasov (open)", "< 0.85 × req."]],
-              size=FT, row_h=[0.55, 1.0, 0.8, 1.0, 0.8], first_col_bold=True, align=PP_ALIGN.LEFT)
-    y = 0.85 + 0.55 + 1.0 + 0.8 + 1.0 + 0.8 + 0.5
-    box(s, X, y, 7.6, [(-1, [B("All 716,400 designs in ~20 s")]),
-                       (1, "Loose tolerances: No feasible design lost")], fill=PEACH, line=ORANGE)
-    xr, wr = 8.35, R - 8.35
+    # 8 ----------------------------------------------------------------------------- grid search + path (12-04-26:
+    #   former slides 8 and 9 merged; pre-screen table dropped, iteration comments shortened, OpenSeesPy deformed
+    #   twist of an omega boom (iteration 1) under the 100 N mm torque added)
+    s = new_slide("Calibrated Grid Search Through the Design Space",
+                  "The pre-screen survivors are run in FE in order of increasing mass. After each FE run the study "
+                  "tool multiplies the closed-form estimates by the measured FE/estimate ratio and re-ranks the "
+                  "candidates, dropping designs that are now unlikely to pass or heavier than the best feasible "
+                  "design. it1-3 exposed pre-screen gaps (shear term, closed-boom buckling); it4-6 are the first "
+                  "feasible designs and it6 is the final design (104.9 g); it7-8 are 2.6% lighter C008 designs that "
+                  "pass in OpenSeesPy but fail the Abaqus buckling check (next slide); it9-20 are calibration probes "
+                  "to reach the 20-iteration minimum and improve future pre-screens. Right: OpenSeesPy twist of it1 "
+                  "(L028 [0/0/0] omega M006, the lightest pre-screen candidate, later too flexible in bending) under "
+                  "the 100 N mm tip torque (linear): 0.031 deg at the tip vs. the 1 deg limit, drawn x806; the grey "
+                  "lines are the undeformed edges.")
+    # left: the four steps of the loop
+    wl = 3.75
     steps = ["Sort survivors by mass", "FE model of next lightest", "Calibrate: FE / estimate ratio",
              "Drop unlikely or heavier designs"]
-    y = 0.85
-    bw = wr - 0.6
+    y = 0.9
     for i, st in enumerate(steps):
-        sh = add_box(s, xr, y, 0.55, 0.55, [[B(str(i + 1))]], fill=ORANGE, line=None, size=H0, color=WHITE,
+        sh = add_box(s, X, y, 0.5, 0.5, [[B(str(i + 1))]], fill=ORANGE, line=None, size=H1, color=WHITE,
                      shape=MSO_SHAPE.OVAL, inset=0)
         sh.text_frame.margin_top = sh.text_frame.margin_bottom = 0
-        bh = box(s, xr + 0.7, y - 0.05, bw - 0.1, [(-1, st)], anchor=MSO_ANCHOR.MIDDLE)
-        cy = y + max(bh, 0.55)
+        bh = box(s, X + 0.62, y - 0.05, wl - 0.62, [(-1, st)], anchor=MSO_ANCHOR.MIDDLE, size=H1)
+        cy = y + max(bh, 0.5)
         if i < len(steps) - 1:
-            line(s, xr + 0.275, y + 0.55, xr + 0.275, cy + 0.3, color=ORANGE, w=2.25, arrow=True)
-        y = cy + 0.3
-    box(s, xr, y, wr, [(-1, [B("Repeat "), N("for ≥ 20 iterations, until no lighter design can pass")])],
-        fill=GREEN_BG, line=GREEN_LN)
-
-    # 9 ----------------------------------------------------------------------------- path
-    s = new_slide("Path Through the Design Space",
-                  "it1 (lightest screen candidate, omega M006) was too flexible: the screen lacked the Timoshenko shear "
-                  "term. it2 (thin 3-ply C008) buckled far below 50 kN mm: a fit of 35 segment LBAs was added to the "
-                  "screen. it4-6 are the first feasible designs; it6 is the final design. The user then asked whether "
-                  "the buckling estimate is conservative for some family: C008 designs with angled outer plies came out "
-                  "above the estimate, so it7 (L006 IM7 [45/0/0/45] C008, 2.6% lighter, estimate 13% short of 50) was "
-                  "tested and passed in OpenSeesPy; it8 is its mirror [-45/0/0/-45], testing the sign of the bend-twist "
-                  "coupling. Both failed the Abaqus check (next slide). To reach the 20-iteration minimum, it9-20 were "
-                  "calibration probes on other families, materials and a balanced layup (+25% mass); they showed "
-                  "buckling FE/screen ratios of 0.59-0.61 for omega, 0.74-0.85 for C005, 0.93 for C007 and >= 1.09 for "
-                  "C006/C008, which improves the pre-screen for future studies.")
-    fw, _ = fig(s, "iteration_history_tc3.png", 0.2, 1.17)
-    fig_title(s, 0.2, 0.78, fw, "Mass, outcome and cross-section of each FE iteration")
-    xr, wr = 8.05, R - 8.05
-    bullets(s, xr, 0.8, wr,
-            [(0, [B("it1-3: "), N("Pre-screen gaps")]),
-             (1, "Shear, closed-boom buckling added"),
-             (1, "it3: 5 plies, 1% too flexible"),
-             (0, [B("it4-6: "), N("First feasible")]),
-             (1, "it6: Final design, 104.9 g"),
-             (0, [B("it7-8: "), N("Lighter C008")]),
-             (1, "Is the buckling estimate conservative?"),
-             (1, "it8: Mirror layup"),
-             (0, [B("it9-20: "), N("Calibration probes")]),
-             (1, "Reach the 20-iteration minimum"),
-             (1, "Improve future pre-screens")], space_after=4)
+            line(s, X + 0.25, y + 0.5, X + 0.25, cy + 0.22, color=ORANGE, w=2.25, arrow=True)
+        y = cy + 0.22
+    box(s, X, y + 0.05, wl, [(-1, [B("Repeat "), N("for ≥ 20 iterations, until no lighter design can pass")])],
+        fill=GREEN_BG, line=GREEN_LN, size=H1)
+    # middle: mass history of the 20 FE iterations
+    xm = X + wl + 0.2
+    fw, _ = fig(s, "iteration_history_tc3.png", xm, 1.2)
+    fig_title(s, xm, 0.78, fw, "Mass and outcome of each FE iteration")
+    # right: OpenSeesPy deformed shape of the final design, then the iterations in brief
+    xr = xm + fw + 0.15
+    wr = R - xr
+    add_text(s, xr, 0.78, wr, 0.75, [[N("Omega boom (it1): Torsion")], [N("OpenSeesPy, 100 N·mm")]],
+             size=FT, space_after=0, align=PP_ALIGN.CENTER, name="Figure title")
+    _, dh = pic_fit(s, img(os.path.join(FIGS, "torsion_omega_it1.png")), xr, 1.5, wr, 3.5,
+                    name="torsion_omega_it1")
+    bullets(s, xr, 1.6 + dh, wr,
+            [(0, [B("it6: "), N("Final, 104.9 g")]),
+             (0, [B("it7-8: "), N("Fail Abaqus")]),
+             (0, [B("it9-20: "), N("Calibration")])], size=H1, space_after=4)
 
     # 10 ---------------------------------------------------------------------------- abaqus caught it7, it8
     s = new_slide("Abaqus Verification Caught a False Optimum",
@@ -668,6 +655,40 @@ def main():
               size=FT, row_h=[0.7] + [0.4] * 6, first_col_bold=True,
               fills={(1, 3): PEACH, (2, 3): PEACH})
 
+    # 11b --------------------------------------------------------------------------- geometry optimization (12-04-26)
+    s = new_slide("Ongoing: Continuous TRAC Shape Optimization",
+                  "Study trac_1m_comp25N_k1_hub35 (12-03-26): 1 m TRAC, 25 N compression with pinned ends, tip "
+                  "stiffness >= 1 N/mm (5 N, <= 5 mm), coils on a 35 mm hub. Catalog phase: 20 catalog TRACs, best "
+                  "R013 with L028 (M55JB) [0/0/0], 15.21 g. Shape phase: material and layup fixed, cross-section "
+                  "x = (web w, flange radii R_A, R_B, flange angles theta_A, theta_B). Stage 1: SLSQP on the closed-form "
+                  "screen corrected by the FE/estimate ratios of the catalog winner (seconds). Stage 2: constrained "
+                  "Bayesian optimization; Gaussian processes model the log FE/estimate residual of each constraint, "
+                  "acquisition = expected improvement x probability of feasibility. it21-23 walked the mass down; "
+                  "the asymmetric points it24-27 lost 10-35% of the stiffness to shear-centre twist (Abaqus confirmed "
+                  "it27), so from it28 the designs were symmetric by user decision. Best: it35, web 8 mm, 30 deg flanges "
+                  "of R 62.63 mm, 13.79 g (-9.3%), stiffness and buckling active; Abaqus agrees on the bending case "
+                  "(pinned-end buckling cannot be exported to Abaqus yet).")
+    wl = 6.0
+    y = 0.85
+    y += box(s, X, y, wl,
+             [("h", "Hybrid optimizer"),
+              (0, "Start: Best catalog TRAC"),
+              (0, "5 variables: Web, flange radii, angles"),
+              (0, "Stage 1: Gradient-based (SLSQP)"),
+              (1, "Calibrated closed forms"),
+              (0, "Stage 2: Bayesian optimization"),
+              (1, "Learns FE vs. closed-form error")], line=ORANGE, space_after=6) + 0.2
+    box(s, X, y, wl,
+        [(-1, [B("15.21 → 13.79 g (−9.3%)")]),
+         (1, "Asymmetric flanges: Too flexible"),
+         (1, "Abaqus agrees (bending)")], fill=GREEN_BG, line=GREEN_LN, space_after=4)
+    xr = X + wl + 0.3
+    fw, fh = fig(s, "trac_sections.png", xr, 1.2)
+    fig_title(s, xr, 0.78, fw, "Cross-sections chosen by the optimizer (same scale)")
+    y2 = 1.2 + fh + 0.05
+    fig_title(s, xr, y2, fw, "Mass: 1 m TRAC, 25 N buckling, ≥ 1 N/mm")
+    fig(s, "trac_shape_history.png", xr, y2 + 0.42)
+
     # 12 ---------------------------------------------------------------------------- conclusion
     s = new_slide("Conclusion and Future Work")
     half = (R - X - 0.3) / 2
@@ -680,18 +701,16 @@ def main():
          (0, "Full catalog (beyond intuitive design): 716,400 designs, 20 FE runs"),
          (0, "Abaqus verification pipeline caught and corrected a false optimum")], line=ORANGE, space_after=14, h=bottom - top)
     xr = X + half + 0.3
-    y = top
-    y += box(s, xr, y, half,
-             [("h", "Future work"),
-              (0, "Continuous geometry optimization" + cite("palmeri24")),
-              (1, "Ongoing")], line=ORANGE, space_after=6) + 0.15
-    b3 = [(0, "More complex load cases"), (1, "Folding, coiling with contact")]
-    h3 = text_h(b3, half, 0.15, None, 6) + 0.28
-    box(s, xr, y, half,
-        [(-1, G("[Placeholder: Algorithm and first results of the continuous geometry optimization]"))],
-        line=ORANGE, dash=True, h=bottom - h3 - 0.15 - y, anchor=MSO_ANCHOR.MIDDLE, size=H1)
-    box(s, xr, bottom - h3, half, b3, line=ORANGE, space_after=6, h=h3)
-    refs(s, ["palmeri24"])
+    box(s, xr, top, half,
+        [("h", "Future work"),
+         (0, "Continuous geometry optimization" + cite("palmeri24")),
+         (1, "Ongoing: TRAC shape optimizer"),
+         (0, "Other open-source FE software, e.g., FEniCS" + cite("logg12")),
+         (1, "Smaller errors vs. Abaqus"),
+         (1, "Shorter simulation times"),
+         (0, "More complex analyses"),
+         (1, "Coiling on the hub, folding with contact")], line=ORANGE, space_after=14, h=bottom - top)
+    refs(s, ["palmeri24", "logg12"])
 
     # 13 ---------------------------------------------------------------------------- references
     s = new_slide("References")

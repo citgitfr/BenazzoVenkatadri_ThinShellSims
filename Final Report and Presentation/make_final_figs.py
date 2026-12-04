@@ -75,7 +75,7 @@ style(ax)
 fig.subplots_adjust(left=0.40, right=0.98, top=0.97, bottom=0.21)
 save(fig, "prescreen_tc3.png")
 
-# ------------------------------------------------------------------ 2. iteration history (slide 9)
+# ------------------------------------------------------------------ 2. iteration history (slide 8; compact since 12-04-26)
 IT = []
 with open(TARA / "ledger.csv", encoding="utf-8") as f:
     for r in csv.DictReader(f):
@@ -84,39 +84,39 @@ with open(TARA / "ledger.csv", encoding="utf-8") as f:
 # outcomes under the final (strict) buckling criterion, as in design_space_plots.py / REPORT.md
 OUTC = {**{i: "flex" for i in (1, 3, 10)}, **{i: "feas" for i in (4, 5, 6, 13, 14, 15)},
         **{i: "abq" for i in (7, 8)}}
-STY = {"flex": ("Too flexible (< 25 N/mm)", GREY, "v"),
-       "buck": ("Buckles below 50 kN·mm", GREEN, "s"),
-       "feas": ("Meets every requirement", BLUE, "o"),
-       "abq": ("Fails Abaqus buckling check", ORANGE, "D")}
-fig, ax = plt.subplots(figsize=(7.7, 5.55), facecolor=SURF)
+STY = {"flex": ("Too flexible", GREY, "v"),
+       "buck": ("Buckles < 50 kN·mm", GREEN, "s"),
+       "feas": ("Meets all requirements", BLUE, "o"),
+       "abq": ("Fails Abaqus check", ORANGE, "D")}
+fig, ax = plt.subplots(figsize=(5.6, 5.45), facecolor=SURF)
 best, bx, by = None, [], []
 for it in IT:
     if OUTC.get(it["i"]) == "feas" and (best is None or it["mass"] < best):
         best = it["mass"]
     bx.append(it["i"]); by.append(best if best is not None else np.nan)
-ax.step(bx, by, where="post", color=INK2, lw=1.6, label="Best design so far")
+ax.step(bx, by, where="post", color=INK2, lw=1.6, label="Best so far")
 seen = set()
 for it in IT:
     o = OUTC.get(it["i"], "buck")
     lab, c, mk = STY[o]
-    ax.scatter(it["i"], it["mass"], s=90, c=c, marker=mk, edgecolors="white", linewidths=1.2, zorder=5,
+    ax.scatter(it["i"], it["mass"], s=75, c=c, marker=mk, edgecolors="white", linewidths=1.2, zorder=5,
                label=None if o in seen else lab)
     seen.add(o)
-    ax.annotate(it["geo"], (it["i"], it["mass"]), xytext=(0, 9), textcoords="offset points", ha="center",
+    ax.annotate(it["geo"], (it["i"], it["mass"]), xytext=(0, 7), textcoords="offset points", ha="center",
                 va="bottom", rotation=90, fontsize=TS, color=INK2)
 m6 = [it["mass"] for it in IT if it["i"] == 6][0]
-ax.scatter(6, m6, s=420, marker="*", c="none", edgecolors=INK, linewidths=1.3, zorder=7, label="Final design")
+ax.scatter(6, m6, s=340, marker="*", c="none", edgecolors=INK, linewidths=1.3, zorder=7, label="Final design")
 ax.set_xticks(range(1, 21))
-ax.set_xticklabels([str(i) if i % 2 == 0 or i == 1 else "" for i in range(1, 21)])
+ax.set_xticklabels([str(i) if i % 5 == 0 or i == 1 else "" for i in range(1, 21)])
 ax.set_xlim(0.3, 20.7)
 ax.set_xlabel("Iteration", color=INK2)
 ax.set_ylabel("Mass (g)", color=INK2)
 ax.set_ylim(55, 165)
 style(ax, "both")
 h, l = ax.get_legend_handles_labels()
-ax.legend(h, l, loc="upper center", bbox_to_anchor=(0.45, -0.17), ncol=2, frameon=False, fontsize=TS,
-          labelcolor=INK2, columnspacing=1.0, handletextpad=0.3)
-fig.subplots_adjust(left=0.12, right=0.98, top=0.98, bottom=0.36)
+ax.legend(h, l, loc="upper center", bbox_to_anchor=(0.42, -0.15), ncol=2, frameon=False, fontsize=TS,
+          labelcolor=INK2, columnspacing=0.8, handletextpad=0.2)
+fig.subplots_adjust(left=0.15, right=0.98, top=0.98, bottom=0.34)
 save(fig, "iteration_history_tc3.png")
 
 
