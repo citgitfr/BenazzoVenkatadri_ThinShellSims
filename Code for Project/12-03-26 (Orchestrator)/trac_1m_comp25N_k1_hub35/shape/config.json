@@ -1,0 +1,89 @@
+{
+ "created": "2026-12-03T09:06:34",
+ "base_iter": 1,
+ "material": "L028",
+ "layup": "Y001",
+ "layup_str": "[0/0/0]",
+ "g0": {
+  "id": "R013",
+  "A": [
+   [
+    37.24,
+    60
+   ]
+  ],
+  "w": 6,
+  "origin": "derived",
+  "source": "https://ntrs.nasa.gov/citations/20190000447",
+  "note": "Lee & Fernandez parametric sweep at fixed h = 45 mm (R = 39 mm / theta); theta = 60 deg member.",
+  "type": "TRAC",
+  "B": [
+   [
+    37.24,
+    60
+   ]
+  ]
+ },
+ "equal_flange_length": false,
+ "bounds": {
+  "w": [
+   3.0,
+   12.0
+  ],
+  "R_A": [
+   18.62,
+   74.48
+  ],
+  "theta_A": [
+   30.0,
+   200.0
+  ],
+  "R_B": [
+   18.62,
+   74.48
+  ],
+  "theta_B": [
+   30.0,
+   200.0
+  ]
+ },
+ "budget": 35,
+ "safety": 1.05,
+ "R_min_coil_mm": 9.652972443849423,
+ "f_scale": 0.015213324468951095,
+ "min_flange_ratio": 0.5,
+ "stage1_step": 0.25,
+ "corrections": {
+  "k": 0.9926118822241019,
+  "buckling": 0.24283534173439592
+ },
+ "trust_region": {
+  "w": [
+   4.2,
+   10.05
+  ],
+  "R_A": [
+   26.068,
+   66.32227291922734
+  ],
+  "theta_A": [
+   30.0,
+   94.0
+  ],
+  "R_B": [
+   26.068,
+   66.3222729197938
+  ],
+  "theta_B": [
+   30.0,
+   94.0
+  ]
+ },
+ "stage1_x": [
+  8.25,
+  43.98,
+  44.7,
+  43.98,
+  44.7
+ ]
+}

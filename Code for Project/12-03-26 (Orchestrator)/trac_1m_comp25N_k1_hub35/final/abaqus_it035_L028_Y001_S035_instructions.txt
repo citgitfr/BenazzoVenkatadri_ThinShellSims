@@ -1,0 +1,24 @@
+=== Abaqus verification of "it035_L028_Y001_S035" ===
+
+ON THE MACHINE WITH ABAQUS
+  1. Copy this ONE file into an empty folder there:
+       abaqus_it035_L028_Y001_S035.py
+  2. In that folder run:
+       abaqus cae noGUI=abaqus_it035_L028_Y001_S035.py
+     (3.1 mm mesh, S4R, job "it035_L028_Y001_S035_S4R_3p1mm". For another mesh / element, e.g.
+      abaqus cae noGUI=abaqus_it035_L028_Y001_S035.py -- 1.55 S4
+      the job and every file name below become "it035_L028_Y001_S035_S4_1p55mm".)
+  3. When it finishes, open it035_L028_Y001_S035_S4R_3p1mm_results.txt and check that it does NOT say
+     "ODB extraction failed". If it does, copy .claude/verification/odb_extract.py
+     from the project into the same folder and run:
+       abaqus python odb_extract.py it035_L028_Y001_S035_S4R_3p1mm.odb
+     Optional: open the model in Abaqus/CAE to check the set-up:
+       abaqus cae database=it035_L028_Y001_S035_S4R_3p1mm.cae
+
+COPY BACK TO THIS MACHINE, into C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it035
+  it035_L028_Y001_S035_S4R_3p1mm_odb.npz        REQUIRED: the Abaqus results as plain arrays
+  it035_L028_Y001_S035_S4R_3p1mm_results.txt    recommended: run log and Abaqus vs embedded OpenSees values
+  not needed: it035_L028_Y001_S035_S4R_3p1mm.odb / .cae / .dat / .msg / .sta (keep them there for inspection)
+
+THEN TELL CLAUDE (paste):
+  Run the OpenSeesAbaqusResultsComparator agent on C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it035\results\it035_L028_Y001_S035.npz and C:\Users\fbenazzo\Desktop\ME295\BenazzoVenkatadri_ThinShellSims\Code for Project\12-03-26 (Orchestrator)\trac_1m_comp25N_k1_hub35\iterations\it035\it035_L028_Y001_S035_S4R_3p1mm_odb.npz

@@ -1,0 +1,37 @@
+{
+ "constraints": [
+  {
+   "name": "boom length",
+   "text": "boom length 1000 mm (requirements.json)",
+   "expr": "L",
+   "op": "==",
+   "limit": 1000,
+   "tol": 0.01,
+   "units": "mm"
+  },
+  {
+   "name": "bending stiffness",
+   "text": "should not deflect by more than 5 mm under a 5N lateral force under bending when constrained as a cantilever beam at the root (tip load along -z, web plane, user answer 2026-12-03): k >= 5 N / 5 mm = 1 N/mm",
+   "expr": "abs(force_z) / abs(tip_uz)",
+   "op": ">=",
+   "limit": 1.0,
+   "units": "N/mm"
+  },
+  {
+   "name": "buckling",
+   "text": "withstands 25 N of compression load without buckling when pinned on both ends",
+   "expr": "buckling_load",
+   "op": ">=",
+   "limit": 25.0,
+   "units": "N"
+  },
+  {
+   "name": "coiling on hub",
+   "text": "coils on a 35 mm radius hub (user answer 2026-12-03)",
+   "expr": "F_hub",
+   "op": "<",
+   "limit": 1,
+   "units": "-"
+  }
+ ]
+}
