@@ -101,11 +101,11 @@ def cite(*keys):
     return NB + "[" + ("," + NB).join(str(NUM[k]) for k in keys) + "]"
 
 
-def refs(s, keys):
+def refs(s, keys, bottom=7.45):
     lines = [f"[{NUM[k]}] {REFS[k]}" for k in keys]
     h = text_h([(-1, ln) for ln in lines], 11.45, 0.05, RF, 0) + 0.12
-    add_text(s, 0.1, 7.45 - h, 11.45, h, lines, size=RF, space_after=0, name="References")
-    return 7.45 - h
+    add_text(s, 0.1, bottom - h, 11.45, h, lines, size=RF, space_after=0, name="References")
+    return bottom - h
 
 
 def img(path):
@@ -494,12 +494,16 @@ def main():
              (0, "[90/90/90], R = 2 mm: Too flexible")], space_after=8)
     xr, wr = 7.75, R - 7.75
     y = 0.85
-    y += box(s, xr, y, wr, [("h", "Objective"), (0, "Minimum mass")]) + 0.2
-    y += box(s, xr, y, wr, [("h", "Constraints"), (1, "1 m tape-spring cantilever"),
-                             (1, "180° subtended angle for all designs"),
-                             (1, "10 N axial load: No failure"),
-                             (1, "1 N transverse tip load: ≤ 2 cm displacement, no failure"),
-                             (1, "Coiled on hub of 4 cm radius: No failure")]) + 0.2
+    y += box(s, xr, y, wr, [(-1, [B("Objective: "), N("Minimum mass")])]) + 0.15
+    # constraints as pictures (make_load_case_figs.py): geometry and each load case with its supports
+    add_text(s, xr, y, wr, 0.5, [[B("Constraints")]], size=H0, space_after=0)
+    y += 0.55
+    cw = (wr - 0.08) / 2
+    for k, (name, title) in enumerate([("lc_geometry.png", "Geometry"), ("lc_axial.png", "Axial load"),
+                                       ("lc_tip.png", "Transverse tip load"), ("lc_coiling.png", "Coiling")]):
+        cx, cy = xr + (k % 2) * (cw + 0.08), y + (k // 2) * 2.37
+        fig_title(s, cx, cy, cw, title)
+        fig(s, name, cx, cy + 0.42)
     box(s, X, 5.95, 7.1, [(-1, [("3 × 3 × 3 = 27 ", {"bold": True, "size": 32, "color": ORANGE}),
                                G("possible designs")])], fill=PEACH, line=ORANGE, anchor=MSO_ANCHOR.MIDDLE, h=0.75)
     refs(s, ["hashin80"])
@@ -692,7 +696,8 @@ def main():
     # 12 ---------------------------------------------------------------------------- conclusion
     s = new_slide("Conclusion and Future Work")
     half = (R - X - 0.3) / 2
-    top, bottom = 0.85, 6.6
+    top = 0.85
+    bottom = refs(s, ["palmeri24", "logg12"], bottom=7.5) - 0.06   # references lower, boxes end above them
     box(s, X, top, half,
         [("h", "Summary"),
          (0, "Agent system for lightweight thin-shell composite booms"),
@@ -710,7 +715,6 @@ def main():
          (1, "Shorter simulation times"),
          (0, "More complex analyses"),
          (1, "Coiling on the hub, folding with contact")], line=ORANGE, space_after=14, h=bottom - top)
-    refs(s, ["palmeri24", "logg12"])
 
     # 13 ---------------------------------------------------------------------------- references
     s = new_slide("References")

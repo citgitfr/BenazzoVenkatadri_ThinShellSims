@@ -491,19 +491,22 @@ figure(os.path.join(FIGS, "iteration_history_tc3.png"), 0.78 * COL_W,
        "buckling check.")
 para("Abaqus verification changed the result. Iteration 7 (102.2 g, [45/0/0/45]) and its mirror, iteration "
      "8, passed every requirement in OpenSeesPy, whose imperfect path rose past 51.0 kN·mm. An Abaqus "
-     "LBA, however, found local buckling of a flat bonded tab at 49.5 kN·mm, 1.1% below the requirement "
-     "(Fig. 3). The OpenSeesPy path missed this mode because the local buckling of the tab is stable and the "
+     "LBA, however, found local buckling of a flat bonded tab at 49.5 kN·mm, 1.1% below the requirement. "
+     "The OpenSeesPy path missed this mode because the local buckling of the tab is stable and the "
      "path continues past it; local modes of this kind are a known difficulty in the buckling analysis of "
      "ultra-thin coilable booms [13]. Whether such local buckling is acceptable is a design decision; the "
      "authors treated it as failure, so iteration 6 (104.9 g), whose first buckling in Abaqus is 13% above "
      "the requirement, is the optimum. This design is a closed corrugated boom of T1100G carbon/epoxy with a "
-     "[60/0/0/60] laminate 0.14 mm thick. Its constraints and the Abaqus differences are listed in Table II; "
+     "[60/0/0/60] laminate 0.14 mm thick. Under the 25 N tip load of the stiffness requirement, the tip deflects "
+     "0.90 mm (Fig. 3), a stiffness of 27.8 N/mm, 11% above the requirement, and the closed corrugated section "
+     "bends as a beam without visible distortion of its cross-section. Its constraints and the Abaqus differences are listed in Table II; "
      "the mesh is converged (0.24% in stiffness, 3.2% in Hashin index). The pre-screen showed that all but 9 "
      "of the 646,963 lighter combinations fail an estimate even with the most favorable FE correction, and "
      "those 9 were run, mirror a run design, or miss the stiffness with their own correction.")
-figure(os.path.join(FIGS, "buckling_it6_it7.png"), 0.88 * COL_W,
-       "Fig. 3.  Moment–rotation paths from OpenSeesPy for iterations 6 and 7, with the Abaqus LBA "
-       "loads. Iteration 7 passes in OpenSeesPy but buckles locally in Abaqus below the requirement.")
+figure(os.path.join(FIGS, "deformation_it6_tip_load.png"), 0.82 * COL_W,
+       "Fig. 3.  Deformed shape of the optimal design (iteration 6) under the 25 N tip load in OpenSeesPy, "
+       "colored by the vertical displacement *u*_{z}, with displacements scaled by 111 and the undeformed "
+       "outline in gray.")
 table("II", "Final Design of the Full-Catalog Test Case (104.9 g)",
       ["Load case", "OpenSeesPy", "Limit", "Fraction", "Abaqus diff."],
       [["Tip stiffness (N/mm)", "27.8", "≥ 25", "0.90", "−0.12%"],
