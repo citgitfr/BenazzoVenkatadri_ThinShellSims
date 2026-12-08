@@ -10,3 +10,7 @@ I drafted and iterated the slides for the final presentation using Claude.  This
 12/4/26
 Federico
 Revised the final presentation with Claude (build_final_deck.py, new make_added_figs.py): merged the grid-search and design-space slides into one (steps 1-4, compact mass-iteration plot, short iteration notes, OpenSeesPy twist of an omega boom from the same study (it1, M006) under the 100 N mm torque, viewed from the tip); replaced the future-work placeholder with FEniCS (smaller errors, shorter run times) and coiling analyses; added a slide before the conclusion on the ongoing TRAC shape optimization (hybrid SLSQP + Bayesian optimizer; study trac_1m_comp25N_k1_hub35: 15.21 g -> 13.79 g, -9.3%) with the chosen cross-sections and the mass history. Deck is now 14 slides.
+
+12/7/26
+Tara
+I drafted and iterated the final report with Claude.

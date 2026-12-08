@@ -1,0 +1,190 @@
+% ME 295 Final Report -- IEEE conference template (Overleaf: IEEE Conference Template)
+% Upload this file together with the figs/ folder to Overleaf and compile with pdfLaTeX.
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\renewcommand{\citepunct}{,} % several references in one set of brackets: [6,7]
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+\graphicspath{{figs/}}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{\sc e}\kern-.125emX}}
+
+\begin{document}
+
+\title{AI Agents for Optimization of Thin-Shell Composites}
+
+\author{\IEEEauthorblockN{Federico Benazzo}
+\IEEEauthorblockA{\textit{Lynn Booth and Kent Kresa Department of Aerospace} \\
+\textit{California Institute of Technology}\\
+Pasadena, CA, USA \\
+fbenazzo@caltech.edu}
+\and
+\IEEEauthorblockN{Tara Venkatadri}
+\IEEEauthorblockA{\textit{Lynn Booth and Kent Kresa Department of Aerospace} \\
+\textit{California Institute of Technology}\\
+Pasadena, CA, USA \\
+tvenkata@caltech.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+Coilable thin-shell composite booms deploy solar arrays, antennas, and solar sails from small spacecraft. The lightest boom that meets several load cases is hard to find, because the material, layup, and cross-section are coupled design variables and every candidate requires its own nonlinear finite element (FE) model. This paper presents a team of Claude agents that screens catalogs of these variables, iterates through likely-feasible designs in order of increasing mass by running OpenSeesPy FE models through deterministic tools, and verifies selected designs in Abaqus with an independent comparison agent. On a sandboxed baseline of 27 tape-spring designs, the system found the known optimum at its first FE iteration. On a full-catalog problem with 716,400 combinations, 20 FE iterations produced a 104.9~g corrugated boom, after Abaqus rejected a lighter design whose local buckling OpenSeesPy had missed. The system is limited to its load cases and catalog entries; continuous geometry optimization is under development to address this.
+
+\noindent GitHub repository: \url{https://github.com/citgitfr/BenazzoVenkatadri_ThinShellSims}
+\end{abstract}
+
+\begin{IEEEkeywords}
+LLM agents, deployable structures, composite booms, thin shells, design optimization, finite element analysis
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+
+Thin-shell carbon fiber reinforced polymer (CFRP) booms are flattened and coiled around a hub for launch and deploy by releasing their stored strain energy, which makes them an efficient way to deploy solar arrays, antennas, and solar sails from small spacecraft~\cite{murphey2015,fernandez2017}. Tape springs, triangular rollable and collapsible (TRAC) booms, omega or lenticular booms, and corrugated booms each suit different missions~\cite{murphey2026}. A boom must be as light as possible and still meet requirements on bending stiffness, buckling, torsion, and coiling without material failure, and each requirement favors a different material, layup, and cross-section. Because these variables are coupled and every candidate needs a nonlinear thin-shell FE model, minimum-mass design for a given set of load cases has no established method.
+
+Existing approaches cover only part of this problem. Optimization studies of deployable booms vary the geometry of one cross-section family for a fixed material and layup, for example the many-objective optimization of lenticular booms by Liu~et~al.~\cite{liu2023} and the neural-network surrogate of Palmeri and Laurenzi for collapsible tubular masts~\cite{palmeri2024}. A large language model (LLM) alone cannot compute structural responses reliably and must call analysis tools~\cite{liu2026}; LLM agents that write and run OpenSeesPy models have been demonstrated for frames and steel members~\cite{liu2026,zhang2026}, but not for thin-shell composites. A fixed FE script is also insufficient: a new cross-section changes the mesh and the bonded double-thickness webs, a new layup changes the section definition of every facet, and a new load case changes the boundary conditions and solution procedure, so each design requires a new FE model. The choice of the next design, the interpretation of discrepancies between estimates and FE results, and the handling of failed analyses require judgment, which the thought--action--observation loop of an agent~\cite{yao2023,daraio2026} provides.
+
+The goal of this work is an agent system that finds the minimum-mass thin-shell composite boom that withstands specified load cases. The contributions are: (1) a three-agent architecture, separated by permissions and information, that writes, runs, and evaluates FE models only through deterministic, individually verified tools; (2) a calibrated pre-screen and grid search that reduces 716,400 catalog combinations to 20 FE analyses; and (3) an independent Abaqus verification loop, which caught a false optimum that the OpenSeesPy analysis accepted.
+
+%=====================================================================
+\section{System Design}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{system_diagram.png}
+\caption{Agent system. Agents (red) are driven by Claude; tools (blue) are deterministic Python scripts; catalogs (green) are maintained by the librarian. The left branch writes and runs the OpenSeesPy model; the right branch is the Abaqus verification loop, run on the shared lab server.}
+\label{fig:system}
+\end{figure*}
+
+\subsection{Finite Element Codes}
+All FE analyses within the design loop use OpenSeesPy~\cite{zhu2018}, which is open source, requires no license, and provides shell elements, geometrically nonlinear solution procedures, and layered orthotropic sections, all of which are needed to model thin-shell composite booms. Abaqus~\cite{abaqus} is used only for verification: its shell elements and buckling procedures are better established for these structures, which made it essential while the system was built and tested, but it requires a license. Abaqus jobs are run in a sandbox on a shared server: a wrapper limits each job to at most 8 CPUs and refuses to write outside the project folder.
+
+\subsection{Agents, Tools, and Catalogs}
+The system (Fig.~\ref{fig:system}) is built in Claude Code with Claude Opus 5.5; agents are Claude Code subagents, and tools are skills, each a Python script with written instructions. One agent was split into three so that each is separated from the others by its permissions or its information. Each component is listed below with the reason it is needed and what fails without it.
+
+\textit{Librarian agent:} The only agent with web access. It compiled the three catalogs with a literature source for every entry: 36 unidirectional laminae (stiffnesses, strengths, density, ply thickness), 199 symmetric layups of 3--5 plies with angles of $0$, $\pm30$, $\pm45$, $\pm60$, and $90^\circ$ and at least one $0^\circ$ ply, and 100 cross-sections (25 each of tape spring, TRAC, omega or lenticular, and corrugated), each checked to flatten. Without it, the orchestrator would have no design options.
+
+\textit{Catalogs:} Store the options over which the orchestrator iterates. Without them, every design problem would require a new, expensive, and time-consuming search of the literature.
+
+\textit{Optimization orchestrator agent:} Runs the optimization. Without it, the only systematic alternative would be a blind grid search of FE models over hundreds of thousands of combinations. Its workflow is fixed by a protocol file and enforced by a study manager script that refuses out-of-order steps. Each iteration reads the requirements; chooses a material, layup, and cross-section; builds, runs, and plots the model; checks Hashin failure~\cite{hashin1980}, coiling, and buckling; evaluates the objective and constraints; and chooses the next design. The study manager also schedules mesh-convergence checks and 5--10 Abaqus verifications and stops after diminishing returns or 100 iterations. The main design decision was therefore how to iterate so as to reach the optimum in few iterations. Before any FE analysis, a pre-screen evaluates closed-form estimates for every catalog combination in about 20~s: mass, Timoshenko beam stiffness, buckling estimates, torsional stiffness (Bredt, St~Venant, or Vlasov theory), and the Hashin index of the laminate flattened and coiled on the hub from classical laminate theory. Combinations that fail any estimate are discarded, and the survivors are sorted by mass. The orchestrator runs the FE model of the lightest survivor, computes the ratio of the FE result to the estimate for that family of cross-sections, and uses it to recalibrate the estimates and drop every candidate that can no longer be both feasible and lighter than the best feasible design found so far.
+
+\textit{OpenSeesPy pipeline:} Separate tools write the laminate, mesh, and load and boundary-condition code, assemble it into one standalone script, run it, compute ply stresses, Hashin indices, buckling loads, the objective, and the constraints, and plot the results. Without it, the orchestrator would have to estimate FE results from the classical solutions it knows from the literature, which is unreliable~\cite{liu2026}. Deterministic tools are used instead of agents wherever possible, to reduce stochasticity and the opportunity for hallucination; each was verified against classical laminate theory, beam theory, the elastica, torsion theory, and Abaqus, and 395 regression checks are rerun after every change. The pre-screen also serves as an analytical baseline: an FE result far from its estimate flags an error in the model. The pipeline was revised several times for efficiency. Buckling originally took about 12~h per omega design. It now begins with an 80~s linear buckling analysis (LBA) of a short segment, whose mode, scaled to 0.1 times the shell thickness, seeds the imperfection; the load is then increased in steps along the nonlinear path, which stops as soon as the outcome is clear. A path that is still rising past the requirement passes, and a path that peaks or stalls below it gives the buckling load. The path runs first on a coarse mesh, which must reach 1.12 times the requirement to pass or else is rerun on the design mesh. An omega design now takes 27~min and a tape spring 68~s.
+
+\textit{Abaqus translator:} A deterministic tool that converts the assembled OpenSeesPy script into an Abaqus Python script. Without it, the OpenSeesPy results could not be checked externally.
+
+\textit{Results comparison agent:} Receives only the outputs of the two runs, never the code that built either model, so that it cannot be biased toward confirming the model setup. Without it, there would be no independent check that the orchestrator builds and runs the FE models correctly. In testing, it also found a bug in a comparison script.
+
+The architecture is unchanged since Lab Report 3; subsequent work consisted of test cases and improvements to the tools (faster buckling, torsion, and corrections to the pre-screen).
+
+%=====================================================================
+\section{Evaluation}
+
+\subsection{Baseline with Sandboxed Catalogs}
+The success criterion was that the orchestrator, given catalogs whose optimum is known, identifies that optimum and reproduces the values of a tools-only run of the same design without the agent loop. The sandbox contained three materials, three layups, and three radii of a $180^\circ$ tape spring (27 designs). The expected optimum was IM7/8552 with a $[0/0/0]$ layup and $R = 20$~mm; every other option changed one property so that the design became heavier ($1000\times$ density, a $[0]_{10}$ layup, $R=200$~mm) or failed because of inadequate material strength or stiffness ($0.001\times$ strengths, $[90/90/90]$, $R=2$~mm). The objective was minimum mass of a 1~m cantilever with no failure under a 10~N axial load, a tip deflection of at most 20~mm and no failure under a 1~N tip load, and no failure when coiled on a 40~mm radius hub. The pre-screen rejected 19 of the 27 designs, and the orchestrator found the expected optimum at its first FE iteration; the remaining feasible designs were 10 to 33,000 times heavier. Its results agree with the tools-only baseline within the effect of mesh size (Table~\ref{tab:baseline}), and Abaqus agrees within 2.6\% in tip deflection. Because the criterion was met, the system was applied to problems over the full catalogs, for which the optimum is not known intuitively.
+
+\begin{table}[t]
+\caption{Baseline: Tools-Only Run, Orchestrator, and Abaqus}
+\label{tab:baseline}
+\centering
+\begin{tabular}{lccc}
+\toprule
+Quantity & Tools only & Orchestrator & Abaqus \\
+\midrule
+Mass (g) & 10.42 & 10.40 & -- \\
+Tip deflection, 1 N (mm) & 8.52 & 8.60 & 8.82 \\
+Hashin $F$, 1 N tip load & $4.2\times10^{-4}$ & $3.7\times10^{-4}$ & -- \\
+Hashin $F$, 10 N axial & $4.0\times10^{-7}$ & $3.9\times10^{-7}$ & -- \\
+Hashin $F$, coiled on hub & 0.183 & 0.183 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Full-Catalog Optimization}
+The most complex test case required a 1~m cantilever of minimum mass, drawn from any of $36 \times 199 \times 100 = 716{,}400$ catalog combinations, with a tip stiffness of at least 25~N/mm, no buckling under a 50~N lateral tip load (a 50~kN$\cdot$mm root moment), a twist of at most $1^\circ$ under a 100~N$\cdot$mm torque, no Hashin failure, and coiling on a 100~mm radius hub. The pre-screen passed 3,322 combinations (0.46\%); the torsion requirement eliminated every open cross-section, since the best tape spring and TRAC reached only 0.24\% and 0.86\% of the required torsional stiffness. The first FE design, an omega boom, was 41\% more flexible than the Euler--Bernoulli estimate, and Abaqus agreed with OpenSeesPy: shear deformation of the thin walls caused 39\% of the deflection. With a Timoshenko shear term added to the pre-screen, the estimate fell within 9\% of the FE result. The optimum was found at iteration 6, and iterations 9--20, chosen by the authors, served as calibration probes of other cross-section families (Fig.~\ref{fig:history}). The 20 iterations took about two days.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\columnwidth]{iteration_history_tc3.png}
+\caption{Mass and outcome of each FE iteration of the full-catalog test case (labels: cross-section catalog IDs; C: corrugated, M: omega). Iterations 7 and 8 passed in OpenSeesPy but failed the Abaqus buckling check.}
+\label{fig:history}
+\end{figure}
+
+Abaqus verification changed the result. Iteration 7 (102.2~g, $[45/0/0/45]$) and its mirror, iteration 8, passed every requirement in OpenSeesPy, whose imperfect path rose past 51.0~kN$\cdot$mm. An Abaqus LBA, however, found local buckling of a flat bonded tab at 49.5~kN$\cdot$mm, 1.1\% below the requirement (Fig.~\ref{fig:buckling}). The OpenSeesPy path missed this mode because the local buckling of the tab is stable and the path continues past it; local modes of this kind are a known difficulty in the buckling analysis of ultra-thin coilable booms~\cite{leclerc2020}. Whether such local buckling is acceptable is a design decision; the authors treated it as failure, so iteration 6 (104.9~g), whose first buckling in Abaqus is 13\% above the requirement, is the optimum. This design is a closed corrugated boom of T1100G carbon/epoxy with a $[60/0/0/60]$ laminate 0.14~mm thick. Its constraints and the Abaqus differences are listed in Table~\ref{tab:final}; the mesh is converged (0.24\% in stiffness, 3.2\% in Hashin index). The pre-screen showed that all but 9 of the 646,963 lighter combinations fail an estimate even with the most favorable FE correction, and those 9 were run, mirror a run design, or miss the stiffness with their own correction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\columnwidth]{buckling_it6_it7.png}
+\caption{Moment--rotation paths from OpenSeesPy for iterations 6 and 7, with the Abaqus LBA loads. Iteration 7 passes in OpenSeesPy but buckles locally in Abaqus below the requirement.}
+\label{fig:buckling}
+\end{figure}
+
+\begin{table}[t]
+\caption{Final Design of the Full-Catalog Test Case (104.9 g)}
+\label{tab:final}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Load case & OpenSeesPy & Limit & Fraction & Abaqus diff. \\
+\midrule
+Tip stiffness (N/mm) & 27.8 & $\geq 25$ & 0.90 & $-0.12\%$ \\
+Buckling (kN$\cdot$mm) & $\geq 52.2$ & $\geq 50$ & 0.96 & $+8\%$ (LBA) \\
+Twist, 100 N$\cdot$mm & $0.0037^\circ$ & $\leq 1^\circ$ & 0.004 & $+0.36\%$ \\
+Hashin $F$, tip load & 0.38 & $< 1$ & 0.38 & -- \\
+Hashin $F$, coiled & 0.45 & $< 1$ & 0.45 & closed form \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Failures, Added Checks, and the Human in the Loop}
+Testing exposed several weaknesses, each of which required human input to resolve. The pre-screen originally omitted shear deformation in bending, used an incorrect shear modulus for unbalanced layups, lacked a local-buckling estimate for closed booms in bending, and ignored warping restraint of open sections; each was corrected after a test case exposed it. Abaqus originally verified only the static bending case, and verification of the final design now covers every load case. In another test case, no catalog design that coiled on the hub could reach the requested stiffness; the orchestrator can only report such a case, and the authors relaxed the requirement. The Abaqus translator cannot model pinned end supports, so buckling under pinned--pinned compression rests on OpenSeesPy alone. Humans remain necessary to interpret requirements, to decide criteria such as the acceptability of local buckling, to approve every change to a tool, and to choose how the iterations after the optimum are used.
+
+%=====================================================================
+\section{Impact and Limitations}
+
+The system is not part of the authors' research, but it is relevant to the space industry: to the authors' knowledge, it is the first system that designs deployable composite booms iteratively over such a broad space of materials, layups, and cross-sections, a search that would take months as a manual grid search of FE models. Its cost has two parts. The computational cost is dominated by FE analysis time: 68~s to 27~min per design with buckling, about two days for 20 iterations of the full-catalog problem, and Abaqus verifications on at most 8 CPUs. The LLM cost was estimated from the token usage recorded in the Claude Code session logs: the full-catalog optimization used about 0.5 million output tokens, 1.9 million cache-write tokens, and 430 million cache-read tokens, or about \$110 at the API list prices of Claude Opus 5.5 (\$20 per million output tokens, \$5 per million cache-write tokens, and \$0.20 per million cache-read tokens). Cache reads, which grow with the length of the context over a long study, account for about 80\% of this cost.
+
+The main limitation is that the OpenSeesPy buckling analysis can miss stable local buckling, so a factor of safety on buckling or an Abaqus check of every final design is needed. The final designs also have small margins and rest on mean catalog properties. The system handles only the load cases and catalog entries for which it was built, and discrete catalog entries limit the refinement of the geometry. To address this, a continuous optimizer of the TRAC cross-section is under development: starting from the best catalog TRAC, it varies the web length and the radii and angles of both flanges, first by gradient-based optimization (SLSQP) of calibrated closed-form estimates and then by Bayesian optimization that learns the error of the estimates relative to FE. For a 1~m TRAC boom with a 25~N pinned--pinned buckling load and a tip stiffness of at least 1~N/mm, it reduced the mass from 15.21~g to 13.79~g ($-9.3\%$) (Fig.~\ref{fig:trac}); Abaqus agreed in bending. Asymmetric flanges lost 10--24\% of the stiffness, because the shear center moves off the load line, so the search was restricted to symmetric sections.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{trac_shape_history.png}
+\caption{Mass of each design of the TRAC study: 20 catalog designs followed by 30 designs from the continuous shape optimizer.}
+\label{fig:trac}
+\end{figure}
+
+Next steps are more complex analyses that matter for deployable structures, such as coiling on the hub and folding with contact, and other open-source FE software, such as FEniCS~\cite{logg2012}, to reduce run times and the discrepancies with Abaqus.
+
+%=====================================================================
+\section{Conclusion}
+
+Minimum-mass design of coilable thin-shell composite booms couples material, layup, and cross-section choices, leading to a complex optimization problem. A team of three agents, separated by permissions and information and acting through deterministic, verified OpenSeesPy tools, reproduced a known optimum on a sandboxed baseline and reduced a 716,400-combination problem to 20 FE iterations, producing a 104.9~g corrugated boom. Independent Abaqus verification rejected a lighter design whose local buckling OpenSeesPy had missed, which shows that verification and human judgment remain essential parts of the design loop.
+
+%=====================================================================
+\section*{AI Usage Disclosure}
+Claude Code with Claude Opus 5.5 (Anthropic) was used to write all code and to build the agents and skills, which the authors verified manually with user-defined test cases, to run the optimizations and the Abaqus verifications, and to draft this report and its figures from an outline provided by the authors. The authors set the requirements, approved every tool change, decided the buckling criterion, checked the results against theory and Abaqus, and edited the report.
+
+\begin{thebibliography}{00}
+\bibitem{murphey2015} T. W. Murphey, W. Francis, B. Davis, and J. M. Mejia-Ariza, ``High strain composites,'' in \textit{Proc. 2nd AIAA Spacecraft Struct. Conf.}, Kissimmee, FL, USA, 2015, AIAA 2015-0942.
+\bibitem{fernandez2017} J. M. Fernandez, ``Advanced deployable shell-based composite booms for small satellite structural applications including solar sails,'' presented at the 4th Int. Symp. Solar Sailing, Kyoto, Japan, Jan. 2017.
+\bibitem{murphey2026} T. W. Murphey, D. Hunt, D. Browning, and M. W. Folkers, ``Performance comparison of flattenable and rollable booms,'' in \textit{AIAA SciTech 2026 Forum}, Orlando, FL, USA, 2026, AIAA 2026-0802.
+\bibitem{liu2023} T.-W. Liu, J.-B. Bai, and N. Fantuzzi, ``Folding behavior of the thin-walled lenticular deployable composite boom: Analytical analysis and many-objective optimization,'' \textit{Mech. Adv. Mater. Struct.}, vol. 30, no. 11, pp. 2221--2239, 2023.
+\bibitem{palmeri2024} F. Palmeri and S. Laurenzi, ``Neural network-based surrogate modeling for buckling performance optimization of lightweight-composite collapsible tubular masts,'' \textit{Biomimetics}, vol. 9, no. 8, p. 494, 2024.
+\bibitem{liu2026} J. Liu, Z. Geng, R. Cao, L. Cheng, P. Bocchini, and M. Cheng, ``A large language model-empowered agent for reliable and robust structural analysis,'' \textit{Struct. Infrastruct. Eng.}, pp. 1--16, 2026.
+\bibitem{zhang2026} Z. Zhang, K. Chen, C. B. Cevik, and C. D. Moen, ``LLM agent framework for structural steel design,'' in \textit{Proc. Annu. Stability Conf.}, Structural Stability Research Council, 2026.
+\bibitem{yao2023} S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. Narasimhan, and Y. Cao, ``ReAct: Synergizing reasoning and acting in language models,'' in \textit{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2023.
+\bibitem{daraio2026} C. Daraio, ``ME/CE/AM 295 Agentic AI in Scientific Discovery,'' lecture slides, California Institute of Technology, Pasadena, CA, USA, 2026.
+\bibitem{zhu2018} M. Zhu, F. McKenna, and M. H. Scott, ``OpenSeesPy: Python library for the OpenSees finite element framework,'' \textit{SoftwareX}, vol. 7, pp. 6--11, 2018.
+\bibitem{abaqus} Dassault Syst\`emes SIMULIA, \textit{Abaqus}, Providence, RI, USA.
+\bibitem{hashin1980} Z. Hashin, ``Failure criteria for unidirectional fiber composites,'' \textit{J. Appl. Mech.}, vol. 47, no. 2, pp. 329--334, 1980.
+\bibitem{leclerc2020} C. Leclerc and S. Pellegrino, ``Nonlinear elastic buckling of ultra-thin coilable booms,'' \textit{Int. J. Solids Struct.}, vol. 203, 2020, doi: 10.1016/j.ijsolstr.2020.06.042.
+\bibitem{logg2012} A. Logg, K.-A. Mardal, and G. N. Wells, Eds., \textit{Automated Solution of Differential Equations by the Finite Element Method: The FEniCS Book}, Lecture Notes in Computational Science and Engineering, vol. 84. Berlin, Germany: Springer, 2012.
+\end{thebibliography}
+
+\end{document}
